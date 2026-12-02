@@ -1,5 +1,5 @@
-﻿-- ============================================================================
--- RevClaim AI — Supabase Seed Data (Gnani.ai Hackathon Demo Accounts)
+-- ============================================================================
+-- RevClaim AI — Supabase Seed Data (Demo Accounts)
 -- ============================================================================
 
 -- 1. Insert Default Organization (Nishant Maurya Freelance Studio)
@@ -7,10 +7,10 @@ INSERT INTO public.organizations (id, name, email, phone, currency, razorpay_acc
 VALUES (
     'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
     'Nishant Maurya Creative Engineering',
-    'nishantma05@gmail.com',
+    'demo.client@example.test',
     '+91 98765 43210',
     'INR',
-    'acc_rzp_gnani_live'
+    'acc_rzp_revclaim_live'
 ) ON CONFLICT (id) DO NOTHING;
 
 -- 2. Insert Debtors

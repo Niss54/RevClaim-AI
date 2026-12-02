@@ -46,7 +46,7 @@ async def test_progressive_clarification_dialogue():
     context = InvoiceContext(
         tenant_id="tenant_pstn",
         invoice_id="INV-2026-NISHANT-LIVE",
-        contact_id="contact_8840301998",
+        contact_id="contact_9000000000",
         invoice_number="INV-2026-NISHANT-LIVE",
         business_name="RevClaim AI",
         contact_name="Nishant Maurya",
@@ -66,7 +66,7 @@ async def test_progressive_clarification_dialogue():
     repo.seed_context(context)
 
     # Create session
-    session = await controller.start_session("tenant_pstn", "INV-2026-NISHANT-LIVE", "contact_8840301998", "hi-en", "req_pstn_1")
+    session = await controller.start_session("tenant_pstn", "INV-2026-NISHANT-LIVE", "contact_9000000000", "hi-en", "req_pstn_1")
     assert not session.identity_verified
 
     # Turn 1: User says "Yes I can hear you" in Devanagari phonetics

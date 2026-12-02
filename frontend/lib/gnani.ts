@@ -2,7 +2,7 @@
 // RevClaim AI — Gnani.ai Sovereign Indic Conversational Voice & Agentic Engine
 // Flagship Integration: Gnani Vachana (Prisma v3.0 STT + Timbre v3.0 TTS + Inya Flow)
 // ============================================================================
-// Built for The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai
+// RevClaim AI — Indic Voice & Agentic Negotiation Engine
 // Full support for Indian regional accents, code-mixed Hinglish/Tanglish,
 // telephony-grade audio processing (8kHz/16kHz), and autonomous debt recovery.
 

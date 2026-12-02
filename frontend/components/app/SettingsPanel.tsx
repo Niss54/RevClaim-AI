@@ -328,7 +328,7 @@ export function SettingsPanel() {
                   className="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 font-semibold text-slate-800 shadow-inner outline-none focus:ring-2 focus:ring-emerald-500 dark:border-white/10 dark:bg-[#121215] dark:text-white"
                 >
                   <option value="sarah_conversational">Sarah — Accounts Recovery Lead (Courteous & Empathetic)</option>
-                  <option value="nalini_indic">Nalini — Sovereign Indic Voice (Gnani Timbre v2.5)</option>
+                  <option value="nalini_indic">Nalini — Sovereign Indic Voice (Indic Neural TTS)</option>
                   <option value="marcus_senior">Marcus — Senior Commercial Mediation Officer</option>
                 </select>
               </div>
@@ -470,7 +470,7 @@ export function SettingsPanel() {
                       </span>
                     </div>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-                      Multi-Tile RFC 2046 Statements to nishantma05@gmail.com
+                      Multi-Tile RFC 2046 Statements to demo.client@example.test
                     </span>
                   </div>
                 </div>
@@ -479,7 +479,7 @@ export function SettingsPanel() {
                 </span>
               </div>
 
-              {/* Rail 4: Gnani.ai Prisma Indic Speech Engine */}
+              {/* Rail 4: Indic Voice Prisma Indic Speech Engine */}
               <div className="rounded-xl border border-slate-200/80 bg-white/90 p-3 dark:border-white/10 dark:bg-[#151518] flex items-center justify-between gap-3 shadow-2xs">
                 <div className="flex items-center gap-3">
                   <div className="flex size-8 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300 shrink-0">
@@ -487,7 +487,7 @@ export function SettingsPanel() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-black text-slate-900 dark:text-white">Gnani.ai Prisma v3.0 STT</span>
+                      <span className="font-black text-slate-900 dark:text-white">Indic Neural STT</span>
                       <span className="clay-pill bg-teal-100 text-teal-800 dark:bg-teal-950/90 dark:text-teal-300 text-[9px] font-bold">
                         ONLINE
                       </span>

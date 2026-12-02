@@ -14,7 +14,7 @@ async function run() {
     body: JSON.stringify({
       debtorName: "Nishant Maurya",
       debtorCompany: "Nishant Tech Ventures",
-      debtorEmail: "nishantma05@gmail.com",
+      debtorEmail: "demo.client@example.test",
       invoiceNumber: "INV-2026-NISHANT-LIVE",
       amountDue: 5000,
       currency: "INR",
@@ -34,7 +34,7 @@ async function run() {
   console.log("  Message ID:", enData.emailMessageId);
   assert.strictEqual(enData.success, true, "Negotiation turn should succeed");
   assert.strictEqual(enData.emailDispatched, true, "Email should be dispatched upon request");
-  assert.strictEqual(enData.deliveredTo, "nishantma05@gmail.com", "Email must be delivered to nishantma05@gmail.com");
+  assert.strictEqual(enData.deliveredTo, "demo.client@example.test", "Email must be delivered to demo.client@example.test");
   console.log("  ✔ English email request correctly triggers Resend dispatch!\n");
 
   console.log("▶ [Test 2/4] Burst Anti-Spam Guard (Simulating 10 Rapid Clicks/Messages in 1s)");
@@ -47,7 +47,7 @@ async function run() {
       body: JSON.stringify({
         debtorName: "Nishant Maurya",
         debtorCompany: "Nishant Tech Ventures",
-        debtorEmail: "nishantma05@gmail.com",
+        debtorEmail: "demo.client@example.test",
         invoiceNumber: "INV-2026-NISHANT-LIVE",
         amountDue: 5000,
         currency: "INR",
@@ -79,7 +79,7 @@ async function run() {
     body: JSON.stringify({
       debtorName: "Nishant Maurya",
       debtorCompany: "Nishant Tech Ventures",
-      debtorEmail: "nishantma05@gmail.com",
+      debtorEmail: "demo.client@example.test",
       invoiceNumber: "INV-2026-HI-DEV",
       amountDue: 5000,
       currency: "INR",
@@ -105,7 +105,7 @@ async function run() {
     body: JSON.stringify({
       debtorName: "Nishant Maurya",
       debtorCompany: "Nishant Tech Ventures",
-      debtorEmail: "nishantma05@gmail.com",
+      debtorEmail: "demo.client@example.test",
       invoiceNumber: "INV-2026-NISHANT-LIVE",
       amountDue: 5000,
       currency: "INR",
@@ -122,7 +122,7 @@ async function run() {
     followData.reply.toLowerCase().includes("spam") ||
     followData.reply.toLowerCase().includes("inbox") ||
     followData.reply.toLowerCase().includes("resend") ||
-    followData.reply.toLowerCase().includes("nishantma05@gmail.com"),
+    followData.reply.toLowerCase().includes("demo.client@example.test"),
     "Reply should address email delivery specifically"
   );
   console.log("  ✔ Follow-up reassurance reflex verified!\n");

@@ -17,9 +17,9 @@ flowchart TD
     subgraph VoiceEngine["3. Autonomous Real-Time Voice Recovery (LiveKit + Sovereign Indic AI)"]
         LK["LiveKit Cloud<br/>(WebRTC Audio Room + SIP Egress)"]
         Twilio["Twilio Elastic SIP Trunking<br/>(PSTN Mobile/Landline Termination)"]
-        STT["Gnani.ai Prisma v2.5 / Deepgram Nova-2<br/>(Multi-lingual Code-Mixed STT)"]
+        STT["Indic Neural STT / Deepgram Nova-2<br/>(Multi-lingual Code-Mixed STT)"]
         LLM["Groq LLaMA 3.3 70B / Gemini 2.0 Flash<br/>(Sub-second Conversational Reasoning)"]
-        TTS["Gnani.ai Timbre v2.5 / ElevenLabs<br/>(Ultra-Low Latency Conversational Voice)"]
+        TTS["Indic Neural TTS / ElevenLabs<br/>(Ultra-Low Latency Conversational Voice)"]
         Guard["Circuit Breaker & Legal Shield<br/>(MSMED Sec 16 + DNC Watchdog)"]
     end
 
@@ -70,7 +70,7 @@ This guide covers the full setup for:
    - This creates all 6 core tables (`profiles`, `organizations`, `debtors`, `invoices`, `call_sessions`, `settlements`).
    - Enables **Row Level Security (RLS)** with public demo access and authenticated user write policies.
    - Installs the `on_auth_user_created` trigger that automatically populates `public.profiles` and `public.organizations` whenever a user signs in via GitHub or Google.
-   - Seeds realistic Gnani.ai Hackathon demo invoices.
+   - Seeds realistic demo invoices.
 
 ---
 
@@ -171,7 +171,7 @@ docker compose down
    | `DEEPGRAM_API_KEY` | *(your deepgram api key)* | Deepgram Nova-2 STT |
    | `MEM0_API_KEY` | *(your mem0 api key)* | Mem0 Episodic Memory |
    | `ELEVENLABS_API_KEY` | *(your elevenlabs api key)* | ElevenLabs AI Voice |
-   | `GNANI_API_KEY` | *(your gnani api key)* | Gnani.ai Indic Voice |
+   | `INDIC_VOICE_API_KEY` | *(your voice api key)* | Indic Neural Voice |
    | `LIVEKIT_URL` | `wss://ravclaim-ai-qe4u52dy.livekit.cloud` | LiveKit WebRTC Cloud |
    | `LIVEKIT_API_KEY` | *(your livekit api key)* | LiveKit API Key |
    | `LIVEKIT_API_SECRET` | *(your livekit secret)* | LiveKit API Secret |

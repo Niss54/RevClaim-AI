@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://rev-claim-ai.vercel.app'),
   title: 'RevClaim AI — Autonomous Voice Revenue Recovery',
   description:
-    'Autonomous Indic Voice Agent for Unpaid B2B Invoices & Debt Recovery, powered by Gnani.ai Vachana (Prisma v3.0 STT + Timbre v3.0 TTS), LiveKit Cloud, Razorpay Gateway & Sovereign Graph RAG',
+    'Autonomous Indic Voice Agent for Unpaid B2B Invoices & Debt Recovery, powered by Indic Neural Voice (STT & TTS), LiveKit Cloud, Razorpay Gateway & Sovereign Graph RAG',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

@@ -31,7 +31,7 @@ export async function dispatchWhatsAppPaymentLink(
  * Universal MCP Tool Execution Engine (Model Context Protocol)
  * Supports:
  * 1. livekit_room_dispatcher — LiveKit WebRTC room creation and token provisioning
- * 2. gnani_voice_synthesizer — Gnani.ai Indic voice synthesis (Hindi, Tamil, Marathi, etc.)
+ * 2. gnani_voice_synthesizer — Indic Neural voice synthesis (Hindi, Tamil, Marathi, etc.)
  * 3. omnichannel_invoice_dispatcher — WhatsApp link, Ledger Sync, and Sovereign Alert dispatch
  */
 export async function executeMCPTool(params: {
@@ -57,7 +57,7 @@ export async function executeMCPTool(params: {
     };
   }
 
-  // Tool 2: Gnani.ai Indic Voice Synthesizer
+  // Tool 2: Indic Neural Voice Synthesizer
   if (params.toolName === "gnani_voice_synthesizer") {
     const voiceRes = await synthesizeIndicSpeech({
       text: params.parameters.text || "Namaste, aapka payment pending hai.",
@@ -83,7 +83,7 @@ export async function executeMCPTool(params: {
     params.toolName === "send_whatsapp_message"
   ) {
     const dispatchRes = await dispatchOmnichannelWhatsApp({
-      phone: params.parameters.clientPhone || params.parameters.phone || params.parameters.to || "+918840301998",
+      phone: params.parameters.clientPhone || params.parameters.phone || params.parameters.to || "+919000000000",
       clientName: params.parameters.clientName || "Valued Client",
       amount: params.parameters.amountDue || params.parameters.amount || 1500,
       invoiceNumber: params.parameters.invoiceNumber || "INV-1042",
@@ -108,7 +108,7 @@ export async function triggerMcpRecoveryActions(
   invoice: Invoice,
   paymentLink: string
 ): Promise<McpDispatchResult> {
-  const debtorPhone = invoice.debtorPhone || invoice.debtor?.phone || "+918840301998";
+  const debtorPhone = invoice.debtorPhone || invoice.debtor?.phone || "+919000000000";
   const debtorName = invoice.debtorName || invoice.debtor?.contactPerson || "Client";
   const amountDue = invoice.amountDue ?? invoice.amount ?? 1500;
 

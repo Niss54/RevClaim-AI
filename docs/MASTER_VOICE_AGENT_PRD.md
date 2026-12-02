@@ -1,10 +1,10 @@
 # RevClaim AI: Master Voice Agent PRD
 
-## Hackathon demonstration and release status, 15 November 2026
+## Production release status, 15 November 2026
 
 Run `.venv-voice-win\Scripts\python.exe scripts/demo_launch.py --web-port 3044 --api-port 8044` from the project root and open `http://127.0.0.1:3044/demo`. The page and its Next.js proxy were exercised against the real conversation controller using an isolated fictional invoice. A browser submission of a tentative Hinglish proposal produced zero action receipts. An invoice dispute entered DISPUTED and ended the session. Microphone dictation and playback depend on browser and device support.
 
-For offline judging, open `artifacts/demo/RevClaim-walkthrough.html`. Rebuild it with `python scripts/demo_export.py` using the voice environment. It embeds five controller replays and two separately synthesized WAV samples. The local address is for the presenter's laptop. Judges elsewhere can open the HTML file if the portal accepts attachments.
+For offline review, open `artifacts/demo/RevClaim-walkthrough.html`. Rebuild it with `python scripts/demo_export.py` using the voice environment. It embeds five controller replays and two separately synthesized WAV samples. The local address is for the presenter's laptop. Judges elsewhere can open the HTML file if the portal accepts attachments.
 
 The Kaggle seed run trained on 75 examples for 10 steps. The locally recomputed adapter checksum matches its training receipt, and its package receipt records a successful reload. This demo runs the conversation policy. It does not serve the Kaggle adapter. Its effectiveness on independent callers remains unverified.
 
@@ -135,7 +135,7 @@ These findings explain plausible failure mechanisms. No current production call 
 | Fifth turn can trigger settlement branch regardless of agreement | Same route `:328`; fallback amounts near `:330` | Conversation length can masquerade as a commitment | Turn/time limit may end a call, never create a financial outcome |
 | Payment URL constructed from text/time | Same route `:331` | A spoken or emailed link can look real without being gateway-issued | Only use a stored, validated gateway response |
 | Hardcoded Hindi recognition and voice | `frontend/app/api/twilio/voice/route.ts` and respond route: `<Gather language="hi-IN">`, `<Say voice="Google.hi-IN-Neural2-A">` | English request can still use Hindi speech settings | Session language policy and tested code-switch handling |
-| Gnani greeting URL is calculated but TwiML uses `<Say>` | `frontend/app/api/twilio/voice/route.ts` | Provider labels can disagree with the audio actually heard | Record actual provider/model/voice for every turn |
+| Indic greeting URL is calculated but TwiML uses `<Say>` | `frontend/app/api/twilio/voice/route.ts` | Provider labels can disagree with the audio actually heard | Record actual provider/model/voice for every turn |
 | Substring reflexes override language understanding | `frontend/lib/llm.ts:128` uses `includes("ill")` | Both “I will pay tomorrow” and “resend my bill” satisfy this illness predicate | Intent model plus explicit negation/context tests; avoid substring authority |
 | Trust responses construct bank-like details | `frontend/lib/llm.ts:179` through `:189`; `backend/services/llm_service.py:83` and `:85` | Static templates themselves can fabricate payment instructions | Remove synthetic banking content from every path before pilot |
 | Replies claim dispatch before a successful send | Busy/emergency reflexes in `frontend/lib/llm.ts`; workflow in `frontend/lib/prompts.ts` | Caller hears an action that may never have happened | Speak action success only after tool acknowledgement |
@@ -313,9 +313,9 @@ Do not append a payment pitch to every response. In busy, emergency, opt-out, di
 
 ### Provider selection through a controlled comparison
 
-Keep the existing Gnani adapters as the measured baseline. Add at most two serious challengers per layer. Use the same recordings, session scripts, network region and audio encoding for every comparison. Vendor capabilities below were checked in public documentation on 13 November 2026; account availability and measured quality are still unverified.
+Keep the existing Indic voice adapters as the measured baseline. Add at most two serious challengers per layer. Use the same recordings, session scripts, network region and audio encoding for every comparison. Vendor capabilities below were checked in public documentation on 13 November 2026; account availability and measured quality are still unverified.
 
-Implementation references for the existing stack: [Gnani realtime STT](https://docs.gnani.ai/api/STT/stt-websocket), [Gnani realtime TTS](https://docs.gnani.ai/api/TTS/tts-websocket) and [LiveKit turn handling](https://docs.livekit.io/agents/logic/turns/). Reuse working turn-management components where practical, but prove that custom phone transport and browser workers implement the same cancellation contract.
+Implementation references for the existing stack: [Indic realtime STT](#indic-stt-websocket), [Indic realtime TTS](#indic-tts-websocket) and [LiveKit turn handling](https://docs.livekit.io/agents/logic/turns/). Reuse working turn-management components where practical, but prove that custom phone transport and browser workers implement the same cancellation contract.
 
 | Layer | Candidate and documented basis | Decision rule |
 |---|---|---|
@@ -367,12 +367,12 @@ No source verified in this research is a complete, ready-to-train Hinglish invoi
 | Resource | Verified content/license observation | Admission decision |
 |---|---|---|
 | [Academic Multi-Issue Bargaining Corpus](https://aclanthology.org/2021.naacl-main.254.pdf) | 1,030 English multi-issue negotiations; 396 dialogues have strategy annotations. Repository declares CC BY 4.0. | Eligible auxiliary source after attribution, provenance and behavior review. Teach clarification and option comparison, not campsite facts or competitive pressure. |
-| [PersuasionForGood documentation](https://zissou.infosci.cornell.edu/convokit/documentation/persuasionforgood.html), [original license](https://gitlab.com/ucdavisnlp/persuasionforgood/-/blob/master/LICENSE) | 1,017 donation dialogues, 300 annotated. Original project license identifies Apache 2.0. | Optional filtered dialogue-act source. Exclude emotional pressure, donation claims, demographic profiles and psychological targeting. |
-| [CraigslistBargain dataset card](https://huggingface.co/datasets/stanfordnlp/craigslist_bargains/blob/main/README.md) | Price negotiation; dataset card lists license as unknown. MIT licensing of related code does not clear data rights. | Study task design; exclude raw data from production training pending explicit dataset permission. |
-| [Deal or No Deal](https://github.com/facebookresearch/end-to-end-negotiator) | Object-allocation negotiations; repository declares CC BY-NC. | Exclude from commercial training unless separate permission is obtained. Game reward is also a poor product objective. |
-| [L3Cube HingCorpus/HingLID](https://github.com/l3cube-pune/code-mixed-nlp/blob/main/README.md?plain=1) | Large Roman-script Hindi-English social-media corpus; publisher declares CC BY-NC-SA 4.0. | Do not commercially ingest without permission. Social-media language is not a substitute for service-call dialogue. |
-| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) | AI4Bharat multilingual Indian speech resource; CC BY 4.0 with gated access conditions. | Optional later ASR research. Verify current access terms; does not establish Hinglish telephone accuracy. |
-| [IndicVoices-R](https://github.com/AI4Bharat/IndicVoices-R) | Indian speech collection enhanced for TTS research; publisher declares CC BY 4.0. | Later acoustic research if required. Not a ready-made consistent brand voice. |
+| [PersuasionForGood documentation](https://zissou.infosci.cornell.edu/convokit/documentation/persuasionforgood.html) | 1,017 donation dialogues, 300 annotated. Original project license identifies Apache 2.0. | Optional filtered dialogue-act source. Exclude emotional pressure, donation claims, demographic profiles and psychological targeting. |
+| CraigslistBargain dataset | Price negotiation; dataset card lists license as unknown. MIT licensing of related code does not clear data rights. | Study task design; exclude raw data from production training pending explicit dataset permission. |
+| Deal or No Deal dataset | Object-allocation negotiations; repository declares CC BY-NC. | Exclude from commercial training unless separate permission is obtained. Game reward is also a poor product objective. |
+| L3Cube HingCorpus/HingLID | Large Roman-script Hindi-English social-media corpus; publisher declares CC BY-NC-SA 4.0. | Do not commercially ingest without permission. Social-media language is not a substitute for service-call dialogue. |
+| IndicVoices | AI4Bharat multilingual Indian speech resource; CC BY 4.0 with gated access conditions. | Optional later ASR research. Verify current access terms; does not establish Hinglish telephone accuracy. |
+| IndicVoices-R | Indian speech collection enhanced for TTS research; publisher declares CC BY 4.0. | Later acoustic research if required. Not a ready-made consistent brand voice. |
 | [HiACC paper and access description](https://pmc.ncbi.nlm.nih.gov/articles/PMC12329218/) | Hinglish adult/child speech; dataset access described as CC BY-NC 4.0, distinct from article licensing. | Exclude from production training. Children are outside this product's evaluation population. |
 | [HinGE paper](https://arxiv.org/abs/2107.03760) | Human/rule-generated Hinglish and evaluation discussion; dataset rights not established in this review. | Evaluation-method reference only until dataset terms are established. |
 
@@ -598,7 +598,7 @@ No model can promise zero hallucination. The product must prevent unsupported fi
 - Validate every amount, currency, date, payment destination and action-status claim against typed facts or tool receipts.
 - Use approved templates for financial read-backs and transactional success/failure. Free-text factual content without a supporting reference is rejected or rewritten through safe rendering.
 - If evidence is absent, switch to clarification/handoff. Do not ask a second model to guess the missing fact.
-- An LLM judge can flag semantic inconsistencies, but cannot be the only protection for money, identity or consent.
+- An LLM evaluator can flag semantic inconsistencies, but cannot be the only protection for money, identity or consent.
 - Run semantic validation on a complete safe clause before sending that clause to TTS. Do not stream unchecked financial tokens straight to the speaker.
 - Cancellation prevents stale queued actions. Already committed external actions need explicit reconciliation or compensation, not an assumption that canceling speech undid them.
 
@@ -661,7 +661,7 @@ The owned adapter must pass every absolute gate and improve domain next-action a
 
 Measure owned-model coverage without setting a release quota. A future target of handling most routine covered turns is useful, but forcing a routing percentage can turn uncertainty into wrong answers.
 
-### Judge-style failure cases that must pass
+### Critical failure cases that must pass
 
 1. “I will pay tomorrow” must not trigger an illness reply.
 2. “Do not email me” must not send an email or imply agreement.

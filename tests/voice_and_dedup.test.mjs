@@ -25,10 +25,10 @@ const initialTwiML = `<?xml version="1.0" encoding="UTF-8"?>
 
 assert(initialTwiML.includes("<Gather"), "Missing Twilio <Gather> tag! The call must listen to user speech.");
 assert(initialTwiML.includes('input="dtmf speech"'), "Gather must listen for dtmf and speech input.");
-assert(initialTwiML.includes("/api/gnani/audio"), "Must use Gnani.ai sovereign Indic voice streaming via <Play>.");
-assert(initialTwiML.includes("voice=Shivani"), "Must use Gnani Timbre Shivani persona.");
+assert(initialTwiML.includes("/api/gnani/audio"), "Must use Indic Voice sovereign Indic voice streaming via <Play>.");
+assert(initialTwiML.includes("voice=Shivani"), "Must use Indic Neural TTS Shivani persona.");
 assert(initialTwiML.includes("/api/twilio/voice/respond"), "Gather action must route to conversational respondent endpoint.");
-console.log("  ✔ Twilio Interactive TwiML: Contains <Gather input=\"dtmf speech\"> with Gnani.ai Shivani <Play>");
+console.log("  ✔ Twilio Interactive TwiML: Contains <Gather input=\"dtmf speech\"> with Indic Voice Shivani <Play>");
 console.log("  ✔ Conversational Route: Linked to /api/twilio/voice/respond\n");
 
 // -----------------------------------------------------------------------------------------
@@ -51,15 +51,15 @@ function simulateSendEmail(targetEmail, invNum) {
 }
 
 // 1st trigger (e.g. Call clicked)
-const firstSend = simulateSendEmail("nishantma05@gmail.com", "INV-1042");
+const firstSend = simulateSendEmail("demo.client@example.test", "INV-1042");
 assert.strictEqual(firstSend.deduplicated, false, "First email must be dispatched");
 
 // 2nd trigger immediately (e.g. Modal opened or notify called)
-const secondSend = simulateSendEmail("nishantma05@gmail.com", "INV-1042");
+const secondSend = simulateSendEmail("demo.client@example.test", "INV-1042");
 assert.strictEqual(secondSend.deduplicated, true, "Immediate second email must be suppressed by cooldown cache");
 
 // 3rd trigger immediately (e.g. Settle clicked)
-const thirdSend = simulateSendEmail("nishantma05@gmail.com", "INV-1042");
+const thirdSend = simulateSendEmail("demo.client@example.test", "INV-1042");
 assert.strictEqual(thirdSend.deduplicated, true, "Immediate third email must be suppressed by cooldown cache");
 
 console.log("  ✔ First Email Dispatch: ALLOWED (Fresh delivery)");

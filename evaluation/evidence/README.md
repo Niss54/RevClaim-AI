@@ -1,4 +1,4 @@
-﻿# 📸 RevClaim AI — Ground-Truth Evidence & Live Screenshot Dossier
+# 📸 RevClaim AI — Ground-Truth Evidence & Live Screenshot Dossier
 
 > **Audited Domains:** `test.checkout.razorpaypayments.com` · `samadhaan.msme.gov.in` · `business-standard.com` · `economictimes.indiatimes.com` · `localhost:3000`  
 > **Captured Via:** Chrome DevTools MCP Direct Browser Automation (Zero Simulated Mocks)  
@@ -64,7 +64,7 @@
 ### 7. Real-Time Recovery & Telephony Analytics Dashboard
 ![Real-Time Recovery & Telephony Analytics Dashboard](./04_analytics_and_telephony_dashboard.png)
 - **Financial Performance:** Real-time tracking of gross recovered capital, recovery rates, and net disbursements.
-- **AI Latency:** LiveKit WebRTC ping, Gnani.ai inference latency, and Groq reasoning token efficiency.
+- **AI Latency:** LiveKit WebRTC ping, Indic TTS/STT inference latency, and Groq reasoning token efficiency.
 
 ---
 

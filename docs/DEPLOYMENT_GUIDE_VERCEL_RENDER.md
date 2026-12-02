@@ -12,7 +12,7 @@ The frontend is a modern **Next.js 15 (App Router)** application located in the 
 ### Step 1: Connect GitHub Repository
 1. Log in to [vercel.com](https://vercel.com).
 2. Click **"Add New..."** ➔ **"Project"**.
-3. Select your repository: `Niss54/Gnani-AI-2026`.
+3. Select your repository: `Niss54/RevClaim-AI`.
 
 ### Step 2: Configure Project Settings
 - **Framework Preset:** `Next.js`
@@ -32,7 +32,7 @@ NEXT_PUBLIC_APP_URL=https://<your-vercel-domain>.vercel.app
 # Server-Side APIs (Never exposed to client)
 SUPABASE_SERVICE_ROLE_KEY=<your_supabase_service_role_key>
 GROQ_API_KEY=<your_groq_api_key>
-GNANI_API_KEY=<your_gnani_api_key>
+INDIC_VOICE_API_KEY=<your_voice_api_key>
 LIVEKIT_API_KEY=<your_livekit_api_key>
 LIVEKIT_API_SECRET=<your_livekit_api_secret>
 RAZORPAY_KEY_ID=<your_razorpay_key_id>
@@ -56,7 +56,7 @@ The repository includes a ready-to-use `render.yaml` Infrastructure-as-Code Blue
 ### Method 1: Using Render Blueprint (`render.yaml`)
 1. Log in to [dashboard.render.com](https://dashboard.render.com).
 2. Click **"New +"** ➔ **"Blueprint"**.
-3. Select `Niss54/Gnani-AI-2026`.
+3. Select `Niss54/RevClaim-AI`.
 4. Render will parse `render.yaml` and provision:
    - `revclaim-ai-backend` (FastAPI Python 3.11 web service)
    - `revclaim-ai-frontend` (Optional Next.js web service)
@@ -65,7 +65,7 @@ The repository includes a ready-to-use `render.yaml` Infrastructure-as-Code Blue
 
 ### Method 2: Manual Web Service Setup
 1. Click **"New Web Service"** on Render.
-2. Select your repository `Niss54/Gnani-AI-2026`.
+2. Select your repository `Niss54/RevClaim-AI`.
 3. Set:
    - **Root Directory:** `backend`
    - **Runtime:** `Python 3`

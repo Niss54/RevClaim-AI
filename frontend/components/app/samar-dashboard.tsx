@@ -169,7 +169,7 @@ function formatRelativeTime(timestamp: number): string {
   return _rtf.format(Math.round(diffSec / 86400), 'day');
 }
 
-// 26 Pan-India & South Asian Languages Supported Catalogue (Bhashini + Gnani Sovereign Stack)
+// 26 Pan-India & South Asian Languages Supported Catalogue (Bhashini + Indic Voice Stack)
 const LANGUAGES = BHASHINI_LANGUAGES;
 const QUICK_SUGGESTIONS: Record<string, string[]> = MULTILINGUAL_RECOVERY_SUGGESTIONS;
 
@@ -352,7 +352,7 @@ export function SamarDashboard() {
     initials: 'NM',
   });
 
-  // Autonomous In-Browser Voice & Negotiation Engine (Gemini/Groq LLM + Gnani.ai TTS + Gnani Prisma STT)
+  // Autonomous In-Browser Voice & Negotiation Engine (Gemini/Groq LLM + Indic Voice TTS + Indic Neural STT)
   const [localMessages, setLocalMessages] = useState<ChatMessageItem[]>([]);
   const [isAutonomousActive, setIsAutonomousActive] = useState(false);
   const [autonomousPhase, setAutonomousPhase] = useState<'idle' | 'listening' | 'speaking' | 'thinking'>('idle');
@@ -682,7 +682,7 @@ export function SamarDashboard() {
     });
   }, [localMessages, activeChatId]);
 
-  // Synthesize and speak Sarah's voice using Gnani.ai Indic Voice Engine (/api/tts)
+  // Synthesize and speak Sarah's voice using Indic Neural Voice Engine (/api/tts)
   const speakSarah = async (text: string) => {
     try {
       setAutonomousPhase('speaking');
@@ -735,7 +735,7 @@ export function SamarDashboard() {
     }
   };
 
-  // Gnani Prisma Speech-to-Text Listener
+  // Indic Speech-to-Text Listener
   const startPrismaListening = () => {
     if (typeof window === 'undefined') return;
     const SpeechRecognitionClass =
@@ -757,7 +757,7 @@ export function SamarDashboard() {
 
       rec.onstart = () => {
         setIsPrismaListening(true);
-        toast.info(`🎙️ Gnani Prisma Mic Active (${speechLocale}): ${t('gnaniVoiceIntakeSubtitle')}`);
+        toast.info(`🎙️ Indic Voice Mic Active (${speechLocale}): ${t('gnaniVoiceIntakeSubtitle')}`);
       };
       rec.onresult = (event: any) => {
         const transcript = event.results[0][0].transcript;
@@ -776,7 +776,7 @@ export function SamarDashboard() {
       rec.start();
       prismaRecRef.current = rec;
     } catch (e) {
-      console.warn('Gnani Prisma SpeechRecognition error:', e);
+      console.warn('Indic SpeechRecognition error:', e);
       setIsPrismaListening(false);
     }
   };
@@ -904,78 +904,13 @@ export function SamarDashboard() {
       setLocalMessages((prev) => [...prev, userMsg]);
       setAutonomousPhase('thinking');
 
-      const lower = text.toLowerCase();
-      const isPaymentIntent =
-        lower.includes('payment') ||
-        lower.includes('pay') ||
-        lower.includes('link') ||
-        lower.includes('razorpay') ||
-        lower.includes('email') ||
-        lower.includes('settle') ||
-        lower.includes('upi') ||
-        lower.includes('qr') ||
-        lower.includes('bhej') ||
-        lower.includes('receipt') ||
-        lower.includes('invoice');
-
-      let checkoutLink = 'https://rzp.io/i/demo_pay';
-
-      if (isPaymentIntent) {
-        // 1. Generate live Razorpay checkout link
-        try {
-          const chkRes = await fetch('/api/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              invoiceId: 'INV-1042',
-              amount: 45000,
-              customerEmail: 'nishantma05@gmail.com',
-              customerName: 'Rahul Sharma',
-            }),
-          });
-          if (chkRes.ok) {
-            const chkData = await chkRes.json();
-            if (chkData?.checkoutUrl) {
-              checkoutLink = chkData.checkoutUrl;
-            }
-          }
-        } catch (e) {
-          console.warn('Checkout link generation fallback:', e);
-        }
-
-        // 2. Dispatch real multi-tile settlement statement to nishantma05@gmail.com via Resend & WhatsApp
-        try {
-          const notifyRes = await fetch('/api/notify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              phone: '+918840301998',
-              email: 'nishantma05@gmail.com',
-              clientName: 'Rahul Sharma',
-              invoiceNumber: 'INV-1042',
-              amount: 45000,
-              checkoutUrl: checkoutLink,
-              channel: 'both',
-              deliverable: 'Full-Stack AI Voice Agents & Next.js Cockpit Architecture',
-              debtorCompany: 'Acme Creative Studios',
-              daysOverdue: 14,
-            }),
-          });
-          if (notifyRes.ok) {
-            toast.success('⚡ Official Razorpay settlement statement delivered to nishantma05@gmail.com & WhatsApp!');
-          }
-        } catch (e) {
-          console.warn('Notification dispatch fallback:', e);
-        }
-      }
-
       const res = await fetch('/api/negotiate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          debtorName: 'Rahul Sharma',
-          invoiceNumber: 'INV-1042',
+          debtorName: 'Demo Contact',
+          invoiceNumber: 'DEMO-1042',
           amountDue: 45000,
           currency: 'INR',
           preferredLanguage: selectedLang,
@@ -986,7 +921,7 @@ export function SamarDashboard() {
         }),
       });
 
-      let replyText = t('sarahPaymentDispatchedFallback');
+      let replyText = 'Unable to reach negotiation service. Please retry or use the /demo sandbox.';
 
       if (res.ok) {
         const data = await res.json();
@@ -1000,13 +935,10 @@ export function SamarDashboard() {
         message: replyText,
         isUser: false,
         timestamp: Date.now(),
-        paymentLinkUrl: isPaymentIntent ? checkoutLink : undefined,
-        amount: isPaymentIntent ? 45000 : undefined,
-        invoiceNumber: isPaymentIntent ? 'INV-1042' : undefined,
       };
       setLocalMessages((prev) => [...prev, sarahMsg]);
 
-      // Speak reply via Gnani.ai Indic voice!
+      // Speak reply via Indic Neural voice!
       await speakSarah(replyText);
     } catch (error) {
       console.error('Error negotiating turn:', error);
@@ -1558,7 +1490,7 @@ export function SamarDashboard() {
 
             {/* 3. View GitHub */}
             <a
-              href="https://github.com/Niss54/Gnani-AI-2026"
+              href="https://github.com/Niss54/RevClaim-AI"
               target="_blank"
               rel="noopener noreferrer"
               className="clay-btn flex size-8.5 items-center justify-center rounded-xl text-slate-700 transition-transform hover:scale-105 hover:text-slate-950 active:scale-95"
@@ -1745,7 +1677,7 @@ export function SamarDashboard() {
                         body: JSON.stringify({
                           invoiceId: inv.id || inv.invoiceNumber,
                           amount: inv.amountDue || inv.amount || 5000,
-                          customerEmail: inv.debtorEmail || 'nishantma05@gmail.com',
+                          customerEmail: inv.debtorEmail || 'demo.client@example.test',
                           customerName: inv.debtorName || 'Valued Client',
                         }),
                       });
@@ -1995,7 +1927,7 @@ export function SamarDashboard() {
                                           <ExternalLink className="size-3" />
                                         </a>
                                         <a
-                                          href={`https://wa.me/918840301998?text=${encodeURIComponent(`Namaste Rahul ji, here is your verified Razorpay settlement link for invoice ${m.invoiceNumber || 'INV-1042'}: ${m.paymentLinkUrl || 'https://rzp.io/i/demo_pay'}`)}`}
+                                          href={`https://wa.me/919000000000?text=${encodeURIComponent(`Namaste Rahul ji, here is your verified Razorpay settlement link for invoice ${m.invoiceNumber || 'INV-1042'}: ${m.paymentLinkUrl || 'https://rzp.io/i/demo_pay'}`)}`}
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-900/40 px-3.5 py-2.5 text-xs font-bold text-emerald-200 transition-all hover:bg-emerald-800/40 active:scale-95"
@@ -2008,7 +1940,7 @@ export function SamarDashboard() {
                                       <div className="mt-2.5 flex items-center justify-between border-t border-emerald-500/10 pt-2 text-[10px] text-emerald-300/80">
                                         <span className="flex items-center gap-1">
                                           <CheckCircle2 className="size-3 text-emerald-400" />
-                                          Dispatched to nishantma05@gmail.com & WhatsApp
+                                          Dispatched to demo.client@example.test & WhatsApp
                                         </span>
                                         <span className="font-mono text-slate-400">Instant UPI • Cards • NetBanking</span>
                                       </div>
@@ -2181,7 +2113,7 @@ export function SamarDashboard() {
 
                   {/* Input and Controls Row */}
                   <div className="flex items-center gap-2">
-                    {/* Gnani Prisma Indic Mic Button */}
+                    {/* Indic Voice Mic Button */}
                     <button
                       onClick={togglePrismaMic}
                       className={cn(
@@ -2190,7 +2122,7 @@ export function SamarDashboard() {
                           ? 'clay-btn-danger text-white animate-pulse ring-2 ring-rose-400'
                           : 'text-slate-700 hover:text-slate-950 dark:text-zinc-200'
                       )}
-                      title={isPrismaListening ? 'Gnani Prisma Mic Listening: Speak now (Click to stop)' : 'Click to speak with Gnani Prisma Indic Mic'}
+                      title={isPrismaListening ? 'Indic Voice Mic Listening: Speak now (Click to stop)' : 'Click to speak with Indic Voice Mic'}
                     >
                       <Mic className={cn('size-4 stroke-[2.5]', isPrismaListening && 'animate-spin')} />
                     </button>
@@ -2277,7 +2209,7 @@ export function SamarDashboard() {
         }}
       />
 
-      {/* Auth Modal with Demo Mode for Judges & OAuth */}
+      {/* Auth Modal with Demo Mode & OAuth */}
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}

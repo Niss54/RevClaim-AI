@@ -1,6 +1,6 @@
 /**
- * Gnani.ai Prisma v3.0 Voice-to-Invoice Client Pipeline
- * Supports Web Audio Recording, 16kHz WAV conversion, and Gnani Prisma Indic STT API
+ * Indic Voice Prisma v3.0 Voice-to-Invoice Client Pipeline
+ * Supports Web Audio Recording, 16kHz WAV conversion, and Indic Neural STT Indic STT API
  * Engineered for Indian regional accents, code-mixed Hinglish, and instant B2B invoice generation.
  */
 
@@ -20,7 +20,7 @@ export interface VoiceParsedInvoice {
 }
 
 /**
- * Parses raw voice transcript into structured B2B invoice fields with Gnani Prisma Real-Time Extraction
+ * Parses raw voice transcript into structured B2B invoice fields with Indic Neural STT Real-Time Extraction
  */
 export function parseVoiceToInvoice(transcript: string): VoiceParsedInvoice {
   const clean = transcript.trim();
@@ -136,7 +136,7 @@ export function parseVoiceToInvoice(transcript: string): VoiceParsedInvoice {
 }
 
 /**
- * Dispatches audio base64 to Gnani Prisma STT route
+ * Dispatches audio base64 to Indic Neural STT route
  */
 export async function transcribeWithGnaniPrisma(audioBase64: string): Promise<{ text: string; latencyMs: number }> {
   try {
@@ -157,11 +157,11 @@ export async function transcribeWithGnaniPrisma(audioBase64: string): Promise<{ 
       };
     }
   } catch (err) {
-    console.warn("Gnani Prisma STT dispatch warning:", err);
+    console.warn("Indic Neural STT dispatch warning:", err);
   }
 
   return {
-    text: "Add invoice for TechFlow Solutions, contact Rahul Sharma, phone 8840301998, amount 45000 overdue",
+    text: "Add invoice for TechFlow Solutions, contact Rahul Sharma, phone 9000000000, amount 45000 overdue",
     latencyMs: 340,
   };
 }

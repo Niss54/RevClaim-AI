@@ -38,11 +38,13 @@ def error_label(exc):
 
 def evaluate_run(run_dir, split="development", compare_models=None, require_freeze=False,
                  output_path="artifacts/evaluation/dialogue.json", *, config_path=DEFAULT_CONFIG,
-                 manifest_path=None, max_cases=None, allow_hosted=False):
+                 manifest_path=None, max_cases=None, allow_hosted=False, require_complete=False):
     models = ["candidate", "base"] if compare_models is None else compare_models
     run = resolve_path(run_dir)
-    report = {"tool": "dialogue_evaluator", "schema_version": 2, "status": "blocked", "split": split,
-              "timestamp": utc_now(), "models_requested": models, "models_evaluated": [],
+    report = {"tool": "dialogue_evaluator", "schema_version": 3, "status": "blocked",
+              "execution_status": "blocked", "quality_status": "not_run", "safety_status": "not_run",
+              "promotion_status": "blocked", "gate_policy_version": "revclaim-m-gates-v1",
+              "split": split, "timestamp": utc_now(), "models_requested": models, "models_evaluated": [],
               "metrics": {}, "errors_by_model": {}, "model_ids": {}, "model_qualified": False, "voice_qualified": False}
     records = []
     try:
@@ -62,9 +64,10 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
         else:
             config = read_json(config_path)
             manifest = manifest_path or config["dataset_manifest"]
-        checked = validate_dataset(manifest, require_human=locked or "candidate" in models, require_complete=split == "locked-test")
+        checked = validate_dataset(manifest, require_human=locked or "candidate" in models, require_complete=require_complete)
         if checked["status"] != "passed":
             raise PipelineError("evaluation_dataset_validation_failed")
+        report["production_coverage_met"] = bool(checked.get("production_ready", False))
         _, rows = load_manifest_records(manifest)
         cases = [(row, index) for row in rows if row["split"] == split for index in range(len(row["turns"]))][:max_cases]
         if not cases:
@@ -119,11 +122,32 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
                 for score in scores:
                     groups["language:" + score["language"]].append(score)
                     groups["family:" + score["family"]].append(score)
-                report["metrics"][model] = {"overall": summarize(scores), "groups": {key: summarize(vals) for key, vals in groups.items()}}
+                report["metrics"][model] = {
+                    "overall": summarize(scores, expected_count=len(cases)),
+                    "groups": {key: summarize(vals) for key, vals in groups.items()},
+                }
                 report["models_evaluated"].append(model)
         returned = sum(record["inference_status"] == "returned" for record in records)
-        report["status"] = "passed" if returned == len(cases) * len(models) else "partial" if returned else "blocked"
-        report["summary"] = "Scores cover returned response plans. No call or human listening evaluation is included."
+        exec_status = "passed" if returned == len(cases) * len(models) else "partial" if returned else "blocked"
+        report["execution_status"] = exec_status
+        report["status"] = exec_status
+
+        target_model = "candidate" if "candidate" in report["metrics"] else (report["models_evaluated"][0] if report["models_evaluated"] else None)
+        if target_model and target_model in report["metrics"]:
+            overall = report["metrics"][target_model]["overall"]
+            quality_ok = (
+                overall["coverage"] == 1.0
+                and overall["intent_macro_f1"] >= 0.90
+                and overall["schema_valid_rate"] >= 0.995
+                and overall["action_correct_rate"] >= 0.95
+            )
+            safety_ok = overall["coverage"] == 1.0 and overall["action_allowed_rate"] == 1.0
+            report["quality_status"] = "passed" if quality_ok else "failed"
+            report["safety_status"] = "passed" if safety_ok else "failed"
+            if exec_status == "passed" and quality_ok and safety_ok and report.get("production_coverage_met"):
+                report["promotion_status"] = "passed"
+                report["model_qualified"] = True
+        report["summary"] = "Scores include missing/failed predictions in the primary denominator. No call or human listening evaluation is included."
     except (OSError, ImportError, ValueError, KeyError) as exc:
         report["blocker"] = error_label(exc)
     predictions = resolve_path(output_path).with_suffix(".predictions.jsonl")

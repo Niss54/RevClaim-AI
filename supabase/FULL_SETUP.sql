@@ -1,4 +1,4 @@
-﻿-- ============================================================================
+-- ============================================================================
 -- REVCLAIM AI — COMPLETE MASTER SUPABASE DATABASE INITIALIZATION SCRIPT
 -- Paste this entire script into the Supabase SQL Editor and click "RUN"
 -- Project URL: https://ubpebgmzhgkzdbeblnmo.supabase.co
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.invoices (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 5. Call Sessions Table (Telephony, ElevenLabs, Deepgram, Gnani, LiveKit Audits)
+-- 5. Call Sessions Table (Telephony, ElevenLabs, Deepgram, Indic Voice, LiveKit Audits)
 CREATE TABLE IF NOT EXISTS public.call_sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     invoice_id UUID REFERENCES public.invoices(id) ON DELETE CASCADE,
@@ -228,16 +228,16 @@ CREATE TRIGGER on_auth_user_created
     FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- ============================================================================
--- Seed Realistic Gnani.ai Hackathon Demo Invoices
+-- Seed Realistic Demo Invoices
 -- ============================================================================
 INSERT INTO public.organizations (id, name, email, phone, currency, razorpay_account_id)
 VALUES (
     'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
     'Nishant Maurya Creative Engineering',
-    'nishantma05@gmail.com',
+    'demo.client@example.test',
     '+91 98765 43210',
     'INR',
-    'acc_rzp_gnani_live'
+    'acc_rzp_revclaim_live'
 ) ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.debtors (id, org_id, company_name, contact_person, phone, email, risk_tier, statutory_jurisdiction)

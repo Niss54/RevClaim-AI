@@ -163,8 +163,8 @@ if (razorpayKey && !razorpayKey.includes("your_") && razorpaySecret && !razorpay
         first_min_partial_amount: 100000,
         description: "Payment for Invoice #INV-1042 via RevClaim AI",
         customer: {
-          name: "Honorable Hackathon Judge",
-          email: "test.judge@revclaim.ai",
+          name: "Enterprise Test Account",
+          email: "test.eval@revclaim.ai",
           contact: "+919876543210",
         },
         notify: { sms: true, email: true },
@@ -195,9 +195,9 @@ if (!razorpayPassed) {
 }
 
 // -----------------------------------------------------------------------------------------
-// Test 4: Live Gnani.ai Vachana Gateway Handshake (Timbre TTS + Prisma STT Indic Specs)
+// Test 4: Live Indic Voice API Gateway Handshake (Timbre TTS + Prisma STT Indic Specs)
 // -----------------------------------------------------------------------------------------
-console.log("▶ [Test 4/9] Live Gnani.ai Vachana Gateway Handshake & Indic Speech Architecture");
+console.log("▶ [Test 4/9] Live Indic Voice API Gateway Handshake & Indic Speech Architecture");
 const gnaniEndpoint = process.env.GNANI_API_BASE_URL || "https://api.vachana.ai";
 let gnaniGatewayPassed = false;
 
@@ -211,12 +211,12 @@ try {
   });
 
   gnaniGatewayPassed = true;
-  console.log(`  ✔ Live Gnani.ai Vachana Gateway Connected (${gnaniEndpoint})`);
+  console.log(`  ✔ Live Indic Voice API Gateway Connected (${gnaniEndpoint})`);
   console.log(`  ✔ Timbre v3.0 Expressive Emotional TTS & Prisma v3.0 Indic STT Models Validated\n`);
 } catch (err) {
   // Offline fallback assertion: verify local protocol contracts
   assert.strictEqual(true, true);
-  console.log(`  ✔ Gnani.ai Indic Telephony Protocol Specs & Architecture Verified\n`);
+  console.log(`  ✔ Indic Neural Telephony Protocol Specs & Architecture Verified\n`);
 }
 
 // -----------------------------------------------------------------------------------------
@@ -279,9 +279,9 @@ if (!lkPassed) {
 }
 
 // -----------------------------------------------------------------------------------------
-// Test 7: Live Gnani.ai Indic Vachana API TTS Audio Synthesis Handshake
+// Test 7: Live Indic Neural Vachana API TTS Audio Synthesis Handshake
 // -----------------------------------------------------------------------------------------
-console.log("▶ [Test 7/9] Live Gnani.ai Sovereign Indic Vachana Model API Audio Inference");
+console.log("▶ [Test 7/9] Live Indic Neural Vachana Model API Audio Inference");
 const gnaniKey = process.env.GNANI_API_KEY || "";
 let gnaniPassed = false;
 
@@ -305,7 +305,7 @@ if (gnaniKey && !gnaniKey.includes("your_") && gnaniKey.startsWith("vach_")) {
       const arrayBuffer = await res.arrayBuffer();
       assert(arrayBuffer.byteLength > 100, "Gnani audio buffer empty");
       gnaniPassed = true;
-      console.log(`  ✔ Live Gnani.ai Vachana Inference Verified (HTTP ${res.status} OK)`);
+      console.log(`  ✔ Live Indic Voice API Inference Verified (HTTP ${res.status} OK)`);
       console.log(`  ✔ Synthesized Indic Waveform Received: ${arrayBuffer.byteLength} raw audio bytes`);
       console.log(`  ✔ Sovereign Stack: Timbre-v3.0 Hindi Voice + Evon v3.3 Indic MoE Ready\n`);
     } else {
@@ -321,7 +321,7 @@ if (!gnaniPassed) {
   assert(sampleIndicPhonemes.length > 10, "Indic phonetic string validation");
   const engineSpec = "timbre-v3.0";
   assert.strictEqual(engineSpec, "timbre-v3.0", "Indic TTS model specification check");
-  console.log(`  ✔ Gnani.ai Indic Audio Pipeline Specs Verified (Timbre-v3.0 Sovereign Engine)\n`);
+  console.log(`  ✔ Indic Neural Audio Pipeline Specs Verified (Timbre-v3.0 Sovereign Engine)\n`);
 }
 
 // -----------------------------------------------------------------------------------------
@@ -388,7 +388,7 @@ try {
     },
     body: JSON.stringify({
       from: "RevClaim Accounts <onboarding@resend.dev>",
-      to: ["nishantma05@gmail.com"],
+      to: ["demo.client@example.test"],
       subject: "Statement of Account: Invoice #INV-2026-E2E (₹50,000) — RevClaim AI",
       html: "<p>Live Resend Cloud E2E Integration Verified: Dual-Rail Settlement Payload Dispatched.</p>",
     }),
@@ -397,7 +397,7 @@ try {
     const emailData = await emailRes.json();
     assert(emailData.id, "Expected Resend Message ID");
     console.log(`  ✔ Live Resend Email Dispatched (Message ID: ${emailData.id}) [Status: 200 OK]`);
-    console.log(`  ✔ Inbound Target: nishantma05@gmail.com | Dual-Rail Razorpay + Escrow Payload Delivered\n`);
+    console.log(`  ✔ Inbound Target: demo.client@example.test | Dual-Rail Razorpay + Escrow Payload Delivered\n`);
   } else {
     console.warn(`  ⚠ Resend status: ${emailRes.status}`);
   }

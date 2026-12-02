@@ -26,7 +26,7 @@ function toastAlert(toast: ToastProps) {
 
 export function useAgentErrors() {
   // Gracefully silenced: RevClaim AI uses autonomous in-browser negotiation
-  // with Gemini/Groq LLM + Gnani.ai Indic TTS + Gnani Prisma STT without requiring
+  // with Gemini/Groq LLM + Indic Neural TTS + Indic Neural STT without requiring
   // an external long-running Python worker process.
   return null;
 }

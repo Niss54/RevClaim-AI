@@ -8,7 +8,7 @@
  *    - Replaces plain MSME text with official Verified badge (verified button.png / verified-email.png)
  *    - Samsung-inspired 2-color mixer design: Ocean blue at top, transitioning seamlessly into pure white,
  *      with glowing ocean blue side accent borders.
- * 3. Dispatches the email to nishantma05@gmail.com via Resend Cloud API with inline CID attachments.
+ * 3. Dispatches the email to demo.client@example.test via Resend Cloud API with inline CID attachments.
  */
 
 import fs from "node:fs";
@@ -49,8 +49,8 @@ loadEnv();
 const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || "your_razorpay_key_id";
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || "";
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
-const TARGET_EMAIL = "nishantma05@gmail.com";
-const TARGET_PHONE = "+918840301998";
+const TARGET_EMAIL = "demo.client@example.test";
+const TARGET_PHONE = "+919000000000";
 const CLIENT_NAME = "Nishant Maurya";
 const INVOICE_NUMBER = "INV-2026-NISHANT-LIVE";
 const AMOUNT_INR = 5000;

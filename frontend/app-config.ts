@@ -21,7 +21,7 @@ export interface AppConfig {
 export const APP_CONFIG_DEFAULTS: AppConfig = {
   companyName: 'RevClaim AI',
   pageTitle: 'RevClaim AI — Autonomous Voice Revenue Recovery',
-  pageDescription: 'Autonomous Indic Voice Agent for Unpaid B2B Invoices & Debt Recovery, powered by Gnani.ai Vachana (Prisma v3.0 STT + Timbre v3.0 TTS), LiveKit Cloud, Razorpay Gateway & Sovereign Graph RAG',
+  pageDescription: 'Autonomous Indic Voice Agent for Unpaid B2B Invoices & Debt Recovery, powered by Indic Neural Voice (STT & TTS), LiveKit Cloud, Razorpay Gateway & Sovereign Graph RAG',
 
   supportsChatInput: true,
 

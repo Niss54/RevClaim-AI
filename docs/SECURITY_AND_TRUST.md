@@ -1,6 +1,6 @@
 # ??? Zero-Phishing Security Architecture & Debtor Trust Verification
 
-> **The Judge's Critical Cross-Question:**  
+> **Critical Architecture Question:**  
 > *"In an era of widespread voice cloning, WhatsApp phishing, and fake payment link scams, why would a corporate debtor or client trust an autonomous voice call and pay an external Razorpay link? Wouldn't an accountant assume it's a cyber scam?"*
 
 ---
@@ -43,7 +43,7 @@ Corporate CFOs, finance directors, and enterprise accounts teams **almost never 
 
 ### ?? How RevClaim Prevents Revenue Leakage (The Virtual Account Split Engine)
 
-> **The Judge's Hard Follow-Up Question:**  
+> **Security Follow-Up Question:**  
 > *"If the debtor pays via direct bank transfer (NEFT/RTGS/Wire), how does RevClaim guarantee its flat $5 (?475) success fee? Won't the freelancer just pocket the money and refuse to pay your platform later?"*
 
 #### The Fintech Reality: We NEVER give the debtor the freelancer's raw personal savings account.
@@ -86,7 +86,7 @@ Instead, RevClaim deploys the **Virtual Account Number (VAN) / Smart Collect Arc
    * The net payout is executed **autonomously via automated IMPS within 3 seconds** directly into Nishant's personal bank account.
    * **Result:** The freelancer NEVER has to be chased for commission; RevClaim gets paid first at source, and the freelancer gets their money instantly!
 
-> ?? **For Full Stage Cross-Questions & Q&A Defense:** See the master [`JUDGE_DEFENSE_PLAYBOOK.md`](../evaluation/defense/JUDGE_DEFENSE_PLAYBOOK.md).
+> ?? **For Full Stage Cross-Questions & Q&A Defense:** See the [`ADVERSARIAL_DEFENSE_AND_EDGE_CASES.md`](../evaluation/defense/ADVERSARIAL_DEFENSE_AND_EDGE_CASES.md) documentation.
 
 * **The Anti-Scam Truth:**  
   *No scammer in history has ever provided a corporate virtual account with the real freelancer's name and project invoice number embedded in the account number.*  
@@ -118,9 +118,9 @@ An imposter or scammer panics, threatens, or insists on the link. **Sarah AI doe
 ---
 
 ### 5. Invariant 5: Global Dual-Language Intelligence (Zero Language Barrier)
-Global hackathon judges and international clients need fluent, native communication:
+International clients and enterprise stakeholders need fluent, native communication:
 
-* **English-Speaking Client / Judge:**  
+* **English-Speaking Client:**  
   Sarah auto-detects English, matches with **crisp Chris Voss tactical empathy in fluent English**, and speaks via native English voice (`ElevenLabs / Polly English TTS`).
 * **Indic / Hinglish Client:**  
-  Sarah speaks warm, respectful Hinglish, avoids insensitive literal translations, and uses **Gnani.ai Timbre Indic TTS**.
+  Sarah speaks warm, respectful Hinglish, avoids insensitive literal translations, and uses **Indic Neural TTS**.

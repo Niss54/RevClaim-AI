@@ -26,7 +26,7 @@ const nextConfig = {
   },
   async rewrites() {
     const backendUrl =
-      process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "https://gnani-ai-2026.onrender.com";
+      process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "https://revclaim-ai-backend.onrender.com";
     return [
       {
         source: "/api/py/:path*",

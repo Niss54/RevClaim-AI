@@ -186,10 +186,28 @@ class SqliteVoiceRepository:
                     created_at TEXT NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS payment_webhook_events (
+                    provider_event_id TEXT PRIMARY KEY,
+                    tenant_id TEXT NOT NULL,
+                    invoice_id TEXT NOT NULL,
+                    amount_minor INTEGER NOT NULL,
+                    currency TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    provider_reference TEXT NOT NULL,
+                    payment_link_id TEXT,
+                    status TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_sessions_tenant ON voice_sessions(tenant_id);
                 CREATE INDEX IF NOT EXISTS idx_invoices_tenant ON invoices(tenant_id);
                 CREATE INDEX IF NOT EXISTS idx_receipts_session ON action_receipts(session_id);
+                CREATE INDEX IF NOT EXISTS idx_webhook_invoice ON payment_webhook_events(tenant_id, invoice_id);
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_webhook_tenant_payment_ref ON payment_webhook_events(tenant_id, provider_reference);
             """)
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(payment_webhook_events)").fetchall()}
+            if "payment_link_id" not in cols:
+                conn.execute("ALTER TABLE payment_webhook_events ADD COLUMN payment_link_id TEXT")
 
     def seed_context(self, context: InvoiceContext, contact_phone: str | None = None, contact_email: str | None = None) -> None:
         """Seed an authoritative context into the repository (used for setup and test fixtures)."""
@@ -570,6 +588,131 @@ class SqliteVoiceRepository:
             )
             if cursor.rowcount == 0:
                 raise VoiceError("conflict", "Session unavailable or already bound to another call")
+
+    async def reconcile_payment_event(
+        self,
+        *,
+        provider_event_id: str,
+        tenant_id: str,
+        invoice_id: str,
+        amount_minor: int,
+        currency: str,
+        event_type: str,
+        provider_reference: str,
+        payment_link_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Idempotently reconcile a verified payment webhook against an authoritative invoice."""
+        require_identifier(provider_event_id, "provider_event_id")
+        require_identifier(tenant_id, "tenant_id")
+        require_identifier(invoice_id, "invoice_id")
+        require_identifier(provider_reference, "provider_reference")
+        if amount_minor <= 0:
+            raise VoiceError("invalid_input", "Payment amount must be positive")
+        normalized_currency = currency.upper()
+        normalized_link_id = payment_link_id.strip() if isinstance(payment_link_id, str) and payment_link_id.strip() else None
+
+        with self._connection() as conn:
+            existing = conn.execute(
+                """SELECT * FROM payment_webhook_events
+                   WHERE provider_event_id = ?
+                      OR (tenant_id = ? AND provider_reference = ?)""",
+                (provider_event_id, tenant_id, provider_reference),
+            ).fetchone()
+            if not existing and normalized_link_id:
+                existing = conn.execute(
+                    """SELECT * FROM payment_webhook_events
+                       WHERE tenant_id = ? AND invoice_id = ? AND amount_minor = ? AND currency = ?
+                         AND (
+                           (payment_link_id = ? AND provider_reference = ?)
+                           OR (provider_reference = ?)
+                         )""",
+                    (
+                        tenant_id,
+                        invoice_id,
+                        int(amount_minor),
+                        normalized_currency,
+                        normalized_link_id,
+                        normalized_link_id,
+                        normalized_link_id,
+                    ),
+                ).fetchone()
+                if not existing and provider_reference == normalized_link_id:
+                    existing = conn.execute(
+                        """SELECT * FROM payment_webhook_events
+                           WHERE tenant_id = ? AND invoice_id = ? AND amount_minor = ? AND currency = ?
+                             AND payment_link_id = ?""",
+                        (tenant_id, invoice_id, int(amount_minor), normalized_currency, normalized_link_id),
+                    ).fetchone()
+            if existing:
+                if (
+                    existing["tenant_id"] != tenant_id
+                    or existing["invoice_id"] != invoice_id
+                    or int(existing["amount_minor"]) != int(amount_minor)
+                    or existing["currency"].upper() != normalized_currency
+                ):
+                    raise VoiceError("conflict", "Conflicting payment event for existing payment identity")
+                return {
+                    "reconciled": True,
+                    "duplicate": True,
+                    "provider_event_id": provider_event_id,
+                    "provider_reference": existing["provider_reference"],
+                    "invoice_id": existing["invoice_id"],
+                    "payment_status": existing["status"],
+                }
+
+            inv = conn.execute(
+                "SELECT amount_due_minor, currency, payment_status FROM invoices WHERE tenant_id = ? AND invoice_id = ?",
+                (tenant_id, invoice_id),
+            ).fetchone()
+            if not inv:
+                raise VoiceError("not_found", f"Invoice {invoice_id} not found for tenant {tenant_id}")
+            if inv["currency"].upper() != normalized_currency:
+                raise VoiceError(
+                    "policy_rejected",
+                    f"Currency mismatch: expected {inv['currency']}, got {currency}",
+                )
+            if inv["payment_status"] == "paid" or int(inv["amount_due_minor"]) <= 0:
+                raise VoiceError("conflict", "Invoice is already settled")
+            if int(amount_minor) > int(inv["amount_due_minor"]):
+                raise VoiceError("policy_rejected", "Payment exceeds remaining invoice balance")
+
+            remaining = int(inv["amount_due_minor"]) - int(amount_minor)
+            new_status = "paid" if remaining == 0 else "partial"
+            now = _utc_now()
+
+            conn.execute(
+                """UPDATE invoices
+                   SET amount_due_minor = ?, payment_status = ?, context_revision = ?, updated_at = ?
+                   WHERE tenant_id = ? AND invoice_id = ?""",
+                (remaining, new_status, f"rev_{uuid4().hex[:8]}", now, tenant_id, invoice_id),
+            )
+            conn.execute(
+                """INSERT INTO payment_webhook_events (
+                       provider_event_id, tenant_id, invoice_id, amount_minor,
+                       currency, event_type, provider_reference, payment_link_id, status, created_at
+                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    provider_event_id,
+                    tenant_id,
+                    invoice_id,
+                    int(amount_minor),
+                    normalized_currency,
+                    event_type,
+                    provider_reference,
+                    normalized_link_id,
+                    new_status,
+                    now,
+                ),
+            )
+            return {
+                "reconciled": True,
+                "duplicate": False,
+                "provider_event_id": provider_event_id,
+                "provider_reference": provider_reference,
+                "invoice_id": invoice_id,
+                "remaining_minor": remaining,
+                "payment_status": new_status,
+            }
 
     @staticmethod
     def _row_to_snapshot(row: sqlite3.Row) -> SessionSnapshot:

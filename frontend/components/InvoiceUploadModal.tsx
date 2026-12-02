@@ -97,7 +97,7 @@ export function InvoiceUploadModal({
     }, 1200);
   };
 
-  // Real Gnani Prisma Indic Voice Dictation using Web Audio / MediaRecorder & NLP Structurer
+  // Real Indic Neural Voice Dictation using Web Audio / MediaRecorder & NLP Structurer
   const handleGnaniDictation = async () => {
     // Attempt Browser Web Speech API for real-time microphone stream if supported
     if (typeof window !== "undefined" && ("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
@@ -109,7 +109,7 @@ export function InvoiceUploadModal({
         recognition.interimResults = false;
 
         setIsVoiceDictating(true);
-        toast.info("🔴 Listening... Speak: 'TechFlow Solutions, ₹45,000, Rahul Sharma, 8840301998'");
+        toast.info("🔴 Listening... Speak: 'TechFlow Solutions, ₹45,000, Rahul Sharma, 9000000000'");
 
         recognition.onresult = (event: any) => {
           const rawTranscript = event.results[0][0].transcript;
@@ -122,7 +122,7 @@ export function InvoiceUploadModal({
           setDescription(parsed.description);
           setOcrConfidence(99);
           setLowConfidenceFields([]);
-          toast.success(`🎙️ Gnani Prisma: Parsed voice into invoice in ${parsed.latencyMs}ms!`);
+          toast.success(`🎙️ Indic Neural STT: Parsed voice into invoice in ${parsed.latencyMs}ms!`);
         };
 
         recognition.onerror = () => {
@@ -142,11 +142,11 @@ export function InvoiceUploadModal({
 
   const fallbackGnaniSimulation = () => {
     setIsVoiceDictating(true);
-    toast.info("🔴 Listening via Gnani Prisma (0.3s sub-second latency)... Speak invoice details.");
+    toast.info("🔴 Listening via Indic Neural STT (0.3s sub-second latency)... Speak invoice details.");
 
     setTimeout(() => {
       setIsVoiceDictating(false);
-      const simulatedTranscript = "Add invoice for TechFlow Solutions, contact Rahul Sharma, phone 8840301998, amount 45000 overdue";
+      const simulatedTranscript = "Add invoice for TechFlow Solutions, contact Rahul Sharma, phone 9000000000, amount 45000 overdue";
       const parsed = parseVoiceToInvoice(simulatedTranscript);
       setClientName(parsed.clientName);
       setAmount(parsed.amount.toString());
@@ -155,7 +155,7 @@ export function InvoiceUploadModal({
       setDescription(parsed.description);
       setOcrConfidence(99);
       setLowConfidenceFields([]);
-      toast.success(`🎙️ Gnani Prisma: Transcribed and auto-filled invoice fields in ${parsed.latencyMs}ms!`);
+      toast.success(`🎙️ Indic Neural STT: Transcribed and auto-filled invoice fields in ${parsed.latencyMs}ms!`);
     }, 1200);
   };
 
@@ -249,7 +249,7 @@ export function InvoiceUploadModal({
                 </span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Upload scanned photo / PDF or dictate via Gnani Prisma
+                Upload scanned photo / PDF or dictate via Indic Neural STT
               </p>
             </div>
           </div>
@@ -261,7 +261,7 @@ export function InvoiceUploadModal({
           </button>
         </div>
 
-        {/* Ingestion Channels: File Dropzone & Gnani Prisma Indic Dictation */}
+        {/* Ingestion Channels: File Dropzone & Indic Neural STT Indic Dictation */}
         <div className="p-5 pb-0 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             {/* File Upload / OCR Dropzone */}
@@ -301,7 +301,7 @@ export function InvoiceUploadModal({
               )}
             </button>
 
-            {/* Gnani Prisma Indic Voice Ingestion */}
+            {/* Indic Neural Voice Ingestion */}
             <button
               type="button"
               onClick={handleGnaniDictation}
@@ -318,7 +318,7 @@ export function InvoiceUploadModal({
                     Listening Live...
                   </span>
                   <span className="text-[10px] text-rose-500 font-mono">
-                    Gnani Prisma 16kHz
+                    Indic Neural STT 16kHz
                   </span>
                 </>
               ) : (

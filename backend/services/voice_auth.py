@@ -36,3 +36,16 @@ def resolve_tenant(authorization=None, x_voice_internal_key=None, x_voice_tenant
     if not isinstance(tenant, str) or not tenant.strip():
         raise HTTPException(403, "No voice tenant membership")
     return tenant
+
+
+def resolve_internal_service(x_voice_internal_key=None, x_voice_tenant_id=None):
+    """Authenticate trusted internal service callers only (never user Bearer JWTs)."""
+    configured = os.getenv("VOICE_INTERNAL_API_KEY", "").strip()
+    if not configured:
+        raise HTTPException(503, "Internal voice service key is not configured")
+    if not x_voice_internal_key or not hmac.compare_digest(x_voice_internal_key, configured):
+        raise HTTPException(401, "Invalid internal voice key")
+    tenant = (x_voice_tenant_id or os.getenv("VOICE_INTERNAL_TENANT_ID", "")).strip()
+    if not tenant:
+        raise HTTPException(403, "Internal voice tenant is required")
+    return tenant

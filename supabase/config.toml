@@ -1,5 +1,5 @@
 # Supabase Local Configuration for RevClaim AI
-project_id = "revclaim-ai-gnani"
+project_id = "revclaim-ai"
 
 [api]
 enabled = true

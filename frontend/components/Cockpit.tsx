@@ -57,7 +57,7 @@ export function Cockpit({ stats, onInvoiceCreated }: CockpitProps) {
 
   return (
     <div className="mb-6">
-      {/* Inbound Indic Voice Intake in Cockpit (Gnani.ai Prisma v3.0 STT) */}
+      {/* Inbound Indic Voice Intake in Cockpit (Indic Neural STT) */}
       <GnaniVoiceIntake onInvoiceCreated={onInvoiceCreated} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

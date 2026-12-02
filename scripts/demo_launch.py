@@ -1,4 +1,4 @@
-"""Start the local judge demo. Stop with Ctrl+C."""
+"""Start the local demo. Stop with Ctrl+C."""
 import argparse
 import os
 import shutil

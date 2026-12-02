@@ -17,7 +17,7 @@ for (const line of envContent.split("\n")) {
 const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim();
 const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
 const fromNumber = process.env.TWILIO_PHONE_NUMBER?.trim();
-const targetNumber = "+918840301998";
+const targetNumber = "+919000000000";
 const baseUrl = process.env.TUNNEL_URL || "https://thumbnail-depend-moments-postage.trycloudflare.com";
 
 const voiceUrl = `${baseUrl}/api/twilio/voice?clientName=Nishant&invoiceNumber=INV-2026-JEWEL-1042&amount=10000&phone=${encodeURIComponent(targetNumber)}&deliverable=${encodeURIComponent("Custom Jewellery E-Commerce Website")}&lang=Hindi`;

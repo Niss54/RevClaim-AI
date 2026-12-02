@@ -1,6 +1,6 @@
 /**
  * RevClaim AI — Sovereign Indic i18n Translation & Localization Engine
- * Digital India / Bhashini / Gnani.ai Multi-Lingual Architecture
+ * Digital India / Bhashini / Indic Voice Multi-Lingual Architecture
  * 
  * Provides:
  * - 0ms instant ground-level UI localization across 11+ primary Indic languages
@@ -137,7 +137,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'Vs. Email avg 18%',
     stateMachineGuarded: 'State Machine Guarded',
 
-    gnaniVoiceIntakeTitle: 'Gnani Prisma Voice Intake',
+    gnaniVoiceIntakeTitle: 'Indic Neural STT Voice Intake',
     sub400msIndicStt: 'SUB-400MS INDIC STT',
     gnaniVoiceIntakeSubtitle: 'Speak to add invoice - Regional accents & Hindi/English auto-extracted',
     listeningInvoiceDetails: 'Listening to invoice details...',
@@ -186,7 +186,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'Send live payment link for invoice',
     offlineReady: 'ONLINE READY',
     sarahGreeting: "Hello! This is Sarah from RevClaim AI accounts desk. I'm live on your reconciliation dashboard to assist with invoice payments and flexible Razorpay settlement schedules. How can I help you today?",
-    sarahPaymentDispatchedFallback: "I have dispatched the secure Razorpay settlement link directly to your email (nishantma05@gmail.com) and WhatsApp. You can also settle instantly using the card below.",
+    sarahPaymentDispatchedFallback: "I have dispatched the secure Razorpay settlement link directly to your email (demo.client@example.test) and WhatsApp. You can also settle instantly using the card below.",
     chatInputPlaceholder: "Type your payment offer or query... (Press Enter to send)"
   },
 
@@ -216,7 +216,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'மின்னஞ்சல் சராசரி 18% உடன் ஒப்பிடுகையில்',
     stateMachineGuarded: 'பாதுகாக்கப்பட்ட நிலை இயந்திரம்',
 
-    gnaniVoiceIntakeTitle: 'ஞானி பிரிஸ்மா குரல் பதிவு',
+    gnaniVoiceIntakeTitle: 'இந்திக் வாய்ஸ் குரல் பதிவு',
     sub400msIndicStt: '400MS-க்கும் குறைவான இந்திய STT',
     gnaniVoiceIntakeSubtitle: 'இன்வாய்ஸ் சேர்க்க பேசவும் - பிராந்திய உச்சரிப்புகள் தானாக பிரித்தெடுக்கப்படும்',
     listeningInvoiceDetails: 'இன்வாய்ஸ் விவரங்களை கேட்கிறது...',
@@ -265,7 +265,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'இன்வாய்ஸிற்கான கட்டண இணைப்பை அனுப்பவும்',
     offlineReady: 'இணைப்பு தயார்',
     sarahGreeting: "வணக்கம் நிஷாந்த் அவர்களே! நான் RevClaim AI கணக்கு பிரிவிலிருந்து சாரா பேசுகிறேன். நிலுவையில் உள்ள இன்வாய்ஸ் மற்றும் Razorpay செட்டில்மென்ட் பற்றி பேச வந்துள்ளேன். உங்களுக்கு எப்படி உதவ முடியும்?",
-    sarahPaymentDispatchedFallback: "பாதுகாப்பான Razorpay கட்டண இணைப்பை உங்கள் மின்னஞ்சல் (nishantma05@gmail.com) மற்றும் வாட்ஸ்அப்பிற்கு அனுப்பியுள்ளேன். நீங்கள் கீழேயுள்ள கார்டைப் பயன்படுத்தியும் உடனே செலுத்தலாம்.",
+    sarahPaymentDispatchedFallback: "பாதுகாப்பான Razorpay கட்டண இணைப்பை உங்கள் மின்னஞ்சல் (demo.client@example.test) மற்றும் வாட்ஸ்அப்பிற்கு அனுப்பியுள்ளேன். நீங்கள் கீழேயுள்ள கார்டைப் பயன்படுத்தியும் உடனே செலுத்தலாம்.",
     chatInputPlaceholder: "உங்கள் கட்டண சலுகை அல்லது கேள்வியை தட்டச்சு செய்யவும்... (Enter அழுத்தவும்)"
   },
 
@@ -302,7 +302,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     clickToSpeakInvoice: 'हैंड्स-फ्री इनवॉइस जोड़ने के लिए माइक पर क्लिक करें या बोलें',
 
     pendingReceivablesTitle: 'लंबित प्राप्य कॉकपिट',
-    liveRazorpayGnaniTelephony: 'लाइव रेज़रपे + ज्ञानी इंडिक टेलीफोनी',
+    liveRazorpayGnaniTelephony: 'लाइव रेज़रपे + इंडिक न्यूरल टेलीफोनी',
     selectAccountSubtitle: 'AI वॉइस रिकवरी शुरू करने या तत्काल रेज़रपे निपटान के लिए खाता चुनें',
     addInvoice: 'इनवॉइस जोड़ें',
     hybridGraphRag: 'हाइब्रिड ग्राफ RAG',
@@ -344,7 +344,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'इनवॉइस का लाइव भुगतान लिंक भेजें',
     offlineReady: 'ऑनलाइन तैयार',
     sarahGreeting: "नमस्ते निशांत जी! मैं RevClaim AI अकाउंट्स डेस्क से सारा बोल रही हूँ। आपके पेंडिंग इनवॉइस और Razorpay सेटलमेंट पर चर्चा के लिए उपलब्ध हूँ। मैं आपकी क्या मदद कर सकती हूँ?",
-    sarahPaymentDispatchedFallback: "मैंने सुरक्षित Razorpay पेमेंट लिंक आपके ईमेल (nishantma05@gmail.com) और WhatsApp पर भेज दिया है। आप नीचे दिए गए कार्ड से भी तुरंत सेटल कर सकते हैं।",
+    sarahPaymentDispatchedFallback: "मैंने सुरक्षित Razorpay पेमेंट लिंक आपके ईमेल (demo.client@example.test) और WhatsApp पर भेज दिया है। आप नीचे दिए गए कार्ड से भी तुरंत सेटल कर सकते हैं।",
     chatInputPlaceholder: "अपना सवाल या पेमेंट ऑफर यहाँ लिखें... (Enter दबाएं)"
   },
 
@@ -374,14 +374,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ಇಮೇಲ್ ಸರಾಸರಿ 18% ಕ್ಕೆ ಹೋಲಿಸಿದರೆ',
     stateMachineGuarded: 'ಸ್ಟೇಟ್ ಮೆಷಿನ್‌ನಿಂದ ಸುರಕ್ಷಿತ',
 
-    gnaniVoiceIntakeTitle: 'ಜ್ಞಾನಿ ಪ್ರಿಸ್ಮಾ ಧ್ವನಿ ಇಂಟೇಕ್',
+    gnaniVoiceIntakeTitle: 'ಇಂಡಿಕ್ ವಾಯ್ಸ್ ಧ್ವನಿ ಇಂಟೇಕ್',
     sub400msIndicStt: '400MS ಗಿಂತ ಕಡಿಮೆ ಇಂಡಿಕ್ STT',
     gnaniVoiceIntakeSubtitle: 'ಇನ್‌ವಾಯ್ಸ್ ಸೇರಿಸಲು ಮಾತನಾಡಿ - ಪ್ರಾದೇಶಿಕ ಉಚ್ಚಾರಣೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಗ್ರಹಿಸಲ್ಪಡುತ್ತವೆ',
     listeningInvoiceDetails: 'ಇನ್‌ವಾಯ್ಸ್ ವಿವರಗಳನ್ನು ಆಲಿಸಲಾಗುತ್ತಿದೆ...',
     clickToSpeakInvoice: 'ಇನ್‌ವಾಯ್ಸ್ ಸೇರಿಸಲು ಮೈಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ',
 
     pendingReceivablesTitle: 'ಬಾಕಿ ವಸೂಲಾತಿ ಕಾಕ್‌ಪಿಟ್',
-    liveRazorpayGnaniTelephony: 'ಲೈವ್ ರೇಜರ್‌ಪೇ + ಜ್ಞಾನಿ ಇಂಡಿಕ್ ಟೆಲಿಫೋನಿ',
+    liveRazorpayGnaniTelephony: 'ಲೈವ್ ರೇಜರ್‌ಪೇ + ಇಂಡಿಕ್ ನ್ಯೂರಲ್ ಟೆಲಿಫೋನಿ',
     selectAccountSubtitle: 'AI ಧ್ವನಿ ಮರುಪಡೆಯುವಿಕೆ ಪ್ರಾರಂಭಿಸಲು ಅಥವಾ ರೇಜರ್‌ಪೇ ಇತ್ಯರ್ಥಕ್ಕೆ ಖಾತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
     addInvoice: 'ಇನ್‌ವಾಯ್ಸ್ ಸೇರಿಸಿ',
     hybridGraphRag: 'ಹೈಬ್ರಿಡ್ ಗ್ರಾಫ್ RAG',
@@ -423,7 +423,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ಇನ್‌ವಾಯ್ಸ್‌ಗಾಗಿ ಪಾವತಿ ಲಿಂಕ್ ಕಳುಹಿಸಿ',
     offlineReady: 'ಆನ್‌ಲೈನ್ ಸಿದ್ಧವಾಗಿದೆ',
     sarahGreeting: "ನಮಸ್ಕಾರ ನಿಶಾಂತ್ ಅವರೇ! ನಾನು RevClaim AI ಖಾತೆ ವಿಭಾಗದಿಂದ ಸಾರಾ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ಬಾಕಿ ಇರುವ ಇನ್‌ವಾಯ್ಸ್ ಮತ್ತು Razorpay ಇತ್ಯರ್ಥ ಕುರಿತು ಚರ್ಚಿಸಲು ಇಲ್ಲಿದ್ದೇನೆ. ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?",
-    sarahPaymentDispatchedFallback: "ಸುರಕ್ಷಿತ Razorpay ಪಾವತಿ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಇಮೇಲ್ (nishantma05@gmail.com) ಮತ್ತು ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿದ್ದೇನೆ. ಕೆಳಗಿನ ಕಾರ್ಡ್ ಬಳಸಿ ನೀವು ತಕ್ಷಣ ಇತ್ಯರ್ಥ ಮಾಡಬಹುದು.",
+    sarahPaymentDispatchedFallback: "ಸುರಕ್ಷಿತ Razorpay ಪಾವತಿ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಇಮೇಲ್ (demo.client@example.test) ಮತ್ತು ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿದ್ದೇನೆ. ಕೆಳಗಿನ ಕಾರ್ಡ್ ಬಳಸಿ ನೀವು ತಕ್ಷಣ ಇತ್ಯರ್ಥ ಮಾಡಬಹುದು.",
     chatInputPlaceholder: "ನಿಮ್ಮ ಪಾವತಿ ಪ್ರಸ್ತಾಪ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ... (Enter ಒತ್ತಿರಿ)"
   },
 
@@ -460,7 +460,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     clickToSpeakInvoice: 'ఇన్‌వాయిస్ జోడించడానికి మైక్ క్లిక్ చేయండి లేదా మాట్లాడండి',
 
     pendingReceivablesTitle: 'పెండింగ్ బకాయిల కాక్‌పిట్',
-    liveRazorpayGnaniTelephony: 'లైవ్ రేజర్‌పే + జ్ఞాని ఇండిక్ టెలిఫోనీ',
+    liveRazorpayGnaniTelephony: 'లైవ్ రేజర్‌పే + ఇండిక్ న్యూరల్ టెలిఫోనీ',
     selectAccountSubtitle: 'AI వాయిస్ రికవరీ ప్రారంభించడానికి లేదా రేజర్‌పే పరిష్కారం కోసం ఖాతాను ఎంచుకోండి',
     addInvoice: 'ఇన్‌వాయిస్ జోడించండి',
     hybridGraphRag: 'హైబ్రిడ్ గ్రాఫ్ RAG',
@@ -502,7 +502,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ఇన్‌వాయిస్ కోసం చెల్లింపు లింక్ పంపండి',
     offlineReady: 'ఆన్‌లైన్ సిద్ధంగా ఉంది',
     sarahGreeting: "నమస్కారం నిశాంత్ గారూ! నేను RevClaim AI అకౌంట్స్ డెస్క్ నుండి సారా మాట్లాడుతున్నాను. పెండింగ్ ఇన్‌వాయిస్ మరియు Razorpay సెటిల్‌మెంట్ గురించి మాట్లాడటానికి సిద్ధంగా ఉన్నాను. నేను మీకు ఎలా సహాయపడగలను?",
-    sarahPaymentDispatchedFallback: "సురక్షితమైన Razorpay చెల్లింపు లింక్‌ను మీ ఇమెయిల్ (nishantma05@gmail.com) మరియు వాట్సాప్‌కు పంపాను. మీరు క్రింది కార్డ్ ద్వారా కూడా వెంటనే సెటిల్ చేసుకోవచ్చు.",
+    sarahPaymentDispatchedFallback: "సురక్షితమైన Razorpay చెల్లింపు లింక్‌ను మీ ఇమెయిల్ (demo.client@example.test) మరియు వాట్సాప్‌కు పంపాను. మీరు క్రింది కార్డ్ ద్వారా కూడా వెంటనే సెటిల్ చేసుకోవచ్చు.",
     chatInputPlaceholder: "మీ చెల్లింపు ఆఫర్ లేదా ప్రశ్నను ఇక్కడ టైప్ చేయండి... (Enter నొక్కండి)"
   },
 
@@ -539,7 +539,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     clickToSpeakInvoice: 'हँड्स-फ्री इनव्हॉइस जोडण्यासाठी माइकवर क्लिक करा किंवा बोला',
 
     pendingReceivablesTitle: 'प्रलंबित येणी कॉकपिट',
-    liveRazorpayGnaniTelephony: 'लाइव्ह रेझरपे + ज्ञानी इंडिक टेलिफोनी',
+    liveRazorpayGnaniTelephony: 'लाइव्ह रेझरपे + इंडिक न्यूरल टेलिफोनी',
     selectAccountSubtitle: 'AI व्हॉइस रिकव्हरी सुरू करण्यासाठी किंवा त्वरित रेझरपे सेटलमेंटसाठी खाते निवडा',
     addInvoice: 'इनव्हॉइस जोडा',
     hybridGraphRag: 'हायब्रिड ग्राफ RAG',
@@ -581,7 +581,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'इनव्हॉइससाठी पेमेंट लिंक पाठवा',
     offlineReady: 'ऑनलाइन सज्ज',
     sarahGreeting: "नमस्ते निशांत जी! मी RevClaim AI अकाउंट्स डेस्कवरून सारा बोलत आहे. आपल्या प्रलंबित इनव्हॉइस आणि Razorpay सेटलमेंटवर चर्चा करण्यासाठी उपलब्ध आहे. मी आपल्याला कशी मदत करू शकते?",
-    sarahPaymentDispatchedFallback: "सुरक्षित Razorpay पेमेंट लिंक आपल्या ईमेलवर (nishantma05@gmail.com) आणि व्हॉट्सॲपवर पाठवली आहे. आपण खालील कार्डवरूनही लगेच सेटल करू शकता.",
+    sarahPaymentDispatchedFallback: "सुरक्षित Razorpay पेमेंट लिंक आपल्या ईमेलवर (demo.client@example.test) आणि व्हॉट्सॲपवर पाठवली आहे. आपण खालील कार्डवरूनही लगेच सेटल करू शकता.",
     chatInputPlaceholder: "आपला पेमेंट पर्याय किंवा प्रश्न येथे टाईप करा... (Enter दाबा)"
   },
 
@@ -611,14 +611,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ইমেল গড় 18% এর তুলনায়',
     stateMachineGuarded: 'স্টেট মেশিন দ্বারা সুরক্ষিত',
 
-    gnaniVoiceIntakeTitle: 'জ্ঞানী প্রিজমা ভয়েস ইনটেক',
+    gnaniVoiceIntakeTitle: 'ইন্ডিক ভয়েস ভয়েস ইনটেক',
     sub400msIndicStt: 'সাব-400MS ইন্ডিক STT',
     gnaniVoiceIntakeSubtitle: 'ইনভয়েস যোগ করতে কথা বলুন - আঞ্চলিক উচ্চারণ স্বয়ংক্রিয়ভাবে চিহ্নিত',
     listeningInvoiceDetails: 'ইনভয়েস বিবরণ শুনছে...',
     clickToSpeakInvoice: 'ইনভয়েস যোগ করতে মাইকে ক্লিক করুন বা কথা বলুন',
 
     pendingReceivablesTitle: 'প্রাপ্য বকেয়া ককপিট',
-    liveRazorpayGnaniTelephony: 'লাইভ রেজারপে + জ্ঞানী ইন্ডিক টেলিফোনি',
+    liveRazorpayGnaniTelephony: 'লাইভ রেজারপে + ইন্ডিক নিউরাল টেলিফোনি',
     selectAccountSubtitle: 'AI ভয়েস রিকভারি শুরু করতে বা তাত্ক্ষণিক নিষ্পত্তির জন্য অ্যাকাউন্ট নির্বাচন করুন',
     addInvoice: 'ইনভয়েস যোগ করুন',
     hybridGraphRag: 'হাইব্রিড গ্রাফ RAG',
@@ -660,7 +660,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ইনভয়েসের পেমেন্ট লিঙ্ক পাঠান',
     offlineReady: 'অনলাইন প্রস্তুত',
     sarahGreeting: "নমস্কার নিশান্ত বাবু! আমি RevClaim AI অ্যাকাউন্টস ডেস্ক থেকে সারা বলছি। আপনার বকেয়া ইনভয়েস এবং Razorpay সেটেলমেন্ট নিয়ে কথা বলতে উপস্থিত আছি। আপনাকে কীভাবে সাহায্য করতে পারি?",
-    sarahPaymentDispatchedFallback: "নিরাপদ Razorpay পেমেন্ট লিঙ্কটি আপনার ইমেল (nishantma05@gmail.com) এবং হোয়াটসঅ্যাপে পাঠিয়ে দিয়েছি। আপনি নিচের কার্ডটি ব্যবহার করেও সাথে সাথে সেটেল করতে পারেন।",
+    sarahPaymentDispatchedFallback: "নিরাপদ Razorpay পেমেন্ট লিঙ্কটি আপনার ইমেল (demo.client@example.test) এবং হোয়াটসঅ্যাপে পাঠিয়ে দিয়েছি। আপনি নিচের কার্ডটি ব্যবহার করেও সাথে সাথে সেটেল করতে পারেন।",
     chatInputPlaceholder: "আপনার পেমেন্ট অফার বা প্রশ্ন এখানে লিখুন... (Enter চাপুন)"
   },
 
@@ -690,14 +690,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ઇમેઇલ સરેરાશ 18% ની સરખામણીમાં',
     stateMachineGuarded: 'સ્ટેટ મશીન દ્વારા સુરક્ષિત',
 
-    gnaniVoiceIntakeTitle: 'જ્ઞાની પ્રિઝ્મા વૉઇસ ઇનટેક',
+    gnaniVoiceIntakeTitle: 'ઇન્ડિક વોઇસ વૉઇસ ઇનટેક',
     sub400msIndicStt: 'સબ-400MS ઇન્ડિક STT',
     gnaniVoiceIntakeSubtitle: 'ઇનવોઇસ ઉમેરવા બોલો - પ્રાદેશિક ઉચ્ચારો આપમેળે ઓળખાય છે',
     listeningInvoiceDetails: 'ઇનવોઇસ વિગતો સાંભળી રહ્યા છીએ...',
     clickToSpeakInvoice: 'ઇનવોઇસ ઉમેરવા માઇક ક્લિક કરો અથવા બોલો',
 
     pendingReceivablesTitle: 'બાકી લેણાં કોકપિટ',
-    liveRazorpayGnaniTelephony: 'લાઇવ રેઝરપે + જ્ઞાની ઇન્ડિક ટેલિફોની',
+    liveRazorpayGnaniTelephony: 'લાઇવ રેઝરપે + ઇન્ડિક ન્યુરલ ટેલિફોની',
     selectAccountSubtitle: 'AI વૉઇસ રિકવરી શરૂ કરવા અથવા રેઝરપે સેટલમેન્ટ માટે એકાઉન્ટ પસંદ કરો',
     addInvoice: 'ઇનવોઇસ ઉમેરો',
     hybridGraphRag: 'હાઇબ્રિડ ગ્રાફ RAG',
@@ -739,7 +739,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ઇનવોઇસ માટે પેમેન્ટ લિંક મોકલો',
     offlineReady: 'ઑનલાઇન તૈયાર',
     sarahGreeting: "નમસ્તે નિશાંત જી! હું RevClaim AI એકાઉન્ટ્સ ડેસ્ક પરથી સારા બોલું છું. તમારા બાકી ઇનવૉઇસ અને Razorpay સેટલમેન્ટ અંગે ચર્ચા કરવા ઉપલબ્ધ છું. હું તમને કેવી રીતે મદદ કરી શકું?",
-    sarahPaymentDispatchedFallback: "મેં સુરક્ષિત Razorpay ચુકવણી લિંક તમારા ઇમેઇલ (nishantma05@gmail.com) અને WhatsApp પર મોકલી આપી છે. તમે નીચેના કાર્ડથી પણ તરત જ સેટલ કરી શકો છો.",
+    sarahPaymentDispatchedFallback: "મેં સુરક્ષિત Razorpay ચુકવણી લિંક તમારા ઇમેઇલ (demo.client@example.test) અને WhatsApp પર મોકલી આપી છે. તમે નીચેના કાર્ડથી પણ તરત જ સેટલ કરી શકો છો.",
     chatInputPlaceholder: "તમારી ચુકવણી ઓફર અથવા પ્રશ્ન અહીં લખો... (Enter દબાવો)"
   },
 
@@ -769,14 +769,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ഇമെയിൽ ശരാശരി 18% മായി താരതമ്യം ചെയ്യുമ്പോൾ',
     stateMachineGuarded: 'സ്റ്റേറ്റ് മെഷീൻ സുരക്ഷിതം',
 
-    gnaniVoiceIntakeTitle: 'ജ്ഞാനി പ്രിസ്മ വോയ്‌സ് ഇൻടേക്ക്',
+    gnaniVoiceIntakeTitle: 'ഇൻഡിക് വോയിസ് വോയ്‌സ് ഇൻടേക്ക്',
     sub400msIndicStt: '400MS താഴെ ഇൻഡിക് STT',
     gnaniVoiceIntakeSubtitle: 'ഇൻവോയ്സ് ചേർക്കാൻ സംസാരിക്കൂ - പ്രാദേശിക ഉച്ചാരണങ്ങൾ സ്വയമേവ തിരിച്ചറിയുന്നു',
     listeningInvoiceDetails: 'ഇൻവോയ്സ് വിവരങ്ങൾ ശ്രദ്ധിക്കുന്നു...',
     clickToSpeakInvoice: 'ഇൻവോയ്സ് ചേർക്കാൻ മൈക്ക് ക്ലിക്ക് ചെയ്യുകയോ സംസാരിക്കുകയോ ചെയ്യുക',
 
     pendingReceivablesTitle: 'കുടിശ്ശിക ഈടാക്കൽ കോക്ക്പിറ്റ്',
-    liveRazorpayGnaniTelephony: 'തത്സമയ റേസർപേ + ജ്ഞാനി ഇൻഡിക് ടെലിഫോണി',
+    liveRazorpayGnaniTelephony: 'തത്സമയ റേസർപേ + ഇൻഡിക് ന്യൂറൽ ടെലിഫോണി',
     selectAccountSubtitle: 'AI വോയ്‌സ് വീണ്ടെടുക്കൽ ആരംഭിക്കാൻ അല്ലെങ്കിൽ റേസർപേ സെറ്റിൽമെന്റിനായി അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക',
     addInvoice: 'ഇൻവോയ്സ് ചേർക്കുക',
     hybridGraphRag: 'ഹൈബ്രിഡ് ഗ്രാഫ് RAG',
@@ -818,7 +818,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ഇൻവോയ്സിനായി പേയ്മെന്റ് ലിങ്ക് അയക്കുക',
     offlineReady: 'ഓൺലൈൻ സജ്ജമാണ്',
     sarahGreeting: "നമസ്കാരം നിഷാന്ത് സാർ! ഞാൻ RevClaim AI അക്കൗണ്ട്സ് ഡെസ്കിൽ നിന്ന് സാറ സംസാരിക്കുന്നു. പെൻഡിംഗ് ഇൻവോയ്സ്, Razorpay സെറ്റിൽമെന്റ് എന്നിവയിൽ സഹായിക്കാൻ ഞാൻ തയ്യാറാണ്. ഞാൻ എങ്ങനെ സഹായിക്കണം?",
-    sarahPaymentDispatchedFallback: "സുരക്ഷിതമായ Razorpay പേയ്‌മെന്റ് ലിങ്ക് നിങ്ങളുടെ ഇമെയിലിലേക്കും (nishantma05@gmail.com) വാട്ട്‌സ്ആപ്പിലേക്കും അയച്ചിട്ടുണ്ട്. താഴെയുള്ള കാർഡ് വഴിയും ഉടൻ പണമടയ്ക്കാം.",
+    sarahPaymentDispatchedFallback: "സുരക്ഷിതമായ Razorpay പേയ്‌മെന്റ് ലിങ്ക് നിങ്ങളുടെ ഇമെയിലിലേക്കും (demo.client@example.test) വാട്ട്‌സ്ആപ്പിലേക്കും അയച്ചിട്ടുണ്ട്. താഴെയുള്ള കാർഡ് വഴിയും ഉടൻ പണമടയ്ക്കാം.",
     chatInputPlaceholder: "നിങ്ങളുടെ പേയ്‌മെന്റ് ഓഫറോ ചോദ്യമോ ടൈപ്പ് ചെയ്യുക... (Enter അമർത്തുക)"
   },
 
@@ -848,14 +848,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ਈਮੇਲ ਔਸਤ 18% ਦੇ ਮੁਕਾਬਲੇ',
     stateMachineGuarded: 'ਸਟੇਟ ਮਸ਼ੀਨ ਦੁਆਰਾ ਸੁਰੱਖਿਅਤ',
 
-    gnaniVoiceIntakeTitle: 'ਗਿਆਨੀ ਪ੍ਰਿਜ਼ਮਾ ਵੌਇਸ ਇਨਟੇਕ',
+    gnaniVoiceIntakeTitle: 'ਇੰਡਿਕ ਵੌਇਸ ਵੌਇਸ ਇਨਟੇਕ',
     sub400msIndicStt: 'ਸਬ-400MS ਇੰਡਿਕ STT',
     gnaniVoiceIntakeSubtitle: 'ਇਨਵੌਇਸ ਜੋੜਨ ਲਈ ਬੋਲੋ - ਖੇਤਰੀ ਲਹਿਜ਼ੇ ਆਪਣੇ ਆਪ ਪਛਾਣੇ ਜਾਂਦੇ ਹਨ',
     listeningInvoiceDetails: 'ਇਨਵੌਇਸ ਵੇਰਵੇ ਸੁਣ ਰਹੇ ਹਾਂ...',
     clickToSpeakInvoice: 'ਇਨਵੌਇਸ ਜੋੜਨ ਲਈ ਮਾਈਕ ਕਲਿੱਕ ਕਰੋ ਜਾਂ ਬੋਲੋ',
 
     pendingReceivablesTitle: 'ਬਕਾਇਆ ਵਸੂਲੀ ਕਾਕਪਿਟ',
-    liveRazorpayGnaniTelephony: 'ਲਾਈਵ ਰੇਜ਼ਰਪੇਅ + ਗਿਆਨੀ ਇੰਡਿਕ ਟੈਲੀਫੋਨੀ',
+    liveRazorpayGnaniTelephony: 'ਲਾਈਵ ਰੇਜ਼ਰਪੇਅ + ਇੰਡਿਕ ਨਿਊਰਲ ਟੈਲੀਫੋਨੀ',
     selectAccountSubtitle: 'AI ਵੌਇਸ ਰਿਕਵਰੀ ਸ਼ੁਰੂ ਕਰਨ ਜਾਂ ਰੇਜ਼ਰਪੇਅ ਨਿਪਟਾਰੇ ਲਈ ਖਾਤਾ ਚੁਣੋ',
     addInvoice: 'ਇਨਵੌਇਸ ਸ਼ਾਮਲ ਕਰੋ',
     hybridGraphRag: 'ਹਾਈਬ੍ਰਿਡ ਗ੍ਰਾਫ RAG',
@@ -897,7 +897,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ਇਨਵੌਇਸ ਲਈ ਭੁਗਤਾਨ ਲਿੰਕ ਭੇਜੋ',
     offlineReady: 'ਆਨਲਾਈਨ ਤਿਆਰ',
     sarahGreeting: "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਨਿਸ਼ਾਂਤ ਜੀ! ਮੈਂ RevClaim AI ਅਕਾਊਂਟਸ ਡੈਸਕ ਤੋਂ ਸਾਰਾ ਬੋਲ ਰਹੀ ਹਾਂ। ਤੁਹਾਡੇ ਬਕਾਇਆ ਇਨਵੌਇਸ ਅਤੇ Razorpay ਸੈਟਲਮੈਂਟ ਬਾਰੇ ਗੱਲਬਾਤ ਲਈ ਹਾਜ਼ਰ ਹਾਂ। ਮੈਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ?",
-    sarahPaymentDispatchedFallback: "ਮੈਂ ਸੁਰੱਖਿਅਤ Razorpay ਭੁਗਤਾਨ ਲਿੰਕ ਤੁਹਾਡੀ ਈਮੇਲ (nishantma05@gmail.com) ਅਤੇ ਵਟਸਐਪ 'ਤੇ ਭੇਜ ਦਿੱਤਾ ਹੈ। ਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਕਾਰਡ ਤੋਂ ਵੀ ਤੁਰੰਤ ਸੈਟਲ ਕਰ ਸਕਦੇ ਹੋ।",
+    sarahPaymentDispatchedFallback: "ਮੈਂ ਸੁਰੱਖਿਅਤ Razorpay ਭੁਗਤਾਨ ਲਿੰਕ ਤੁਹਾਡੀ ਈਮੇਲ (demo.client@example.test) ਅਤੇ ਵਟਸਐਪ 'ਤੇ ਭੇਜ ਦਿੱਤਾ ਹੈ। ਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਕਾਰਡ ਤੋਂ ਵੀ ਤੁਰੰਤ ਸੈਟਲ ਕਰ ਸਕਦੇ ਹੋ।",
     chatInputPlaceholder: "ਆਪਣਾ ਭੁਗਤਾਨ ਆਫਰ ਜਾਂ ਸਵਾਲ ਇੱਥੇ ਲਿਖੋ... (Enter ਦਬਾਓ)"
   },
 
@@ -927,14 +927,14 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ଇମେଲ୍ ହାରାହାରି 18% ତୁଳନାରେ',
     stateMachineGuarded: 'ଷ୍ଟେଟ୍ ମେସିନ୍ ଦ୍ୱାରା ସୁରକ୍ଷିତ',
 
-    gnaniVoiceIntakeTitle: 'ଜ୍ଞାନୀ ପ୍ରିଜ୍ମା ଭଏସ୍ ଇନଟେକ୍',
+    gnaniVoiceIntakeTitle: 'ଇଣ୍ଡିକ୍ ଭଏସ୍ ଭଏସ୍ ଇନଟେକ୍',
     sub400msIndicStt: '400MS ରୁ କମ୍ ଇଣ୍ଡିକ୍ STT',
     gnaniVoiceIntakeSubtitle: 'ଇନଭଏସ୍ ଯୋଡ଼ିବାକୁ କୁହନ୍ତୁ - ଆଞ୍ଚଳିକ ଉଚ୍ଚାରଣ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଚିହ୍ନଟ',
     listeningInvoiceDetails: 'ଇନଭଏସ୍ ବିବରଣୀ ଶୁଣୁଛି...',
     clickToSpeakInvoice: 'ଇନଭଏସ୍ ଯୋଡ଼ିବାକୁ ମାଇକ୍ କ୍ଲିକ୍ କରନ୍ତୁ କିମ୍ବା କୁହନ୍ତୁ',
 
     pendingReceivablesTitle: 'ବକେୟା ଆଦାୟ କକପିଟ୍',
-    liveRazorpayGnaniTelephony: 'ଲାଇଭ୍ ରେଜରପେ + ଜ୍ଞାନୀ ଇଣ୍ଡିକ୍ ଟେଲିଫୋନି',
+    liveRazorpayGnaniTelephony: 'ଲାଇଭ୍ ରେଜରପେ + ଇଣ୍ଡିକ୍ ନ୍ୟୁରାଲ୍ ଟେଲିଫୋନି',
     selectAccountSubtitle: 'AI ଭଏସ୍ ଆଦାୟ ଆରମ୍ଭ କରିବାକୁ କିମ୍ବା ରେଜରପେ ସମାଧାନ ପାଇଁ ଖାତା ଚୟନ କରନ୍ତୁ',
     addInvoice: 'ଇନଭଏସ୍ ଯୋଡ଼ନ୍ତୁ',
     hybridGraphRag: 'ହାଇବ୍ରିଡ୍ ଗ୍ରାଫ୍ RAG',
@@ -976,7 +976,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     sendLivePaymentLink: 'ଇନଭଏସ୍ ପାଇଁ ପେମେଣ୍ଟ ଲିଙ୍କ୍ ପଠାନ୍ତୁ',
     offlineReady: 'ଅନଲାଇନ୍ ପ୍ରସ୍ତୁତ',
     sarahGreeting: "ନମସ୍କାର ନିଶାନ୍ତ ବାବୁ! ମୁଁ RevClaim AI ଆକାଉଣ୍ଟସ୍ ଡେସ୍କରୁ ସାରା କହୁଛି। ଆପଣଙ୍କର ବକେୟା ଇନଭଏସ୍ ଏବଂ Razorpay ସମାଧାନ ପାଇଁ ଉପସ୍ଥିତ ଅଛି। ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
-    sarahPaymentDispatchedFallback: "ମୁଁ ସୁରକ୍ଷିତ Razorpay ପେମେଣ୍ଟ ଲିଙ୍କ୍ ଆପଣଙ୍କ ଇମେଲ୍ (nishantma05@gmail.com) ଏବଂ ହ୍ୱାଟ୍ସଆପ୍‌କୁ ପଠାଇଛି। ଆପଣ ତଳେ ଥିବା କାର୍ଡ ବ୍ୟବହାର କରି ମଧ୍ୟ ତୁରନ୍ତ ସମାଧାନ କରିପାରିବେ।",
+    sarahPaymentDispatchedFallback: "ମୁଁ ସୁରକ୍ଷିତ Razorpay ପେମେଣ୍ଟ ଲିଙ୍କ୍ ଆପଣଙ୍କ ଇମେଲ୍ (demo.client@example.test) ଏବଂ ହ୍ୱାଟ୍ସଆପ୍‌କୁ ପଠାଇଛି। ଆପଣ ତଳେ ଥିବା କାର୍ଡ ବ୍ୟବହାର କରି ମଧ୍ୟ ତୁରନ୍ତ ସମାଧାନ କରିପାରିବେ।",
     chatInputPlaceholder: "ଆପଣଙ୍କର ପେମେଣ୍ଟ ଅଫର୍ କିମ୍ବା ପ୍ରଶ୍ନ ଏଠାରେ ଲେଖନ୍ତୁ... (Enter ଦବାନ୍ତୁ)"
   },
 };

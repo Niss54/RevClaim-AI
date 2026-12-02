@@ -4,7 +4,7 @@ Initiates live interactive AI phone calls over Twilio
 to reach debtors directly on Indian mobile networks (+91...).
 
 Usage:
-    python backend/scripts/dial_phone.py +918840301998 "INV-2026-NISHANT-LIVE" "45000"
+    python backend/scripts/dial_phone.py +919000000000 "INV-2026-NISHANT-LIVE" "45000"
 """
 
 from __future__ import annotations

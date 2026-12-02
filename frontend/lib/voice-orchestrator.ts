@@ -2,7 +2,7 @@
 // RevClaim AI — Multi-Engine Autonomous Voice Orchestrator
 // ============================================================================
 // Dynamically selects the best voice stack based on client locale & environment:
-// - India (INR): Gnani.ai Indic Voice + Twilio India SIP
+// - India (INR): Indic Neural Voice + Twilio India SIP
 // - Global (USD/EUR): ElevenLabs Conversational AI + Twilio US SIP
 // - Browser Testing: LiveKit WebRTC Real-Time Stream
 
@@ -52,9 +52,9 @@ export async function orchestrateRecoveryCall(
   }
 
   // Route 2: Real Telephone Dialing via Twilio
-  // If Indian client, uses Gnani.ai Indic adapter + Twilio PSTN
+  // If Indian client, uses Indic Neural adapter + Twilio PSTN
   if (isIndianClient) {
-    const targetPhone = invoice.debtorPhone || invoice.debtor?.phone || "+918840301998";
+    const targetPhone = invoice.debtorPhone || invoice.debtor?.phone || "+919000000000";
     const twilioCall = await initiateTwilioOutboundCall({
       to: targetPhone,
       invoiceId: invoice.id,

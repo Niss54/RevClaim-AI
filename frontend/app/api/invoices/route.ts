@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       status: "OVERDUE",
       description: body.description || "Contract Design Services",
       freelancerName: "Nishant Maurya",
-      freelancerEmail: "nishantma05@gmail.com",
+      freelancerEmail: "demo.client@example.test",
     };
 
     addInvoice(newInvoice);

@@ -356,7 +356,7 @@ function checkSmartHumanReflex(ctx: NegotiationContext): string | null {
     msg.includes("ई डिड'टी") ||
     msg.includes("नहीं मिला")
   ) {
-    const targetEmail = ctx.debtorEmail || "nishantma05@gmail.com";
+    const targetEmail = ctx.debtorEmail || "demo.client@example.test";
     if (isTamil) {
       return `உடனே சரிபார்த்துவிட்டேன் ${name}! ${targetEmail} மின்னஞ்சலுக்கு அனுப்பப்பட்டுள்ளது. தயவுசெய்து உங்கள் ஸ்பேம் பிரிவையும் பாருங்கள்.`;
     }
@@ -378,7 +378,7 @@ function checkSmartHumanReflex(ctx: NegotiationContext): string | null {
     msg.includes("payment link in email") ||
     msg.includes("share the payment link")
   ) {
-    const targetEmail = ctx.debtorEmail || "nishantma05@gmail.com";
+    const targetEmail = ctx.debtorEmail || "demo.client@example.test";
     if (isTamil) {
       return `நிச்சயமாக ${name}! அதிகாரப்பூர்வ ரேஸர்பே இணைப்பு உங்கள் மின்னஞ்சலுக்கு (${targetEmail}) அனுப்பப்பட்டுள்ளது. இன்பாக்ஸை சரிபார்க்கவும்!`;
     }

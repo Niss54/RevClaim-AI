@@ -72,15 +72,15 @@ app.add_middleware(
 # -----------------------------------------------------------------------------
 class CallRequest(BaseModel):
     invoice_id: str
-    phone: Optional[str] = "+91 8840301998"
+    phone: Optional[str] = "+91 90000 00000"
     client_name: Optional[str] = "Valued Client"
     amount: Optional[float] = 5000.0
     mode: Optional[str] = "live"
     channel: Optional[str] = "auto"
 
 class NotifyRequest(BaseModel):
-    phone: Optional[str] = "+91 8840301998"
-    email: Optional[str] = "nishantma05@gmail.com"
+    phone: Optional[str] = "+91 90000 00000"
+    email: Optional[str] = "demo.client@example.test"
     client_name: Optional[str] = "Nishant Maurya"
     invoice_number: Optional[str] = "INV-2026-NISHANT-LIVE"
     amount: Optional[float] = 5000.0
@@ -169,7 +169,7 @@ def initiate_call(req: CallRequest):
     else:
         target_invoice = dict(target_invoice)
 
-    target_phone = req.phone or target_invoice.get("debtor_phone") or "+918840301998"
+    target_phone = req.phone or target_invoice.get("debtor_phone") or "+919000000000"
     target_invoice["debtor_phone"] = target_phone
     if req.client_name:
         target_invoice["debtor_name"] = req.client_name

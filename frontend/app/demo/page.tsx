@@ -109,6 +109,9 @@ export default function VoiceDemo() {
           <Link href="/" className="flex items-center gap-1 text-sm underline"><ArrowLeft size={15}/> Dashboard</Link>
         </header>
         <section className="py-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
+            Simulated Demo Sandbox · Fictional Invoice DEMO-1042 · External Dispatch Disabled
+          </div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Billing conversation demo</h1>
           <p className="mt-2 text-slate-600">Try a caller’s question about Apex Studio’s fictional ₹45,000 invoice, DEMO-1042. Actions stay inside this session.</p>
         </section>
@@ -116,7 +119,10 @@ export default function VoiceDemo() {
           <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-sm font-medium">Language <select className={button} value={language} onChange={e => reset(e.target.value as Language)}><option value="hi-en">Hinglish</option><option value="en-IN">English</option></select></label>
-              <button className={button} onClick={() => reset()}><RotateCcw className="mr-1 inline" size={14}/> Restart</button>
+              <div className="flex items-center gap-2">
+                {voice.speaker && <button type="button" className={button} onClick={() => stopAudio()}>Stop audio</button>}
+                <button className={button} onClick={() => reset()}><RotateCcw className="mr-1 inline" size={14}/> Restart</button>
+              </div>
             </div>
             <div className="my-5 space-y-4" aria-live="polite">
               {turns.map((turn, index) => <div key={index} className="space-y-3">

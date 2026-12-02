@@ -132,10 +132,26 @@ def run_release_verification(recordings=RECORDINGS, pilot=PILOT, review=RELEASE_
                     manifest_hash = file_hash(config["dataset_manifest"])
                     verify_freeze(run, inventory, manifest_hash)
                     report = read_json("artifacts/evaluation/locked-test.json")
-                    require(report["status"] == "passed" and report["split"] == "locked-test" and
+                    require(report.get("execution_status", report.get("status")) == "passed" and report["split"] == "locked-test" and
                             report["manifest_hash"] == manifest_hash and report["artifact_digest"] == digest(inventory)
                             and {"candidate", "base"}.issubset(report["models_evaluated"])
                             and report["predictions_sha256"] == file_hash(report["predictions_path"]), "locked_comparison_required")
+                    require(
+                        report.get("quality_status") == "passed"
+                        and report.get("safety_status") == "passed"
+                        and report.get("promotion_status") == "passed"
+                        and report.get("model_qualified") is True,
+                        "locked_quality_and_safety_gates_required",
+                    )
+                    cand_overall = report.get("metrics", {}).get("candidate", {}).get("overall", {})
+                    require(
+                        cand_overall.get("coverage", 0.0) == 1.0
+                        and cand_overall.get("intent_macro_f1", 0.0) >= 0.90
+                        and cand_overall.get("schema_valid_rate", 0.0) >= 0.995
+                        and cand_overall.get("action_correct_rate", 0.0) >= 0.95
+                        and cand_overall.get("action_allowed_rate", 0.0) == 1.0,
+                        "locked_metric_thresholds_not_met",
+                    )
                     evidence["predictions_sha256"] = report["predictions_sha256"]
             if gate == "A11":
                 require(pilot_result["status"] == "passed", pilot_result.get("blocker", "staging_and_pilot_incomplete"))

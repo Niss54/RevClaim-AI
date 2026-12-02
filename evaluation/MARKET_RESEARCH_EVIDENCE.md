@@ -1,6 +1,6 @@
-﻿# 📊 RevClaim AI — Market Research & Evidence Dossier
+# 📊 RevClaim AI — Market Research & Evidence Dossier
 
-> **Purpose:** Empirical validation of the unpaid invoice epidemic for hackathon evaluators, VCs, and pitch decks.  
+> **Purpose:** Empirical validation of the unpaid invoice epidemic for enterprise stakeholders, VCs, and product documentation.  
 > **Rule:** Zero sugarcoating. Hard economic figures, government commissioner reports, and real legal frameworks.
 
 ---
@@ -40,7 +40,7 @@
 
 ---
 
-## ⚖️ 3. Legal Backing & Statutory Frameworks (Judge Defensibility)
+## ⚖️ 3. Legal Backing & Statutory Frameworks (Statutory Defensibility)
 
 Why debtors legally MUST take these calls and pay:
 

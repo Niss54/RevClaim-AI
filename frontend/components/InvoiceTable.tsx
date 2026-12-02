@@ -60,14 +60,14 @@ export function InvoiceTable({
   const [isGraphModalOpen, setIsGraphModalOpen] = useState(false);
   const [selectedGraphCompany, setSelectedGraphCompany] = useState("TechFlow Solutions Pvt Ltd");
 
-  // Live Judge / Custom Recipient Evaluation State
-  const [evalPhone, setEvalPhone] = useState("+91 8840301998");
-  const [evalEmail, setEvalEmail] = useState("nishantma05@gmail.com");
+  // Live Evaluation / Custom Recipient Dispatch State
+  const [evalPhone, setEvalPhone] = useState("+91 90000 00000");
+  const [evalEmail, setEvalEmail] = useState("demo.client@example.test");
   const [evalName, setEvalName] = useState("Nishant Maurya");
   const [isDialing, setIsDialing] = useState(false);
   const lastDialTimeRef = React.useRef<number>(0);
   const [isSendingEmail, setIsSendingEmail] = useState(false);
-  const [showJudgeBar, setShowJudgeBar] = useState(true);
+  const [showEvalBar, setShowEvalBar] = useState(true);
   const [isTwilioModalOpen, setIsTwilioModalOpen] = useState(false);
 
   // Sync when prop updates
@@ -197,7 +197,7 @@ export function InvoiceTable({
             </div>
           </div>
 
-          {/* ── Live Evaluation & Real Dispatch Bar (For Judges & Evaluation Tests) ── */}
+          {/* ── Live Evaluation & Real Dispatch Bar (For Live Evaluation & Dispatch Tests) ── */}
           <div className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-[#0b1220] border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export function InvoiceTable({
                 <label htmlFor="eval-phone-input" className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between mb-1">
                   <span>{t("recipientPhone")}</span>
                   <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-black">
-                    Verified Line: +91 8840301998
+                    Verified Line: +91 90000 00000
                   </span>
                 </label>
                 <input
@@ -227,7 +227,7 @@ export function InvoiceTable({
                   type="text"
                   value={evalPhone}
                   onChange={(e) => setEvalPhone(e.target.value)}
-                  placeholder="+91 8840301998"
+                  placeholder="+91 90000 00000"
                   className="w-full px-3 py-1.5 text-xs font-mono font-bold rounded-xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:bg-slate-900 dark:border-white/10 dark:text-white"
                 />
               </div>
@@ -243,7 +243,7 @@ export function InvoiceTable({
                   type="email"
                   value={evalEmail}
                   onChange={(e) => setEvalEmail(e.target.value)}
-                  placeholder="nishantma05@gmail.com"
+                  placeholder="demo.client@example.test"
                   className="w-full px-3 py-1.5 text-xs font-mono font-bold rounded-xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:bg-slate-900 dark:border-white/10 dark:text-white"
                 />
               </div>

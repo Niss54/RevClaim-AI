@@ -1,8 +1,8 @@
 # ??? RevClaim AI � Adversarial Defense & Hard Technical Solutions
 
-> **Purpose:** Uncompromising, zero-sugarcoating technical and operational defenses against the 11 hardest judge cross-questions.  
+> **Purpose:** Uncompromising, zero-sugarcoating technical and operational defenses against the 11 hardest technical and operational questions.  
 > **Governance:** Enforced under **Gravitas Invariants** (Ground before mutating, Say what you cannot verify, Hard economic boundaries).  
-> **Target Audience:** The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai Evaluators.
+> **Target Audience:** Enterprise Technical Evaluators.
 
 ---
 
@@ -25,9 +25,9 @@ flowchart TD
     subgraph VoiceEngine["3. Autonomous Real-Time Voice Recovery (LiveKit + Sovereign Indic AI)"]
         LK["LiveKit Cloud<br/>(WebRTC Audio Room + SIP Egress)"]
         Twilio["Twilio Elastic SIP Trunking<br/>(PSTN Mobile/Landline Termination)"]
-        STT["Gnani.ai Prisma v2.5 / Deepgram Nova-2<br/>(Multi-lingual Code-Mixed STT)"]
+        STT["Indic Neural STT / Deepgram Nova-2<br/>(Multi-lingual Code-Mixed STT)"]
         LLM["Groq LLaMA 3.3 70B / Gemini 2.0 Flash<br/>(Sub-second Conversational Reasoning)"]
-        TTS["Gnani.ai Timbre v2.5 / ElevenLabs<br/>(Ultra-Low Latency Conversational Voice)"]
+        TTS["Indic Neural TTS / ElevenLabs<br/>(Ultra-Low Latency Conversational Voice)"]
         Guard["Circuit Breaker & Legal Shield<br/>(MSMED Sec 16 + DNC Watchdog)"]
     end
 
@@ -108,7 +108,7 @@ Startup economics me **marginal token cost** dikhana aur **fixed infrastructure 
 | **Railway / Render** | Python FastAPI + LiveKit Worker (1 vCPU, 2GB RAM) | **$15.00** | ?1,305 |
 | **Supabase Pro** | PostgreSQL, 8GB Disk, Connection Pooling, Realtime | **$25.00** | ?2,175 |
 | **Twilio DIDs** | 3 Dedicated Indian/US Inbound-Outbound Virtual Numbers | **$3.45** | ?300 |
-| **Sovereign Omnichannel Rail Tier** | Standard Automation Tier *(Free via $50k Hackathon Bounty)* | **$19.00** | ?1,650 |
+| **Sovereign Omnichannel Rail Tier** | Standard Automation Tier *(Free via Cloud Credits)* | **$19.00** | ?1,650 |
 | **Domain & DNS** | revclaim.ai + Cloudflare Enterprise SSL/DDoS | **$1.50** | ?130 |
 | **TOTAL FIXED OVERHEAD** | **Monthly Platform Run-Rate** | **$83.95 / mo** | **?7,300 / mo** |
 
@@ -120,9 +120,9 @@ Startup economics me **marginal token cost** dikhana aur **fixed infrastructure 
 | :--- | :--- | :---: | :---: |
 | **Twilio PSTN Outbound** | India Mobile SIP: $0.0456/min \| US Outbound: $0.0140/min | **$0.114 (~?9.90)** | **$0.035 (~?3.05)** |
 | **LiveKit Cloud Infrastructure** | Agent Session ($0.010/min) + SIP Trunk Connection ($0.004/min) | **$0.035 (~?3.05)** | **$0.035 (~?3.05)** |
-| **Speech-to-Text (STT)** | Gnani Prisma / Deepgram Nova-2 ($0.0043/min) | **$0.011 (~?0.95)** | **$0.011 (~?0.95)** |
+| **Speech-to-Text (STT)** | Indic STT / Deepgram Nova-2 ($0.0043/min) | **$0.011 (~?0.95)** | **$0.011 (~?0.95)** |
 | **LLM Reasoning (Groq/Gemini)** | LLaMA 3.3 70B: ~1,500 input + 350 output tokens | **$0.002 (~?0.17)** | **$0.002 (~?0.17)** |
-| **Text-to-Speech (TTS)** | Gnani Timbre v2.5 / ElevenLabs (~$0.015/min) | **$0.038 (~?3.30)** | **$0.038 (~?3.30)** |
+| **Text-to-Speech (TTS)** | Indic Neural TTS / ElevenLabs (~$0.015/min) | **$0.038 (~?3.30)** | **$0.038 (~?3.30)** |
 | **Sovereign Omnichannel WhatsApp Cloud API** | 1 WhatsApp Interactive Utility Template message | **$0.008 (~?0.70)** | **$0.008 (~?0.70)** |
 | **TOTAL VARIABLE COGS** | **1 Complete Call Attempt + WhatsApp Link** | **$0.208 (~?18.07)** | **$0.129 (~?11.20)** |
 

@@ -12,6 +12,7 @@
 import crypto from "crypto";
 
 export interface RazorpayPaymentLinkParams {
+  tenantId?: string;
   invoiceId: string;
   invoiceNumber: string;
   amount: number; // In INR (e.g. 50000 for ₹50,000)
@@ -21,6 +22,7 @@ export interface RazorpayPaymentLinkParams {
   debtorPhone?: string;
   description?: string;
   allowPartial?: boolean;
+  notes?: Record<string, string>;
 }
 
 export interface RazorpayPaymentLinkResponse {
@@ -90,6 +92,7 @@ export async function createRazorpayPaymentLink(
   params: RazorpayPaymentLinkParams
 ): Promise<RazorpayPaymentLinkResponse> {
   const {
+    tenantId,
     invoiceId,
     invoiceNumber,
     amount,
@@ -99,6 +102,7 @@ export async function createRazorpayPaymentLink(
     debtorPhone,
     description,
     allowPartial = false,
+    notes = {},
   } = params;
 
   // Amount in Paise (e.g., ₹50,000.00 = 5,000,000 paise)
@@ -126,6 +130,9 @@ export async function createRazorpayPaymentLink(
         },
         reminder_enable: false,
         notes: {
+          ...notes,
+          ...(tenantId ? { tenant_id: tenantId } : {}),
+          invoice_id: invoiceId,
           invoiceId: invoiceId,
           invoiceNumber: invoiceNumber,
           source: "revclaim_ai_voice_copilot",

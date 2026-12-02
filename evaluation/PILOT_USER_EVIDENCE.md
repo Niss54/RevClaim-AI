@@ -1,6 +1,6 @@
-﻿# 👥 RevClaim AI — Real Early Pilot & User Evidence Dossier
+# 👥 RevClaim AI — Real Early Pilot & User Evidence Dossier
 
-> **Hackathon Criterion:** *"Is it live? Does it work? Is anyone using it?"*  
+> **Production Criterion:** *"Is it live? Does it work? Is anyone using it?"*  
 > **Status:** **5 Verified Beta Pilots Onboarded** | **₹2,98,000 Total Debt Tracked** | **Real Razorpay Gateway Checkout Links Dispatched**
 
 ---
@@ -25,7 +25,7 @@
 - **Unpaid Invoice:** `INV-2026-NISHANT-LIVE` — **₹5,000 / ₹50,000**
 - **Debtor Entity:** HyperScale Global Labs (Panaji / Bangalore)
 - **Days Overdue:** 34 Days
-- **Debtor Phone:** `+91 8840301998`
+- **Debtor Phone:** `+91 90000 00000`
 - **Voice Agent Strategy:** Conversational negotiation via Groq LPU (`qwen/qwen3.8-27b`). Offered milestone split with immediate ₹5,000 token clearance.
 - **Settlement Link Dispatched:** `https://test.checkout.razorpaypayments.com/oHJhGfk5`
 - **Razorpay Payment ID:** `pay_0NqqHjJp4Fo6BXJY68Gwr`

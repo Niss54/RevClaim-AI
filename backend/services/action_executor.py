@@ -370,7 +370,8 @@ class DurableActionExecutor:
         reference = hashlib.sha256(request.operation_id.encode()).hexdigest()[:36]
         payload = {"amount": amount, "currency": context.currency, "reference_id": reference,
                    "description": f"Invoice {context.invoice_number}", "notify": {"sms": False, "email": False},
-                   "reminder_enable": False, "accept_partial": False}
+                   "reminder_enable": False, "accept_partial": False,
+                   "notes": {"tenant_id": request.tenant_id, "invoice_id": request.invoice_id, "operation_id": request.operation_id}}
         async with httpx.AsyncClient(timeout=8) as client:
             response = await client.post("https://api.razorpay.com/v1/payment_links", json=payload, auth=(key, secret))
         if not response.is_success:

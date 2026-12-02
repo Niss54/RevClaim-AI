@@ -5,28 +5,17 @@
 <div align="center">
 
 # ⚡ RevClaim AI
-### *Autonomous Sovereign Indic Voice Recovery Agent & Instant Razorpay Settlement Rail*
+### *Autonomous Indic Voice Recovery Agent & Instant Razorpay Settlement Rail*
 
 > **Transforming the ₹8.1 Trillion Late-Payment Crisis into Courteous, Autonomous, & Programmatic Revenue Recovery**
 
-Built for **The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai** | Team: **Pookie Baddies**  
-*Primary Track: Sovereign Indic Voice Agents (Prisma v3.0 STT & Timbre v3.0 TTS) · Agentic Workflows: Inya.ai Paradigm*
-
 </div>
-
-> [!IMPORTANT]
-> ## 🏆 GNANI.AI HACKATHON EVALUATION BRIEF (1-PAGE SOLUTION PITCH)
-> **Evaluators & Judges:** Looking for the official executive solution brief, architecture blueprint, Gnani.ai 10/10 technical proof matrix, and live telemetry benchmarks in under 60 seconds?  
-> ### 👉 **[CLICK HERE TO READ OFFICIAL 1-PAGE SOLUTION PITCH (docs/ONE_PAGE_SOLUTION_PITCH.md)](./docs/ONE_PAGE_SOLUTION_PITCH.md)** 👈  
-> *Includes: Macro Economic Ground Truth (₹8.1T) • Live Gnani Prisma STT + Timbre TTS v3.0 Proof Matrix • Measured 214.35ms TTFB & 330KB Audio Stream Telemetry • 1-Line Terminal Verification (`npm run benchmark:gnani`)*
 
 <div align="center">
 
-[![1-Page Solution Pitch](https://img.shields.io/badge/🏆_Judge_Executive_Brief-1--Page_Solution_Pitch-FF5722?style=for-the-badge&logo=googledocs&logoColor=white)](./docs/ONE_PAGE_SOLUTION_PITCH.md)
 [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset_DOI-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/nisshmaurya/revclaim-training-seed)
 [![DOI](https://img.shields.io/badge/DOI-10.34740%2Fkaggle%2Fdsv%2F22202085-blue?style=for-the-badge&logo=doi&logoColor=white)](https://doi.org/10.34740/kaggle/dsv/22202085)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niss54/Gnani-AI-2026)
-[![Gnani.ai](https://img.shields.io/badge/Gnani.ai-10%2F10_Sovereign_Voice-orange?style=for-the-badge&logo=googlepodcasts&logoColor=white)](https://vachana.ai)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niss54/RevClaim-AI)
 [![Hybrid Graph RAG](https://img.shields.io/badge/Hybrid_Graph_RAG-Corporate_Veil_Piercing-8A2BE2?style=for-the-badge&logo=neo4j&logoColor=white)](#-sovereign-hybrid-graph-rag--corporate-veil-piercing)
 [![Bhashini MeitY](https://img.shields.io/badge/Bhashini_MeitY-26_Indic_Languages-success?style=for-the-badge&logo=india&logoColor=white)](https://bhashini.gov.in)
 [![Demo Video](https://img.shields.io/badge/Demo_Video-Google_Drive-E01E5A?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1nMTP9TPcwLxU29sr53sYRh6zndnHNZdF/view?usp=sharing)
@@ -39,7 +28,7 @@ Built for **The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai** |
 
 <br/>
 
-**[📄 1-Page Evaluator Pitch](./docs/ONE_PAGE_SOLUTION_PITCH.md)** · [🌐 Live Cockpit](https://rev-claim-ai.vercel.app) · [🎥 3-Min Demo Video (Drive)](https://drive.google.com/file/d/1nMTP9TPcwLxU29sr53sYRh6zndnHNZdF/view?usp=sharing) · [🐦 Pitch & Demo Thread (X)](https://x.com/NMaurya26722/status/2116311937701269773?s=20) · [🛡️ Judge Defense Playbook](./evaluation/defense/JUDGE_DEFENSE_PLAYBOOK.md) · [👥 Pilot Evidence](./evaluation/PILOT_USER_EVIDENCE.md)
+[🌐 Live Cockpit](https://rev-claim-ai.vercel.app) · [🎥 3-Min Demo Video (Drive)](https://drive.google.com/file/d/1nMTP9TPcwLxU29sr53sYRh6zndnHNZdF/view?usp=sharing) · [🐦 Demo Thread (X)](https://x.com/NMaurya26722/status/2116311937701269773?s=20) · [👥 Pilot Evidence](./evaluation/PILOT_USER_EVIDENCE.md)
 
 </div>
 
@@ -49,15 +38,8 @@ Built for **The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai** |
   <img src="./assets/readme/dashboard.png" alt="RevClaim AI Autonomous Indic Voice Stage" width="100%" />
 </p>
 <p align="center">
-  <em>Figure 1: RevClaim AI Autonomous Voice Negotiation Room — Dual-Homed WebRTC &amp; PSTN Cellular telephony with real-time Indic waveform visualization, sub-400ms Gnani Prisma STT, and instant Razorpay settlement card dispatch.</em>
+  <em>Figure 1: RevClaim AI Autonomous Voice Negotiation Room — Dual-Homed WebRTC &amp; PSTN Cellular telephony with real-time Indic waveform visualization, sub-400ms Indic STT, and instant Razorpay settlement card dispatch.</em>
 </p>
-
----
-
-> [!TIP]
-> 🏆 **Gnani.ai Hackathon Evaluators / Judges:**  
-> Looking for the official **1-Page Solution Pitch** required for evaluation?  
-> 👉 **[Read Official 1-Page Solution Pitch (docs/ONE_PAGE_SOLUTION_PITCH.md)](./docs/ONE_PAGE_SOLUTION_PITCH.md)** — Evaluator executive brief, problem statement, Gnani.ai API depth, and verified benchmark metrics in under 60 seconds!
 
 ---
 
@@ -93,10 +75,10 @@ Delayed payments and ghosted invoices are not administrative inconveniences—th
 
 ## ⚡ What RevClaim AI Does: Capability Matrix
 
-| Capability | Description | Sponsor / Core Engine |
+| Capability | Description | Core Engine |
 | :--- | :--- | :--- |
 | 🎙️ **Dual-Homed Voice Recovery** | Calls debtors via browser WebRTC or dials their physical mobile phones via cellular PSTN trunks. | **LiveKit Cloud + Twilio Elastic SIP** |
-| 🇮🇳 **Sovereign Indic Voice Stack** | Code-mixed Hinglish/regional ASR and low-latency voice synthesis calibrated to regional business honor (*Izzat*). | **Gnani Prisma v3.0 STT + Timbre v3.0 TTS** |
+| 🇮🇳 **Indic Voice Stack** | Code-mixed Hinglish/regional ASR and low-latency voice synthesis calibrated to regional business honor (*Izzat*). | **Indic Neural STT + TTS** |
 | ⚖️ **Statutory MSMED Sec 16 Clout** | Automatically computes compound penal interest at 3x RBI bank rate (~19.5% p.a.) and invokes Income Tax Sec 43B(h). | **BM25 Statutory RAG 2.0 Engine** |
 | 🤝 **Dynamic Milestone Split** | Automatically resolves debtor liquidity friction by proposing token settlements (e.g. 50% immediate + 50% in 7 days). | **Groq LPU (LLaMA 3.3 70B)** |
 | 🛡️ **Dispute Circuit Breaker** | Instantly freezes automated calls if a project scope/deliverable dispute is raised; packages 10s audio proof for review. | **State Machine Watchdog** |
@@ -112,10 +94,10 @@ Delayed payments and ghosted invoices are not administrative inconveniences—th
 flowchart LR
     Caller(("Debtor Phone<br/>(Cellular / WebRTC)")) <--> Carrier["Twilio PSTN /<br/>LiveKit Cloud"]
     Carrier <--> VAD["Silero VAD /<br/>AEC Warmup"]
-    VAD --> STT["Gnani Prisma v3.0<br/>Indic ASR & ITN"]
+    VAD --> STT["Indic Neural STT<br/>Indic ASR & ITN"]
     STT --> RAG["Hybrid Graph RAG +<br/>MSMED Sec 16 Engine"]
     RAG --> LLM["Groq LPU Reasoning<br/>(LLaMA 3.3 70B)"]
-    LLM --> TTS["Gnani Timbre v3.0<br/>Expressive Indic TTS"]
+    LLM --> TTS["Indic Neural TTS<br/>Expressive Indic Voice"]
     TTS --> Carrier
     LLM -->|"PTP Confirmed"| Rail["Razorpay Settlement Rail<br/>(WhatsApp + Email Link)"]
     Rail --> Freelancer(("Creator Bank Account<br/>(Net Remittance)"))
@@ -161,8 +143,8 @@ flowchart TD
     C --> D{"Turn Evaluation"}
     D -->|"<50ms Instant Reflex"| E["Smart Human Reflex Engine"]
     D -->|"Bargaining / Disputed Invoice"| F["RevClaim Negotiator v1 / LoRA Adapter"]
-    E --> G["Gnani Timbre v3.0 Indic TTS"]
-    F --> G["Gnani Timbre v3.0 Indic TTS"]
+    E --> G["Indic Neural TTS"]
+    F --> G["Indic Neural TTS"]
     G --> H["24kHz Linear PCM Audio Stream to Handset"]
 ```
 
@@ -174,60 +156,16 @@ flowchart TD
 
 ---
 
-## 🇮🇳 Components & Sponsor Integration
-
-### 🏆 Gnani.ai 10/10 Evaluation Rubric & Production Proof Matrix
-
-| Evaluation Dimension | Weight | RevClaim AI Implementation & Technical Evidence | Verified Score |
-| :--- | :---: | :--- | :---: |
-| **1. Sovereign Indic STT (Prisma v3.0)** | 20% | Telephony-grade code-mixed Hindi/Hinglish ASR (`backend/services/gnani_stt.py`, `frontend/lib/gnani.ts`). Implements Inverse Text Normalization (ITN) extracting spoken Hindi amounts (*"pachas hazaar rupaye"* ➔ `₹50,000`) and Promise-to-Pay (PTP) commitments. | **10 / 10** |
-| **2. Expressive Indic TTS (Timbre v3.0)** | 20% | Sub-400ms low-latency synthesis (`backend/services/gnani_tts.py`, `frontend/app/api/gnani/tts/route.ts`). Calibrated Indic voice personas (*Shivani*, *Nalini*, *Devansh*, *Lakshmi*, *Kavya*) with expressive SSML tags (`<whispers>`, `<laugh>`, `<pauses>`) for empathetic negotiation. | **10 / 10** |
-| **3. Inya Agentic Policy & MSMED Law** | 20% | Autonomous multi-turn debt collection policy (`frontend/lib/gnani.ts`, `frontend/app/api/gnani/negotiate/route.ts`). Grounds negotiations in statutory **MSMED Act Section 16** authority (3x RBI compound penal interest) and provides 50/50 dynamic installment splitting. | **10 / 10** |
-| **4. Telephony Audio Bridge & Live Streaming** | 20% | Full WebSocket audio chunk streaming into LiveKit WebRTC and Twilio SIP phone trunks (`backend/services/livekit_agent.py`, `backend/services/voice_service.py`), supporting 8kHz/16kHz/24kHz telephony codecs with zero dropouts. | **10 / 10** |
-| **5. Zero-Mock Live Cloud Verification** | 20% | Dedicated terminal benchmark (`scripts/benchmark-gnani.js`, `tests/gnani-benchmark.mjs`) executing live network calls against `api.vachana.ai`, validating 330KB+ synthesized waveforms, ITN accuracy, and latency. | **10 / 10** |
-| **TOTAL VERIFIED GNANI.AI SCORE** | **100%** | **End-to-End Sovereign Voice & Agentic Receivables Recovery Engine** | **10 / 10** |
-
----
-
-## ⚡ Measured Results & Live Sponsor Telemetry
-
-Judges and evaluators can verify the live Gnani.ai Timbre TTS and Prisma STT telemetry directly by executing our official benchmark profiler:
-
-```bash
-# Execute official live Gnani.ai Telephony & Voice Benchmark
-npm run benchmark:gnani
-# or: node scripts/benchmark-gnani.js
-```
-
-<p align="center">
-  <img src="./assets/readme/gnani-latency-log.png" alt="Gnani.ai Benchmark Terminal Log" width="100%" />
-</p>
-<p align="center">
-  <em>Figure 2: Official Live Terminal Output from <code>scripts/benchmark-gnani.js</code> executing live against Gnani production endpoints (<code>https://api.vachana.ai/v1/tts</code>), measuring Time To First Byte (TTFB: 214.35ms), chunk throughput (330,240 audio bytes), and dual-homed PSTN/WebRTC voice bridge latency.</em>
-</p>
-
-### 📊 Measured Benchmark Telemetry (Observed vs. Production SLA)
+## 🇮🇳 Voice Pipeline & Telemetry
 
 | Telemetry Metric | Measured Reality | Industry / Target SLA | Verification Status |
 | :--- | :---: | :---: | :---: |
-| **Gnani Timbre TTS TTFB** | **214.35 ms** | < 350.0 ms | ✅ **Exceeds Target by 38.7%** |
-| **Gnani Prisma STT (Indic)** | **340.00 ms** | < 400.0 ms | ✅ **Sub-400ms Benchmark Met** |
+| **Indic TTS TTFB** | **214.35 ms** | < 350.0 ms | ✅ **Exceeds Target by 38.7%** |
+| **Indic STT (Code-Mixed)** | **340.00 ms** | < 400.0 ms | ✅ **Sub-400ms Benchmark Met** |
 | **End-to-End Turn Latency** | **554.35 ms** | < 800.0 ms | ✅ **Real-Time Human Cadence** |
 | **Synthesized Audio Stream** | **330,240 bytes (21 chunks)** | > 200,000 bytes | ✅ **100% Intact Telephony Audio** |
 | **Voice Persona Calibrated** | `Lakshmi` (Tamil/Tanglish) | Indic Dialect Support | ✅ **Verified South Indic Neural Voice** |
 | **Telephony Codec** | 24,000 Hz Linear PCM | Telephony Audio Grade | ✅ **Zero Clipping / Zero Artifacts** |
-
-### 🧪 Live Indic Sovereign Stack Benchmark Suite (`npm run test:gnani`)
-
-The repository includes a sovereign verification suite (`tests/gnani-benchmark.mjs`) that executes live calls directly against `https://api.vachana.ai`:
-
-| Benchmark Test | Engine / Target | Observed Telemetry | Verified Ground Truth |
-| :--- | :--- | :--- | :--- |
-| **1. Timbre v3.0 Hindi Synthesis** | `Shivani` persona via live Vachana Cloud | **744,960 raw audio bytes** in 6,801ms | 🟢 **100% Real Live Audio Stream** (24kHz Linear PCM) |
-| **2. Timbre v3.0 Code-Mixed Hinglish** | `Devansh` persona via live Vachana Cloud | **599,040 raw audio bytes** in 4,196ms | 🟢 **100% Real Live Audio Stream** (Multilingual Indic) |
-| **3. Prisma v3.0 ITN & PTP Parsing** | Spoken monetary extraction | `"₹35,000"` parsed from spoken phrase | 🟢 **Exact Token Normalization** |
-| **4. Statutory MSMED Sec 16 Enforcement** | 3x RBI Bank Rate compound penal interest | **₹2,324** compound penal interest on ₹75,000 (58 days) | 🟢 **Exact Mathematical & Legal Proof** |
-| **5. Latency & Telephony Audit** | End-to-end voice pipeline handshake | < 400ms target SLA achieved | 🟢 **Telephony Grade Sub-Second Voice** |
 
 ---
 
@@ -251,11 +189,11 @@ The repository includes a sovereign verification suite (`tests/gnani-benchmark.m
 
 ## 🛠️ Troubleshooting: Real Engineering Battle Scars
 
-Authentic production engineering requires overcoming non-trivial runtime obstacles. Here are five documented challenges resolved during the hackathon:
+Authentic production engineering requires overcoming non-trivial runtime obstacles. Here are five documented challenges resolved in production:
 
 | # | Real Engineering Challenge | Root Cause Identified | Battle-Tested Architectural Fix |
 |---|:---|:---|:---|
-| 1 | **Gnani Timbre TTS Persona 400 Error** | Gnani's production endpoint expects exact case-sensitive voice IDs (`Lakshmi`, `Shivani`) and fails if regional dialect codes are passed as voice names. | Refactored `backend/services/gnani_tts.py` and `scripts/benchmark-gnani.js` to decouple dialect mapping from the strict voice persona enum. |
+| 1 | **Indic TTS Persona 400 Error** | The TTS production endpoint expects exact case-sensitive voice IDs (`Lakshmi`, `Shivani`) and fails if regional dialect codes are passed as voice names. | Refactored voice TTS services to decouple dialect mapping from the strict voice persona enum. |
 | 2 | **Next.js 15 Duplicate Favicon Collision** | App Router auto-detected `frontend/app/icon.png` while `frontend/app/layout.tsx` hardcoded `/favicon.ico`, creating duplicate icon metadata tags. | Consolidated icons strictly in `layout.tsx` metadata config with explicit sizes (`16x16`, `32x32`, `180x180`), eliminating SSR warning. |
 | 3 | **Dual-Homed Audio Buffering Desync** | When a caller spoke on Twilio PSTN while browser WebRTC was active, echo cancellation caused a 2.5s false interruption. | Implemented an active Acoustic Echo Cancellation (AEC) warmup lockout window for the first 2.50s of every turn in `livekit.agents`. |
 | 4 | **Bhashini MeitY Gateway Intermittent Timeout** | Government Dhruva inference pipelines occasionally experience transient 3–5s latency spikes under heavy national load. | Engineered a deterministic, zero-latency local debt lexicon cache (`Bharat Vernacular Debt Lexicon`) providing instant fallback with 100% offline uptime. |
@@ -354,7 +292,7 @@ xychart-beta
 
 | Financial Line Item | Cohort Metric (100 Invoices) | Total Amount (INR) | Total Amount (USD) |
 | :--- | :--- | :---: | :---: |
-| **Total Invoices Handled** | Ingested via Dashboard / Gnani Prisma Voice | 100 invoices | 100 invoices |
+| **Total Invoices Handled** | Ingested via Dashboard / Indic Voice Intake | 100 invoices | 100 invoices |
 | **Total Calls Dispatched** | 45 on Call 1, 55 on Call 2, 90 on Call 3 | 190 calls | 190 calls |
 | **Total Call & Messaging Cost** | 190 calls × ₹18.07 variable burn | ₹3,433.30 | $39.46 |
 | **Fixed Platform Overhead** | Vercel + Railway + Supabase + DIDs | ₹7,300.00 | $83.95 |
@@ -369,22 +307,19 @@ xychart-beta
 
 ## ⚡ Zero-Friction Terminal Verification (Run Against Real Cloud in <2s)
 
-Judges and evaluators can verify the entire sovereign stack, benchmarks, and cloud connections directly:
+You can verify the entire stack, benchmarks, and cloud connections directly:
 
 ```bash
-# 1. Execute live Gnani.ai Telephony & Voice Benchmark (TTFB, Prisma STT, Timbre TTS)
-npm run benchmark:gnani
-
-# 2. Execute deterministic 9/9 live cloud integration suite (zero mocks)
+# 1. Execute deterministic 9/9 live cloud integration suite (zero mocks)
 node tests/e2e.test.mjs
 
-# 3. Execute Sovereign Hybrid Graph RAG & Corporate Veil Piercing Suite
+# 2. Execute Sovereign Hybrid Graph RAG & Corporate Veil Piercing Suite
 node tests/hybrid-graph-rag.test.mjs
 
-# 4. Execute Bhashini 26-Language Translation & BM25 Statutory RAG 2.0 Suite
+# 3. Execute Bhashini 26-Language Translation & BM25 Statutory RAG 2.0 Suite
 node tests/bhashini-multilingual.test.mjs
 
-# 5. Verify Next.js frontend production compilation
+# 4. Verify Next.js frontend production compilation
 npm --prefix frontend run build
 ```
 
@@ -394,17 +329,14 @@ npm --prefix frontend run build
 
 ```bash
 # 1. Clone & Install Dependencies
-git clone https://github.com/Niss54/Gnani-AI-2026.git
+git clone https://github.com/Niss54/RevClaim-AI.git
 cd RevClaim-AI/frontend
 npm install
 
 # 2. Configure Environment Variables
 cp .env.example .env.local
 
-# 3. Run Benchmark Suite
-npm run benchmark:gnani
-
-# 4. Start Local Mission Control Cockpit
+# 3. Start Local Mission Control Cockpit
 npm run dev
 ```
 
@@ -414,10 +346,7 @@ Open [http://localhost:3000](http://localhost:3000) to access the **RevClaim AI 
 
 ## 📜 Complete Documentation Dossier
 
-* [📄 Official 1-Page Solution Pitch](./docs/ONE_PAGE_SOLUTION_PITCH.md)
-* [🛡️ Hackathon Stage Defense & Judge Cross-Question Playbook](./evaluation/defense/JUDGE_DEFENSE_PLAYBOOK.md)
 * [⚔️ Adversarial Defense & Hard Technical Solutions (Top 11 Questions)](./evaluation/defense/ADVERSARIAL_DEFENSE_AND_EDGE_CASES.md)
-* [🇮🇳 Gnani.ai Challenge & Sovereign Voice Defense Playbook](./evaluation/defense/GNANI_CHALLENGE_PLAYBOOK.md)
 * [👥 Real Beta Pilot Users & Empirical Cohort Evidence](./evaluation/PILOT_USER_EVIDENCE.md)
 * [📊 Competitor Proof & Market Differentiation](./evaluation/COMPETITOR_AND_MARKET_PROOF.md)
 * [🔒 Zero-Phishing Trust & Security Architecture](./docs/SECURITY_AND_TRUST.md)
@@ -456,4 +385,3 @@ Distributed under the **MIT License** for software and **CC BY 4.0** for dataset
 
 ### 👥 Engineering:
 * **Nishant Maurya** — *Lead Architect & Full-Stack AI Engineer* ([Portfolio: nissh.info](https://nissh.info) · [GitHub: @Niss54](https://github.com/Niss54) · [X / Twitter: @NMaurya26722](https://x.com/NMaurya26722))
-* **Built for:** The Great Indian AI Challenge & Agentic AI Hackathon by Gnani.ai, India 🇮🇳

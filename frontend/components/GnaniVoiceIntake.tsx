@@ -71,7 +71,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
 
           rec.onstart = () => {
             setIsListening(true);
-            toast.info("🔴 Gnani Prisma Indic Voice Active: Speak naturally into your mic.");
+            toast.info("🔴 Indic Neural Voice Active: Speak naturally into your mic.");
           };
 
           rec.onresult = (event: any) => {
@@ -102,7 +102,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
 
     // Fallback if browser permission denied
     setIsListening(true);
-    toast.info("🔴 Gnani Prisma listening... Speak invoice details.");
+    toast.info("🔴 Indic Neural STT listening... Speak invoice details.");
   };
 
   const stopListening = () => {
@@ -119,7 +119,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
     setTranscript(sampleText);
     const parsed = parseVoiceToInvoice(sampleText);
     setParsedData(parsed);
-    toast.success("Sample dictation applied to Gnani Prisma Indic Extraction engine!");
+    toast.success("Sample dictation applied to Indic Voice Extraction engine!");
   };
 
   const handleCreateInvoice = async () => {
@@ -147,7 +147,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
       if (data.success && data.invoice) {
         confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
         toast.success(
-          `🎙️ Gnani Prisma: Created invoice for ${parsedData.clientName} (₹${parsedData.amount.toLocaleString()})!`
+          `🎙️ Indic Neural STT: Created invoice for ${parsedData.clientName} (₹${parsedData.amount.toLocaleString()})!`
         );
         if (onInvoiceCreated) {
           onInvoiceCreated(data.invoice);
@@ -196,7 +196,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#111c30] border border-slate-200/70 dark:border-white/10 text-[11px] font-bold shadow-2xs">
             <Sparkles className="size-3 text-sky-400" />
-            Sovereign Pipeline: Inbound (Gnani Prisma STT) • Outbound (Gnani Timbre TTS)
+            Sovereign Pipeline: Inbound (Indic Neural STT) • Outbound (Indic Neural TTS TTS)
           </span>
         </div>
       </div>
@@ -220,7 +220,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
             <div className="flex items-center gap-2 mb-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-cyan-800">
                 <Mic className="size-3.5 text-cyan-600 animate-pulse" />
-                Gnani.ai Prisma v3.0 Real-Time Indic STT
+                Indic Neural Real-Time STT
               </span>
             </div>
 
@@ -229,7 +229,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
               Speak Your Overdue Invoice
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-              Dictate client name, amount, and overdue days in Hindi, English, or code-mixed dialects. Gnani Prisma automatically captures verbal corrections like <em>&quot;actually make it 50k&quot;</em>!
+              Dictate client name, amount, and overdue days in Hindi, English, or code-mixed dialects. Indic Neural STT automatically captures verbal corrections like <em>&quot;actually make it 50k&quot;</em>!
             </p>
 
             {/* Listening & Waveform Box */}
@@ -310,12 +310,12 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
                   type="button"
                   onClick={() =>
                     handleApplySample(
-                      "Add an invoice for Nexus Digital, contact Priya Mehta, phone 8840301998, balance 65000 overdue."
+                      "Add an invoice for Nexus Digital, contact Priya Mehta, phone 9000000000, balance 65000 overdue."
                     )
                   }
                   className="text-left text-xs p-2.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-zinc-900/60 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 transition shadow-2xs font-medium"
                 >
-                  ⚡ <strong>Direct Ingestion:</strong> &quot;Add an invoice for Nexus Digital, contact Priya Mehta, phone 8840301998, balance 65000 overdue.&quot;
+                  ⚡ <strong>Direct Ingestion:</strong> &quot;Add an invoice for Nexus Digital, contact Priya Mehta, phone 9000000000, balance 65000 overdue.&quot;
                 </button>
               </div>
             </div>
@@ -384,7 +384,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
                 className="clay-btn-primary px-5 py-2 text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Zap className="size-3.5" />
-                <span>{isSubmitting ? "Creating Invoice..." : "Create Invoice via Gnani Prisma"}</span>
+                <span>{isSubmitting ? "Creating Invoice..." : "Create Invoice via Indic Neural STT"}</span>
                 <ArrowRight className="size-3.5" />
               </button>
             </div>

@@ -13,9 +13,9 @@ flowchart LR
         A["Patient Phone (+91...)"] -->|PSTN| B["Twilio Number"]
         B -->|Elastic SIP Trunk| C["LiveKit SIP Gateway (arogyavani-8ztj5eef.livekit.cloud)"]
         C -->|WebRTC Room| D["ArogyaVani Agent (agent.py)"]
-        D -->|STT| E["Gnani Prisma v2.5 / v3.0"]
-        E -->|Reasoning| F["Gnani Evon v3.3 (Fallback: Groq/Gemini)"]
-        F -->|TTS| G["Gnani Timbre v2.5 (Nalini)"]
+        D -->|STT| E["Indic Neural STT"]
+        E -->|Reasoning| F["Indic LLM (Fallback: Groq/Gemini)"]
+        F -->|TTS| G["Indic Neural TTS (Nalini)"]
         G -->|Audio Stream| A
     end
 
@@ -36,7 +36,7 @@ flowchart LR
 | **Twilio Account** | [twilio.com/try-twilio](https://www.twilio.com/try-twilio) | Free trial ($15 credit) |
 | **Twilio Phone Number** | Twilio Console → Phone Numbers | ~$1/month |
 | **LiveKit Project** | `wss://arogyavani-8ztj5eef.livekit.cloud` | Already configured ✅ |
-| **Gnani.ai API Key** | `vachana.ai` production key | Already configured ✅ |
+| **Indic Voice API Key** | `indic-voice-api` production key | Already configured ✅ |
 
 ---
 
@@ -139,7 +139,7 @@ To initiate an outbound health reminder call to any phone number:
 cd backend
 uv run python src/outbound.py +919876543210 --name "Ramesh" --reason "Blood pressure medicine follow-up"
 ```
-The agent dials the phone via Twilio SIP trunk, greets the patient using **Gnani Timbre TTS (Nalini)**, and initiates two-way Hindi/English triage via **Gnani Prisma STT** and **Gnani Evon LLM**.
+The agent dials the phone via Twilio SIP trunk, greets the patient using **Indic Neural TTS (Nalini)**, and initiates two-way Hindi/English triage via **Indic STT STT** and **Gnani Evon LLM**.
 
 ### Step 3: Inbound Calls
 Simply dial your Twilio phone number from your mobile. Twilio routes the call via SIP Origination to LiveKit Cloud, which activates `my-agent`, answers the phone, and conducts the health conversation in real time.

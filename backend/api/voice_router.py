@@ -90,9 +90,9 @@ conversation_controller = ConversationController(
 
 
 try:
-    from backend.services.voice_auth import resolve_tenant as _resolve_tenant
+    from backend.services.voice_auth import resolve_internal_service, resolve_tenant as _resolve_tenant
 except ImportError:
-    from services.voice_auth import resolve_tenant as _resolve_tenant
+    from services.voice_auth import resolve_internal_service, resolve_tenant as _resolve_tenant
 
 
 class StrictBody(BaseModel):
@@ -300,5 +300,40 @@ async def perform_invoice_action(invoice_id: str, action: Literal["call", "check
         return {"success": bool(receipt.provider_reference), "invoiceId": invoice_id,
                 "status": receipt.detail_status, "providerReference": receipt.provider_reference,
                 **({"sessionId": session_id, "callId": session_id} if action == "call" else {}), **receipt.data}
+    except VoiceError as exc:
+        _handle_voice_error(exc)
+
+
+class RazorpayWebhookBody(StrictBody):
+    provider_event_id: str = Field(min_length=1, max_length=200)
+    tenant_id: str = Field(min_length=1, max_length=200)
+    invoice_id: str = Field(min_length=1, max_length=200)
+    amount_minor: int = Field(strict=True, gt=0)
+    currency: str = Field(min_length=3, max_length=10)
+    event_type: str = Field(min_length=1, max_length=120)
+    provider_reference: str = Field(min_length=1, max_length=200)
+    payment_link_id: str | None = Field(default=None, max_length=200)
+
+
+@router.post("/webhooks/razorpay")
+async def reconcile_razorpay_webhook(body: RazorpayWebhookBody, request: Request) -> dict[str, Any]:
+    resolved_tenant = await asyncio.to_thread(
+        resolve_internal_service,
+        x_voice_internal_key=request.headers.get("X-Voice-Internal-Key"),
+        x_voice_tenant_id=request.headers.get("X-Voice-Tenant-Id"),
+    )
+    if resolved_tenant != body.tenant_id:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Webhook tenant mismatch")
+    try:
+        return await voice_repository.reconcile_payment_event(
+            provider_event_id=body.provider_event_id,
+            tenant_id=body.tenant_id,
+            invoice_id=body.invoice_id,
+            amount_minor=body.amount_minor,
+            currency=body.currency,
+            event_type=body.event_type,
+            provider_reference=body.provider_reference,
+            payment_link_id=body.payment_link_id,
+        )
     except VoiceError as exc:
         _handle_voice_error(exc)

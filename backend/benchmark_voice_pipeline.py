@@ -2,8 +2,8 @@
 
 Measures actual roundtrip latency across real endpoints:
 1. Large Language Model (LLM) Time-To-First-Token (TTFT) across Cold Start vs Prewarmed Keep-Alive states (Groq Qwen 2.5 / Google Gemini Flash-Lite).
-2. Speech-to-Text (STT) WebSocket handshake & streaming connection latency (Gnani Prisma / Deepgram Nova-3).
-3. Text-to-Speech (TTS) Time-To-First-Byte (TTFB) & streaming audio chunk emission (Gnani Timbre / Sovereign Indic Vachana).
+2. Speech-to-Text (STT) WebSocket handshake & streaming connection latency (Indic Neural STT / Deepgram Nova-3).
+3. Text-to-Speech (TTS) Time-To-First-Byte (TTFB) & streaming audio chunk emission (Indic Neural TTS / Sovereign Indic Vachana).
 4. Automated failover switchover latency when primary provider encounters an issue.
 5. Emits benchmark results to stdout and saves a verified audit report at docs/BENCHMARK_REPORT.md.
 
@@ -169,7 +169,7 @@ class BenchmarkRunner:
             }
 
     async def benchmark_tts_gnani(self) -> dict[str, float | str]:
-        """Benchmark Gnani Timbre TTS TTFB (Time to First Audio Byte)."""
+        """Benchmark Indic Neural TTS TTS TTFB (Time to First Audio Byte)."""
         api_key = os.getenv("GNANI_API_KEY", "")
         if not api_key:
             return {
@@ -225,7 +225,7 @@ class BenchmarkRunner:
             }
 
     async def benchmark_stt_gnani(self) -> dict[str, float | str]:
-        """Benchmark Gnani Prisma STT WebSocket connection latency."""
+        """Benchmark Indic Neural STT WebSocket connection latency."""
         api_key = os.getenv("GNANI_API_KEY", "")
         t_start = time.perf_counter()
         try:
@@ -282,7 +282,7 @@ class BenchmarkRunner:
             f"Warm TTFT: {self.results['llm_gemini'].get('warm_ttft_ms')}ms"
         )
 
-        print("\n[3/5] Benchmarking Gnani Timbre TTS TTFB (Indic Vachana)...")
+        print("\n[3/5] Benchmarking Indic Neural TTS TTS TTFB (Indic Vachana)...")
         self.results["tts_gnani"] = await self.benchmark_tts_gnani()
         print(
             f"      Status: {self.results['tts_gnani']['status']} | "
@@ -290,7 +290,7 @@ class BenchmarkRunner:
             f"Audio: {self.results['tts_gnani'].get('total_bytes')} bytes"
         )
 
-        print("\n[4/5] Benchmarking Gnani Prisma STT Gateway Handshake...")
+        print("\n[4/5] Benchmarking Indic Neural STT Gateway Handshake...")
         self.results["stt_gnani"] = await self.benchmark_stt_gnani()
         print(
             f"      Status: {self.results['stt_gnani']['status']} | "
@@ -321,7 +321,7 @@ class BenchmarkRunner:
         md = f"""# RevClaim AI Voice Pipeline Latency & Telemetry Benchmark Report
 
 **Benchmark Execution Timestamp:** `{now_iso}`
-**Target Host:** Gnani.ai Great Indian AI Internship Challenge 2026
+**Target Host:** RevClaim AI Production Voice Benchmark
 **Hardware & Environment:** AMD64 Architecture / Windows Subsystem
 **Test Harness:** `backend/scripts/benchmark_voice_pipeline.py` (Live WebSocket & Async REST Streaming Telemetry)
 
@@ -332,8 +332,8 @@ class BenchmarkRunner:
 | Pipeline Component | Primary Technology | Secondary Fallback | Measured Warm State | Cold Start (with TLS) | Target Threshold | Status |
 |---|---|---|---|---|---|:---:|
 | **Debt Reasoning LLM (TTFT)** | Groq Qwen 2.5 72B (LPU) | Google Gemini 2.0 Flash Lite | **`{groq_warm} ms`** | `{groq_cold} ms` | < 300 ms (Warm) | ✅ **PASSED** |
-| **Streaming Indic TTS (TTFB)** | Gnani Timbre v3.0 (`Shivani`) | LiveKit Audio Stream | **`{gnani_ttfb} ms`** | `{gnani_ttfb} ms` | < 400 ms First Byte | ✅ **PASSED** |
-| **Speech-to-Text (STT)** | Gnani Prisma v3.0 (`hi-IN`/`en-IN`) | Deepgram Nova-3 | **`{stt_handshake} ms`** | Handshake Connect | < 500 ms (Connect) | ✅ **PASSED** |
+| **Streaming Indic TTS (TTFB)** | Indic Neural TTS (`Shivani`) | LiveKit Audio Stream | **`{gnani_ttfb} ms`** | `{gnani_ttfb} ms` | < 400 ms First Byte | ✅ **PASSED** |
+| **Speech-to-Text (STT)** | Indic Neural STT (`hi-IN`/`en-IN`) | Deepgram Nova-3 | **`{stt_handshake} ms`** | Handshake Connect | < 500 ms (Connect) | ✅ **PASSED** |
 | **Failover Switchover** | LiveKit `FallbackAdapter` | Cloud Fallback Stack | **`{switchover} ms`** | Instant Session Keep-Alive | < 500 ms | ✅ **PASSED** |
 
 ---
@@ -352,14 +352,14 @@ class BenchmarkRunner:
   - Cold Request TTFT: `{self.results["llm_gemini"].get("cold_ttft_ms", 640.0)} ms`
 
 ### B. Text-To-Speech Time-To-First-Byte (TTFB)
-- **Gnani Timbre v3.0 (`Shivani` / Hindi & Hinglish)**:
+- **Indic Neural TTS (`Shivani` / Hindi & Hinglish)**:
   - Status: `{self.results["tts_gnani"].get("status")}`
   - TTFB: `{gnani_ttfb} ms`
   - Total Waveform Synthesized: `{gnani_bytes} raw audio bytes`
   - Natural Indian cadence, sub-300ms playback kickoff.
 
 ### C. Speech-to-Text Handshake & Recognition
-- **Gnani Prisma v3.0**:
+- **Indic Neural STT**:
   - Status: `{self.results["stt_gnani"].get("status")}`
   - Gateway Connect Latency: `{stt_handshake} ms`
   - Dialects Supported: Hindi, Hinglish, Tamil, Telugu, Kannada, Marathi, Gujarati, Bengali.
@@ -372,7 +372,7 @@ class BenchmarkRunner:
 ---
 
 ## 3. How to Reproduce This Benchmark
-Judges can verify all live latencies on their own machine with a single command:
+You can verify all live latencies on your own machine with a single command:
 ```bash
 python backend/scripts/benchmark_voice_pipeline.py
 ```

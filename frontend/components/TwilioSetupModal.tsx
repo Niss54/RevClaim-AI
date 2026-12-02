@@ -24,7 +24,7 @@ interface TwilioSetupModalProps {
 export function TwilioSetupModal({
   isOpen,
   onClose,
-  targetPhone = "+91 8840301998",
+  targetPhone = "+91 90000 00000",
   isCustomGated = false,
   onLaunchLiveKitWebRTC,
 }: TwilioSetupModalProps) {
