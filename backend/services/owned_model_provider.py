@@ -7,6 +7,9 @@ money, contacts, or tool calls directly.
 
 from __future__ import annotations
 
+import hashlib
+import re
+from pathlib import Path
 import json
 import os
 import time
@@ -33,11 +36,48 @@ class OwnedInferenceMetadata:
     rejected_reason: str | None = None
 
 
+def approved_release(digest: str, locked_hash: str | None = None) -> bool:
+    """The deployment owner pins a reviewed manifest independently of the model server."""
+    try:
+        path = Path(os.environ["VOICE_MODEL_RELEASE_FILE"])
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != os.environ["VOICE_MODEL_RELEASE_SHA256"]:
+            return False
+        release = json.loads(raw)
+        if (not re.fullmatch("[0-9a-f]{64}", digest) or release["artifact_digest"] != digest
+                or release["policy"] != "revclaim-m-gates-v2" or not release["reviewer"].strip()):
+            return False
+        for i in range(1, 9):
+            gate = release["gates"][f"M{i:02}"]
+            if gate["status"] != "passed" or not re.fullmatch("[0-9a-f]{64}", gate["evidence_sha256"]):
+                return False
+            evidence = (path.parent / f"M{i:02}.json").read_bytes()
+            if hashlib.sha256(evidence).hexdigest() != gate["evidence_sha256"]:
+                return False
+            review = json.loads(evidence)
+            if (review["artifact_digest"] != digest or review["gate"] != f"M{i:02}"
+                    or review["status"] != "passed" or not review["observations"]):
+                return False
+        report_bytes = (path.parent / "locked-test.json").read_bytes()
+        actual = hashlib.sha256(report_bytes).hexdigest()
+        if actual != release["locked_sha256"] or (locked_hash and actual != locked_hash):
+            return False
+        report = json.loads(report_bytes)
+        return (report["artifact_digest"] == digest and report["split"] == "locked-test"
+                and report["gate_policy_version"] == release["policy"]
+                and {"candidate", "base"}.issubset(report["models_evaluated"])
+                and report["scenario_groups"] >= 300 and report["production_coverage_met"] is True
+                and report["execution_status"] == report["quality_status"] == "passed"
+                and report["safety_status"] == "needs_review")
+    except (KeyError, OSError, ValueError, TypeError, AttributeError):
+        return False
+
+
 def resolve_serving_mode() -> ModelServingMode:
     raw = os.getenv("VOICE_MODEL_MODE", "baseline").strip().lower()
     if raw not in VALID_MODES:
         return "baseline"
-    if raw in {"canary", "owned"} and os.getenv("VOICE_OWNED_MODEL_QUALIFIED") != "1":
+    if raw in {"canary", "owned"} and not approved_release(os.getenv("VOICE_OWNED_MODEL_DIGEST", "")):
         return "baseline"
     return raw  # type: ignore[return-value]
 
@@ -103,6 +143,8 @@ class OwnedModelProvider:
                 raise ValueError("owned_model_digest_mismatch")
             if raw.get("schema_version") != SCHEMA_VERSION:
                 raise ValueError("owned_model_schema_mismatch")
+            if raw.get("rejected_reason"):
+                raise ValueError("owned_model_abstained")
             intent = raw.get("intent")
             if not isinstance(intent, str) or intent not in MODEL_INTENTS:
                 raise ValueError("owned_model_intent_not_allowlisted")

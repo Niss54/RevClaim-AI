@@ -45,10 +45,11 @@ export async function POST(req: NextRequest) {
       byteLength: response.byteLength,
       sentiment: response.detectedSentiment,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Gnani TTS API Route Error]:", error);
+    const message = error instanceof Error ? error.message : "Failed to synthesize Indic speech";
     return NextResponse.json(
-      { error: error.message || "Failed to synthesize Indic speech" },
+      { error: message },
       { status: 500 }
     );
   }

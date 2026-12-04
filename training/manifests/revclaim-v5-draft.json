@@ -1,0 +1,22 @@
+{
+  "dataset_version": "revclaim-v5-negotiation",
+  "policy_version": "negotiation-v1",
+  "purpose": "draft_review_queue",
+  "created_at": "2026-12-04T12:55:23.051598+00:00",
+  "files": [
+    {
+      "path": "training/data/v5-negotiation-draft/dialogues.jsonl",
+      "sha256": "6eecea0da54c887d27d6bbd409d742c11f4195ca1698de458798f1ca85345e6e"
+    }
+  ],
+  "actual": {
+    "dialogues": 9600,
+    "scenario_groups": 1600,
+    "per_split": {
+      "train": 6720,
+      "development": 960,
+      "locked-test": 1920
+    }
+  },
+  "production_ready": false
+}

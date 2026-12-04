@@ -7,6 +7,9 @@ tools, or claim an action succeeded. No network request runs on module import.
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import os
+from collections import Counter
 import json
 import re
 import time
@@ -43,9 +46,12 @@ class IntentSuggestion:
 
 class ProviderRegistry:
     def __init__(self, providers: list[IntentProvider] | None = None, *, turn_timeout: float = 2.0,
-                 attempt_timeout: float = 0.9, failure_threshold: int = 3, cooldown_seconds: float = 30.0) -> None:
+                 owned=None, attempt_timeout: float = 0.9, failure_threshold: int = 3, cooldown_seconds: float = 30.0) -> None:
         if turn_timeout <= 0 or attempt_timeout <= 0:
             raise ValueError("Provider deadlines must be positive")
+        self.owned = owned
+        self.shadow_counts = Counter()
+        self.shadow_tasks = set()
         self.providers = (providers or [])[:2]
         self.turn_timeout = turn_timeout
         self.attempt_timeout = attempt_timeout
@@ -64,7 +70,19 @@ class ProviderRegistry:
             "history": snapshot.history[-8:],
             "caller_utterance": transcript,
         }
-        for provider in self.providers:
+        providers = self.providers
+        mode = "baseline"
+        if self.owned and self.owned.is_configured():
+            from .owned_model_provider import resolve_serving_mode
+            mode = resolve_serving_mode()
+            bucket = int(hashlib.sha256(snapshot.session_id.encode()).hexdigest(), 16) % 100
+            if mode == "shadow" and len(self.shadow_tasks) < 8:
+                task = asyncio.create_task(self._shadow(payload))
+                self.shadow_tasks.add(task)
+                task.add_done_callback(self.shadow_tasks.discard)
+            elif mode == "owned" or (mode == "canary" and bucket < 5):
+                providers = [self.owned, *providers]
+        for provider in providers:
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
@@ -75,6 +93,11 @@ class ProviderRegistry:
                 response = await asyncio.wait_for(provider.classify(payload, timeout), timeout=timeout)
                 if not isinstance(response, dict) or response.get("intent") not in MODEL_INTENTS:
                     raise ValueError("Provider did not return an allowlisted intent")
+                if provider is self.owned and (
+                    resolve_serving_mode() != mode or
+                    response.get("model_digest") != os.getenv("VOICE_OWNED_MODEL_DIGEST")
+                ):
+                    continue
                 self.failures[provider.name] = 0
                 return IntentSuggestion(response["intent"], provider.name, "model_intent")
             except asyncio.CancelledError:
@@ -85,6 +108,14 @@ class ProviderRegistry:
                 if failures >= self.failure_threshold:
                     self.blocked_until[provider.name] = time.monotonic() + self.cooldown_seconds
         return IntentSuggestion("clarify")
+
+    async def _shadow(self, payload):
+        try:
+            proposal = await asyncio.wait_for(self.owned.classify(payload, self.attempt_timeout),
+                                              self.attempt_timeout)
+            self.shadow_counts[proposal["intent"]] += 1
+        except (TimeoutError, ValueError, OSError, KeyError, TypeError):
+            self.shadow_counts["failed"] += 1
 
     def health(self) -> list[dict[str, Any]]:
         return [{"name": provider.name, "configured": True,

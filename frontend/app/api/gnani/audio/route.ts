@@ -109,9 +109,10 @@ export async function GET(req: NextRequest) {
         "Cache-Control": "public, max-age=86400, immutable",
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Gnani Audio Route Error]:", error);
-    logCall("Gnani Audio Route Error: " + (error?.stack || error?.message || String(error)));
-    return new NextResponse("Internal Audio Error: " + (error?.message || String(error)), { status: 500 });
+    const errObj = error instanceof Error ? error : null;
+    logCall("Gnani Audio Route Error: " + (errObj?.stack || errObj?.message || String(error)));
+    return new NextResponse("Internal Audio Error: " + (errObj?.message || String(error)), { status: 500 });
   }
 }

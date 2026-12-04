@@ -144,8 +144,9 @@ export async function GET(req: NextRequest) {
         "Content-Length": String(result.buffer.length),
       },
     });
-  } catch (e: any) {
-    return new NextResponse(e?.message || "Internal error", { status: 500 });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Internal error";
+    return new NextResponse(message, { status: 500 });
   }
 }
 

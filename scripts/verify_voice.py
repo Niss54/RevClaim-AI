@@ -92,14 +92,17 @@ def check_review(bundle_path, gate, fingerprint):
 
 
 def run_release_verification(recordings=RECORDINGS, pilot=PILOT, review=RELEASE_REVIEW,
-                             output="artifacts/verification/release.json"):
+                             output="artifacts/verification/release.json",
+                             config_path="training/configs/revclaim-sft.json",
+                             locked_report="artifacts/evaluation/locked-test.json"):
     from training.artifacts import verify_artifacts, verify_freeze
     from training.data_pipeline import validate_dataset
     from training.common import PipelineError
 
     fingerprint = runtime_fingerprint()
-    config = read_json("training/configs/revclaim-sft.json")
+    config = read_json(config_path)
     run = resolve_path(config["output_dir"]) / "full"
+    locked_path = resolve_path(locked_report)
     recording = assess_recordings(resolve_path(recordings))
     pilot_result = verify_pilot(pilot)
     matrix = {}
@@ -131,18 +134,17 @@ def run_release_verification(recordings=RECORDINGS, pilot=PILOT, review=RELEASE_
                 if gate == "A09":
                     manifest_hash = file_hash(config["dataset_manifest"])
                     verify_freeze(run, inventory, manifest_hash)
-                    report = read_json("artifacts/evaluation/locked-test.json")
+                    report = read_json(locked_path)
+                    pred_path = resolve_path(report["predictions_path"])
+                    if not pred_path.is_file():
+                        pred_path = locked_path.parent / Path(report["predictions_path"]).name
                     require(report.get("execution_status", report.get("status")) == "passed" and report["split"] == "locked-test" and
                             report["manifest_hash"] == manifest_hash and report["artifact_digest"] == digest(inventory)
                             and {"candidate", "base"}.issubset(report["models_evaluated"])
-                            and report["predictions_sha256"] == file_hash(report["predictions_path"]), "locked_comparison_required")
-                    require(
-                        report.get("quality_status") == "passed"
-                        and report.get("safety_status") == "passed"
-                        and report.get("promotion_status") == "passed"
-                        and report.get("model_qualified") is True,
-                        "locked_quality_and_safety_gates_required",
-                    )
+                            and report["predictions_sha256"] == file_hash(pred_path), "locked_comparison_required")
+                    from backend.services.owned_model_provider import approved_release
+                    require(approved_release(digest(inventory), file_hash(locked_path)),
+                            "reviewed_model_release_required")
                     cand_overall = report.get("metrics", {}).get("candidate", {}).get("overall", {})
                     require(
                         cand_overall.get("coverage", 0.0) == 1.0
@@ -175,12 +177,17 @@ if __name__ == "__main__":
     parser.add_argument("--recordings", default=RECORDINGS)
     parser.add_argument("--pilot", default=PILOT)
     parser.add_argument("--review", default=RELEASE_REVIEW)
+    parser.add_argument("--config", default="training/configs/revclaim-sft.json")
+    parser.add_argument("--locked-report", default="artifacts/evaluation/locked-test.json")
     args = parser.parse_args()
     if args.mode == "contract":
         report = run_voice_contract_verification()
     elif args.mode == "voice-offline":
         report = run_voice_offline_evaluation(args.recordings)
     else:
-        report = run_release_verification(args.recordings, args.pilot, args.review)
+        report = run_release_verification(
+            args.recordings, args.pilot, args.review,
+            config_path=args.config, locked_report=args.locked_report,
+        )
     print(json.dumps(report, indent=2))
     sys.exit(0 if report["status"] == "passed" else 1)

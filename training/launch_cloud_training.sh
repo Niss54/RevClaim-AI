@@ -51,5 +51,5 @@ else
   python3 training/train_sft.py --config "$config" --mode full
   python3 training/evaluate.py --run "$run/full" --split development --compare candidate,base --output "$run/full/development.json"
   python3 training/package_model.py --run "$run/full" --verify-reload --freeze-candidate
-  python3 training/evaluate.py --run "$run/full" --split locked-test --require-freeze --compare candidate,base --output artifacts/evaluation/locked-test.json
+  python3 training/evaluate.py --run "$run/full" --split locked-test "${complete[@]}" --require-freeze --compare candidate,base --output artifacts/evaluation/locked-test.json
 fi

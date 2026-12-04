@@ -438,8 +438,8 @@ async function callGroq(
         const errorText = await res.text();
         lastError = new Error(`Groq API error (${res.status}): ${errorText}`);
       }
-    } catch (e: any) {
-      lastError = e;
+    } catch (e: unknown) {
+      lastError = e instanceof Error ? e : new Error(String(e));
     }
   }
 
@@ -491,8 +491,8 @@ async function callGemini(
         const errorText = await res.text();
         lastError = new Error(`Gemini API error (${res.status}): ${errorText}`);
       }
-    } catch (e: any) {
-      lastError = e;
+    } catch (e: unknown) {
+      lastError = e instanceof Error ? e : new Error(String(e));
     }
   }
 

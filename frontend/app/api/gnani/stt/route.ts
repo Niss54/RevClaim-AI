@@ -37,7 +37,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const result = await transcribeWithPrisma(audioBuffer, languageCode as any);
+    const result = await transcribeWithPrisma(
+      audioBuffer,
+      languageCode as Parameters<typeof transcribeWithPrisma>[1]
+    );
 
     return NextResponse.json({
       success: true,
@@ -48,10 +51,11 @@ export async function POST(req: NextRequest) {
       latencyMs: result.latencyMs,
       extractedPtp: result.extractedPtp,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Gnani STT API Route Error]:", error);
+    const message = error instanceof Error ? error.message : "Failed to transcribe audio";
     return NextResponse.json(
-      { error: error.message || "Failed to transcribe audio" },
+      { error: message },
       { status: 500 }
     );
   }

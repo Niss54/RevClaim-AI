@@ -81,7 +81,12 @@ _gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 if _gemini_key:
     _providers.append(GeminiIntentProvider(model=os.getenv("VOICE_GEMINI_MODEL", "gemini-flash-lite-latest"), api_key=_gemini_key))
 
-provider_registry = ProviderRegistry(_providers, turn_timeout=2.0, attempt_timeout=1.0)
+try:
+    from backend.services.owned_model_provider import OwnedModelProvider
+except ImportError:
+    from services.owned_model_provider import OwnedModelProvider
+
+provider_registry = ProviderRegistry(_providers, owned=OwnedModelProvider(), turn_timeout=2.0, attempt_timeout=1.0)
 conversation_controller = ConversationController(
     repository=voice_repository,
     executor=action_executor,
@@ -334,6 +339,7 @@ async def reconcile_razorpay_webhook(body: RazorpayWebhookBody, request: Request
             event_type=body.event_type,
             provider_reference=body.provider_reference,
             payment_link_id=body.payment_link_id,
+            require_quote=True,
         )
     except VoiceError as exc:
         _handle_voice_error(exc)

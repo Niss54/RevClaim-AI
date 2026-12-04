@@ -25,7 +25,7 @@ export async function requestInvoiceAction(action: "notify" | "call" | "checkout
   const token = session?.data.session?.access_token;
   if (!token) throw new Error("Sign in to act on an invoice.");
 
-  const { storageKey, requestId } = getOrCreateActionRequestId(action, invoiceId);
+  const { storageKey, requestId } = getOrCreateActionRequestId(session.data.session!.user.id + ":" + action, invoiceId);
   const response = await fetch("/api/" + action, {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
@@ -34,9 +34,13 @@ export async function requestInvoiceAction(action: "notify" | "call" | "checkout
 
   const data = await response.json();
   // Clear idempotency key only on terminal outcomes (confirmed success or deterministic 4xx client rejection)
-  if ((response.ok && data.success) || (response.status >= 400 && response.status < 500)) {
+  if ((response.ok && response.status !== 202 && data.success) || [400, 422].includes(response.status)) {
     clearActionRequestId(storageKey);
   }
   if (!response.ok || !data.success) throw new Error(data.error || "Action could not be confirmed.");
+  if (action === "checkout") {
+    const url = new URL(data.checkoutUrl);
+    if (url.origin !== "https://rzp.io" || url.username || url.password) throw new Error("Unverified checkout URL.");
+  }
   return data;
 }

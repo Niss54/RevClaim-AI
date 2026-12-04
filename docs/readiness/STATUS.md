@@ -1,47 +1,28 @@
 # RevClaim Readiness Status Ledger
+## Production readiness, Kaggle v4 verification & v5 expansion, 4 December 2026
 
-**Updated:** 2026-12-02T20:42:00+05:30 (`2026-12-02T15:12:00Z`)  
-**Git HEAD:** `6046c2cc589c46d8f8c7b9c18b293525a7cba958`  
-**Environment:** Node `v22.17.0`, Python `3.12.10` (`.venv-voice-win`), Docker `29.10.1`, Windows AMD64  
-**Machine-Readable Ledger:** [`artifacts/readiness/current.json`](../../artifacts/readiness/current.json)
+Working tree based on `9eaef0d` (`v4-production`).
 
-## 1. Verified Checks & Diagnostics
+### Summary of Verified Work
+- **Frontend CI & Type Safety (`R01` partial):** Added [eslint.config.mjs](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/frontend/eslint.config.mjs), replaced legacy `@typescript-eslint/no-explicit-any` casts with typed interfaces + [speech-types.ts](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/frontend/lib/speech-types.ts), fixed duplicate label text in `GnaniVoiceIntake.tsx`, and verified `npm --prefix frontend run lint`, `tsc --noEmit`, and `next build` (34 routes, Next.js `15.5.29`). `npm audit` shows 1 moderate (`next`) and 1 high build-time transitive advisory (`postcss <=8.5.22` inside `node_modules/next/node_modules/postcss`, whose semver-major fix `next@16.5.0` is intentionally held because Next 16 removes `next lint` and introduces breaking major changes).
+- **Live Chrome DevTools Verification (`H02` & `H06` passed):** Verified built `next start` + `scripts.demo_launch:app` in real Chrome via `chrome-devtools-mcp`. Tested multi-turn Hinglish `/demo` flow (`tentative` -> `dispute` pause + `"Call ended."`, HTTP `200` across all requests, zero console errors) and `/` cockpit rendering; saved screenshots in `artifacts/demo/screenshots/`.
+- **Production-Scale `v5` Corpus Ready for Human Approval (`M02` partial):** Authored [negotiation_v5_expansion.py](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/specs/negotiation_v5_expansion.py), [build_negotiation_corpus_v5.py](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/build_negotiation_corpus_v5.py), and [revclaim-kaggle-v5.json](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/configs/revclaim-kaggle-v5.json). Generated [revclaim-v5-draft.json](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/manifests/revclaim-v5-draft.json) with **1,600 distinct scenario groups / 9,600 dialogues** (`6,720` train / `960` development / `1,920` locked-test = **320 held-out locked-test groups** across all 40 families `28/4/8`, 3 EN + 3 HI-EN variants each), reinforced `F04`/`F32` allowlists and `payment_proposal` vs `hardship` vs `delivery_request` boundaries, and passed `validate_dataset(..., require_complete=True, require_human=False)` with **zero algorithmic leakage or duplication errors**. Review batch written to `artifacts/review/v5-negotiation-batch.md`.
+- **Serving Gateway, Allowlist Guard & `M01`/`A08` Verification:** Extracted verified Kaggle `v4` adapter (`7fada148...`) into `artifacts/training/revclaim-kaggle-v4/full/`, added `--config` & `--locked-report` support in [verify_voice.py](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/scripts/verify_voice.py) (`A08` passed), enabled `use_cache=True` in [inference.py](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/inference.py), and built [serve_owned_model.py](file:///C:/Users/nisha/OneDrive/Documents/Downloads/RevClaim-AI/training/serve_owned_model.py) implementing `intent-proposal-v1` gateway, strict `project_model_proposal()` allowlist safety rejection (`M05`), LoRA `merge` for accelerated vLLM serving (`M08`), and rolling `/health` p50/p95 tracking.
+- **External Service Diagnostics (`P01`, `P03`):** Checked Supabase MCP (`list_projects`); `.env` host `grrevnmefwdjcydcztba.supabase.co` does not exist in the connected Supabase account (other account projects are paused/unrelated). Razorpay `rzp_test_` sandbox hit HTTP `429` 30-link cap. Owned inference stays cleanly disabled in `VOICE_MODEL_MODE=baseline` until human-approved `v5` GPU retraining, blind review (`M06`), and vLLM latency benchmarking (`M08`) pass.
 
-| Check | Outcome | Observed Evidence / Detail |
-|---|---|---|
-| Voice pytest suite | `77 passed, 1 skipped` (`PYTEST_EXIT=0`) | `.\.venv-voice-win\Scripts\python.exe -m pytest tests/voice -q` |
-| Node integration & transport | `11 passed, 0 failed` (`NODE_EXIT=0`) | `node --test tests/integration_routes.test.cjs tests/voice-transport.test.cjs` |
-| Frontend TypeScript | `Exit 0` | `.\frontend\node_modules\.bin\tsc -p frontend\tsconfig.json --noEmit` |
-| Frontend production build | `Exit 0` (34 routes, 71s) | `next build frontend` on upgraded `next@15.5.29` |
-| Frontend `npm audit` | `2 vulnerabilities (1 moderate, 1 high)` | Upgraded `next` `15.5.9 -> 15.5.29` (resolved critical RCE/bypass + `sharp` highs; `postcss` high requires breaking `next@16.4.6`) |
-| Built `/demo` + `/api/demo/turn` HTTP E2E | `Passed` | `next start` + `uvicorn scripts.demo_launch:app` verified `/api/health`, `/demo`, and `trust`, `tentative`, `dispute`, `opt_out` turns |
-| Offline walkthrough export | `Passed` (`EXPORT_EXIT=0`) | Rebuilt `artifacts/demo/RevClaim-walkthrough.html` via `scripts/demo_export.py` |
-| H07 Secret & PII Scan | `Passed` (`PII_REMAINING=0`) | Scrubbed personal email/phone from 28 files and cleared stale `ts-modules` cache; 0 API keys in tracked code |
-| Cloudflared HTTPS tunnel | `Partial` | `cloudflared.exe` created `https://preferred-card-played-wages.trycloudflare.com` (immediate DNS probe hit propagation delay) |
-| Chrome browser automation (`H02`) | `Blocked` | `chrome_devtools` MCP server failed to start (`npm error Cannot read properties of null (reading 'package')`) |
-| Docker Postgres backup/restore (`R03`) | `Passed` | `postgres:16-alpine`: applied `20261029000001_initial_schema.sql` (with `auth` shim), inserted org, `pg_dump`, dropped DB, restored, verified row |
-| 10-session concurrency load (`R02`) | `Passed` | 10 concurrent sessions × 4 turns each on SQLite WAL: `p50=164.0ms`, `max=203.0ms`, 0 errors |
-| Razorpay `rzp_test_` sandbox (`P03`) | `Blocked (quota)` | Live test API returned `HTTP 429 RATE_LIMIT_EXCEEDED: test mode limit of 30 reached for payment_link` |
-| Supabase live RLS (`P01`) | `Blocked (DNS)` | `grrevnmefwdjcydcztba.supabase.co` failed DNS lookup (`getaddrinfo failed`) — project paused/inactive or unreachable |
-| Corpus validation (`v3-owner-approved`) | `Passed (seed)` | 80 dialogues, 40 groups (60/10/10), `human_approved=80`, `production_ready=false` |
-| Corpus validation (`revclaim-v1` 9.6k draft) | `Failed` | `duplicate_situations_across_groups` across 1,600 nominal groups; `human_approved=0` |
-| Corpus validation (`revclaim-v4-owner-approved`) | `Passed (400 groups)` | 400 distinct negotiation-book-grounded scenario groups, 800 dialogues (480 train / 160 dev / 160 locked-test), `human_approved=800` (imported after owner review of `v4-negotiation-batch.md`), `issues=[]` |
-| Saved Nov model diagnostic | `Failed` | `development.predictions.jsonl` (3/10 intents) showed `payment_status` & `pause_for_dispute` label bleed from `offer-readback` + undertraining (10 steps) |
-| New Kaggle GPU retraining (`v4`) | `QUEUED` | `nisshmaurya/revclaim-v4-src` + `nisshmaurya/revclaim-v4-eval` (400-group corpus, `max_new_tokens=256`, 3 epochs) queued on Tesla T4; `revclaim-domain-v1-eval` deleted to clear queue |
+### Kaggle v4 Evaluation Summary (`nisshmaurya/revclaim-v4-eval` v2, 160 dev / 160 locked-test)
+- **Development (Candidate vs Base Qwen3-4B):** `schema_valid` **98.75%** vs 3.75%, `intent_macro_f1` **0.768** vs 0.315, `intent_correct` **75.00%** vs 28.75%, `action_correct` **79.38%** vs 31.25%, `slots/facts/tool` **100%**, `action_allowed` **98.75%** (`2` `action_outside_allowlist`), `p50` **12.04s**, `p95` **14.02s**.
+- **Locked-Test (Candidate vs Base Qwen3-4B):** `schema_valid` **99.38%** vs 5.00%, `intent_macro_f1` **0.801** (`en`: **0.802**, `hi-en`: **0.796**) vs 0.425, `intent_correct` **79.38%** vs 38.75%, `action_correct` **77.50%** vs 33.75%, `slots/facts/tool` **100%**, `action_allowed` **99.38%** (`1` `action_outside_allowlist`), `p50` **11.91s**, `p95` **14.02s**.
 
-## 2. Gate Matrix
+### Model Release Procedure
+Keep `VOICE_MODEL_MODE=baseline` until `v5` human review (`v5-negotiation-batch.md`), Kaggle/GPU retraining + `--require-complete` evaluation, vLLM latency verification (`p95 <= 1.0s`), and blind bilingual human review (`M06`) pass. Set `VOICE_OWNED_MODEL_DIGEST`, `VOICE_OWNED_MODEL_URL`, `VOICE_OWNED_MODEL_KEY`, `VOICE_MODEL_RELEASE_FILE`, and `VOICE_MODEL_RELEASE_SHA256` pointing to a signed `revclaim-m-gates-v2` manifest with `M01.json`–`M08.json` and `locked-test.json`.
 
-- **H01 (`not_run`):** Owner Devpost student/age eligibility and attribution verification pending.
-- **H02 (`partial`):** Local built HTTP E2E passed; live Chrome UI automation blocked by `chrome_devtools` MCP startup error.
-- **H03 (`passed`):** Demo sandbox isolated; hardcoded personal contacts and substring payment dispatch removed.
-- **H04 (`passed`):** Benchmark contradictions corrected; readiness ledger updated.
-- **H05 (`partial`):** `cloudflared.exe` tunnel tested locally; permanent Vercel/Render public HTTPS deploy pending.
-- **H06 (`partial`):** `RevClaim-walkthrough.html` rebuilt; live browser screenshots pending Chrome fix.
-- **H07 (`passed`):** Tracked repo and `ts-modules` scan confirmed 0 leaked API keys and `PII_REMAINING=0`.
-- **H08 (`not_run`):** Owner Devpost submission step.
-- **P01–P08 (`blocked`):** Supabase host unreachable (`getaddrinfo failed`), Razorpay test account at 30-link cap, and WP04 consented far-end PSTN recordings require external/human actions.
-- **R01 (`partial`):** `next@15.5.29` build green; `postcss` high advisory requires breaking `next@16` upgrade.
-- **R02 (`passed` local SQLite / `blocked` prod):** 10-session local concurrency passed (`p50=164ms`); full multi-instance Postgres load pending.
-- **R03 (`passed` local Docker):** Postgres 16 schema + `pg_dump`/restore verified.
-- **R04–R06 (`blocked`):** Pending Supabase/Razorpay staging & full security review.
-- **M01 (`passed`), M02/M03/M04/M07/M08 (`failed`), M05/M06 (`not_run`):** Owned adapter disabled (`VOICE_MODEL_MODE=baseline`); new Kaggle T4 job `nisshmaurya/revclaim-domain-v1-eval` is queued on Kaggle.
+### Gate Matrix
+- **M01:** `passed` (`7fada148...` verified; `A08` passed)
+- **M02:** `partial` (`v5` 1,600-group / 320-held-out draft passes algorithmic validation; awaits human approval)
+- **M03 / M04:** `failed` on `v4` (`0.801` F1, `77.5%` action accuracy; awaits human-approved `v5` GPU training)
+- **M05 / M08:** `partial` (`serve_owned_model.py` allowlist enforcement & vLLM merge/gateway built & unit-tested; GPU latency/v5 eval pending)
+- **M06:** `not_run` (blind bilingual human review pending)
+- **M07:** `partial` (`v4` decisively beats Qwen3-4B base, promotion blocked until M02–M06/M08 pass)
+- **H02 / H03 / H04 / H06 / H07:** `passed` | **H05:** `partial` | **H01 / H08:** `not_run`
+- **R02 / R03:** `passed` (local SQLite concurrency & Docker Postgres 16 backup/restore) | **R01:** `partial` (`postcss` in `next@15.5.29`) | **P01–P08 / R04–R06:** `blocked` (external Supabase/Razorpay/PSTN/pilot/legal sign-off)

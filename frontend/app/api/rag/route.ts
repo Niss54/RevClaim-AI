@@ -21,7 +21,8 @@ export async function POST(req: NextRequest) {
       totalChunksSearched: 5,
       status: 'success',
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'RAG query failed' }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'RAG query failed';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

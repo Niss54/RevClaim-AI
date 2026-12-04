@@ -212,6 +212,19 @@ class SqliteVoiceRepository:
     def seed_context(self, context: InvoiceContext, contact_phone: str | None = None, contact_email: str | None = None) -> None:
         """Seed an authoritative context into the repository (used for setup and test fixtures)."""
         with self._connection() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            # Webhooks reconcile locally. Never re-open collection from a
+            # remote snapshot that hasn't incorporated the same settlement.
+            settled = conn.execute(
+                """SELECT i.* FROM invoices i WHERE tenant_id=? AND invoice_id=?
+                   AND EXISTS (SELECT 1 FROM payment_webhook_events e
+                     WHERE e.tenant_id=i.tenant_id AND e.invoice_id=i.invoice_id)""",
+                (context.tenant_id, context.invoice_id),
+            ).fetchone()
+            if settled and (context.amount_due_minor != settled["amount_due_minor"]
+                            or context.contact_id != settled["contact_id"]
+                            or context.currency != settled["currency"]):
+                raise VoiceError("conflict", "Invoice snapshot disagrees with reconciled payments")
             conn.execute(
                 "INSERT OR IGNORE INTO tenants (tenant_id, name, created_at) VALUES (?, ?, ?)",
                 (context.tenant_id, context.business_name, _utc_now()),
@@ -253,6 +266,8 @@ class SqliteVoiceRepository:
                    ON CONFLICT (tenant_id, invoice_id) DO UPDATE SET
                     amount_due_minor = excluded.amount_due_minor,
                     payment_status = CASE WHEN invoices.payment_status = 'disputed' THEN 'disputed'
+                                          WHEN excluded.payment_status='unpaid' AND invoices.payment_status IN ('partial','paid')
+                                          THEN invoices.payment_status
                                           ELSE excluded.payment_status END,
                     contact_id = excluded.contact_id, invoice_number = excluded.invoice_number,
                     business_name = excluded.business_name, contact_name = excluded.contact_name,
@@ -600,6 +615,7 @@ class SqliteVoiceRepository:
         event_type: str,
         provider_reference: str,
         payment_link_id: str | None = None,
+        require_quote: bool = False,
     ) -> dict[str, Any]:
         """Idempotently reconcile a verified payment webhook against an authoritative invoice."""
         require_identifier(provider_event_id, "provider_event_id")
@@ -609,9 +625,12 @@ class SqliteVoiceRepository:
         if amount_minor <= 0:
             raise VoiceError("invalid_input", "Payment amount must be positive")
         normalized_currency = currency.upper()
+        if event_type not in {"payment.captured", "payment_link.paid"}:
+            raise VoiceError("invalid_input", "Unsupported payment event")
         normalized_link_id = payment_link_id.strip() if isinstance(payment_link_id, str) and payment_link_id.strip() else None
 
         with self._connection() as conn:
+            conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute(
                 """SELECT * FROM payment_webhook_events
                    WHERE provider_event_id = ?
@@ -677,7 +696,26 @@ class SqliteVoiceRepository:
                 raise VoiceError("policy_rejected", "Payment exceeds remaining invoice balance")
 
             remaining = int(inv["amount_due_minor"]) - int(amount_minor)
+            if require_quote:
+                if not normalized_link_id or not provider_reference.startswith("pay_"):
+                    raise VoiceError("policy_rejected", "Confirmed payment and issued link required")
+                quote = conn.execute(
+                    """SELECT result_data_json, arguments_json FROM action_receipts
+                       WHERE tenant_id=? AND invoice_id=? AND provider_reference=?
+                       AND tool_name='create_payment_link' AND status='succeeded'""",
+                    (tenant_id, invoice_id, normalized_link_id),
+                ).fetchone()
+                if not quote:
+                    raise VoiceError("conflict", "Payment link receipt missing")
+                issued = json.loads(quote["result_data_json"])
+                discount = json.loads(quote["arguments_json"]).get("discount_bps", 0)
+                if (issued.get("amount_minor") != amount_minor or issued.get("currency") != normalized_currency
+                        or remaining != int(inv["amount_due_minor"]) * discount // 10000):
+                    raise VoiceError("conflict", "Payment does not match current invoice quote")
+                remaining = 0  # The issued discount is a waiver, not additional cash.
             new_status = "paid" if remaining == 0 else "partial"
+            if inv["payment_status"] == "disputed" and remaining:
+                new_status = "disputed"
             now = _utc_now()
 
             conn.execute(

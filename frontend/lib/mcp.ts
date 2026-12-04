@@ -15,7 +15,7 @@ export async function dispatchWhatsAppPaymentLink(
   amount: number,
   paymentLink: string,
   invoiceNumber: string = "INV-2026-081"
-): Promise<{ success: boolean; dispatchedTo: string; result?: any }> {
+): Promise<{ success: boolean; dispatchedTo: string; result?: unknown }> {
   console.log(`[Omnichannel Dispatch] Dispatched WhatsApp link to ${phone} for ${name} (₹${amount}): ${paymentLink}`);
   const result = await dispatchOmnichannelWhatsApp({
     phone,
@@ -36,15 +36,15 @@ export async function dispatchWhatsAppPaymentLink(
  */
 export async function executeMCPTool(params: {
   toolName: string;
-  parameters: Record<string, any>;
-}): Promise<{ success: boolean; toolName: string; result: any }> {
+  parameters: Record<string, string | number | undefined>;
+}): Promise<{ success: boolean; toolName: string; result: unknown }> {
   console.log(`[MCP Protocol] Executing tool: ${params.toolName}`);
 
   // Tool 1: LiveKit WebRTC Session Dispatcher
   if (params.toolName === "livekit_room_dispatcher") {
     const session = await createLiveKitVoiceSession(
-      params.parameters.invoiceId || "demo",
-      params.parameters.clientName || "Valued Client"
+      String(params.parameters.invoiceId || "demo"),
+      String(params.parameters.clientName || "Valued Client")
     );
     return {
       success: true,
@@ -60,9 +60,9 @@ export async function executeMCPTool(params: {
   // Tool 2: Indic Neural Voice Synthesizer
   if (params.toolName === "gnani_voice_synthesizer") {
     const voiceRes = await synthesizeIndicSpeech({
-      text: params.parameters.text || "Namaste, aapka payment pending hai.",
-      language: params.parameters.language || "Hindi",
-      voice: params.parameters.voice || "Shivani",
+      text: String(params.parameters.text || "Namaste, aapka payment pending hai."),
+      language: String(params.parameters.language || "Hindi") as Parameters<typeof synthesizeIndicSpeech>[0]["language"],
+      voice: String(params.parameters.voice || "Shivani") as Parameters<typeof synthesizeIndicSpeech>[0]["voice"],
     });
     return {
       success: true,
@@ -83,11 +83,11 @@ export async function executeMCPTool(params: {
     params.toolName === "send_whatsapp_message"
   ) {
     const dispatchRes = await dispatchOmnichannelWhatsApp({
-      phone: params.parameters.clientPhone || params.parameters.phone || params.parameters.to || "+919000000000",
-      clientName: params.parameters.clientName || "Valued Client",
-      amount: params.parameters.amountDue || params.parameters.amount || 1500,
-      invoiceNumber: params.parameters.invoiceNumber || "INV-1042",
-      paymentLink: params.parameters.paymentLink || "https://rzp.io/i/demo_pay",
+      phone: String(params.parameters.clientPhone || params.parameters.phone || params.parameters.to || "+919000000000"),
+      clientName: String(params.parameters.clientName || "Valued Client"),
+      amount: Number(params.parameters.amountDue || params.parameters.amount || 1500),
+      invoiceNumber: String(params.parameters.invoiceNumber || "INV-1042"),
+      paymentLink: String(params.parameters.paymentLink || "https://rzp.io/i/demo_pay"),
     });
 
     return {

@@ -24,7 +24,7 @@ export interface VoiceDispatchResult {
   engine: "gnani_indic" | "elevenlabs" | "twilio_pstn";
   sessionId: string;
   status: "initiated" | "ringing" | "connected" | "failed" | "unconfigured";
-  details: Record<string, any>;
+  details: Awaited<ReturnType<typeof createLiveKitVoiceSession>> | Record<string, unknown>;
   error?: string;
 }
 
@@ -70,7 +70,7 @@ export async function orchestrateRecoveryCall(
         channel: "twilio_phone",
         engine: "gnani_indic",
         sessionId: "",
-        status: (twilioCall.status as any) || "failed",
+        status: (twilioCall.status as VoiceDispatchResult["status"]) || "failed",
         error: twilioCall.error,
         details: {
           provider: "Twilio PSTN",
@@ -106,13 +106,14 @@ export async function orchestrateRecoveryCall(
         conversationId: elevenLabsCall.conversationId,
       },
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "ElevenLabs dispatch failed";
     return {
       channel: "elevenlabs_conversational",
       engine: "elevenlabs",
       sessionId: "",
       status: "failed",
-      error: err?.message || "ElevenLabs dispatch failed",
+      error: msg,
       details: {},
     };
   }

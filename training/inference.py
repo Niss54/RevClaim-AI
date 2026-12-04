@@ -38,8 +38,13 @@ class LocalPredictor:
         inputs = inputs.to(self.model.device)
         max_tokens = int(self.config.get("max_new_tokens", 768))
         with self.torch.inference_mode():
-            output = self.model.generate(**inputs, do_sample=False, max_new_tokens=max_tokens,
-                pad_token_id=self.tokenizer.eos_token_id)
+            output = self.model.generate(
+                **inputs,
+                do_sample=False,
+                use_cache=True,
+                max_new_tokens=max_tokens,
+                pad_token_id=self.tokenizer.eos_token_id,
+            )
         return self.tokenizer.decode(output[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
 
     def close(self) -> None:

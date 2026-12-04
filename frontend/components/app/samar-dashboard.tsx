@@ -68,6 +68,8 @@ import { HybridGraphRagModal } from '@/components/HybridGraphRagModal';
 import { getSupabase } from '@/lib/supabase';
 import confetti from 'canvas-confetti';
 import { LenisProvider } from '@/components/providers/LenisProvider';
+import { requestInvoiceAction } from '@/lib/request-invoice-action';
+import { BrowserSpeechRecognition, BrowserSpeechRecognitionEvent, getSpeechRecognitionConstructor } from '@/lib/speech-types';
 import { INITIAL_INVOICES } from '@/lib/demo-data';
 import { Invoice } from '@/lib/types';
 import { useInputControls } from '@/hooks/agents-ui/use-agent-control-bar';
@@ -357,7 +359,7 @@ export function SamarDashboard() {
   const [isAutonomousActive, setIsAutonomousActive] = useState(false);
   const [autonomousPhase, setAutonomousPhase] = useState<'idle' | 'listening' | 'speaking' | 'thinking'>('idle');
   const [isPrismaListening, setIsPrismaListening] = useState(false);
-  const prismaRecRef = useRef<any>(null);
+  const prismaRecRef = useRef<BrowserSpeechRecognition | null>(null);
   const currentAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -683,7 +685,11 @@ export function SamarDashboard() {
   }, [localMessages, activeChatId]);
 
   // Synthesize and speak Sarah's voice using Indic Neural Voice Engine (/api/tts)
+  const generation = useRef(0);
+  const sending = useRef(false);
+  const sendCurrent = useRef<(text: string) => void>(() => {});
   const speakSarah = async (text: string) => {
+    const epoch = generation.current;
     try {
       setAutonomousPhase('speaking');
       if (currentAudioRef.current) {
@@ -707,22 +713,24 @@ export function SamarDashboard() {
 
       if (res.ok) {
         const blob = await res.blob();
+        if (epoch !== generation.current) return;
         const audioUrl = URL.createObjectURL(blob);
         const audio = new Audio(audioUrl);
         currentAudioRef.current = audio;
 
         await new Promise<void>((resolve) => {
-          audio.onended = () => resolve();
+          audio.onpause = audio.onended = () => resolve();
           audio.onerror = () => resolve();
           audio.play().catch(() => resolve());
         });
+        URL.revokeObjectURL(audioUrl);
         return;
       }
     } catch (err) {
       console.warn('[Dashboard TTS Error]:', err);
     }
 
-    // High quality Web Speech fallback
+    if (epoch !== generation.current) return;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       await new Promise<void>((resolve) => {
         const utterance = new SpeechSynthesisUtterance(text);
@@ -737,9 +745,7 @@ export function SamarDashboard() {
 
   // Indic Speech-to-Text Listener
   const startPrismaListening = () => {
-    if (typeof window === 'undefined') return;
-    const SpeechRecognitionClass =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognitionClass = getSpeechRecognitionConstructor();
     if (!SpeechRecognitionClass) {
       return;
     }
@@ -759,12 +765,13 @@ export function SamarDashboard() {
         setIsPrismaListening(true);
         toast.info(`🎙️ Indic Voice Mic Active (${speechLocale}): ${t('gnaniVoiceIntakeSubtitle')}`);
       };
-      rec.onresult = (event: any) => {
+      rec.onresult = (event: BrowserSpeechRecognitionEvent) => {
+        if (rec !== prismaRecRef.current) return;
         const transcript = event.results[0][0].transcript;
         setChatInputText(transcript);
         if (event.results[0].isFinal) {
           setIsPrismaListening(false);
-          handleSendMessage(transcript);
+          sendCurrent.current(transcript);
         }
       };
       rec.onerror = () => {
@@ -798,11 +805,15 @@ export function SamarDashboard() {
 
   // Start autonomous in-browser negotiation session
   const handleStartSession = async () => {
+    if (sending.current) return;
     setIsAutonomousActive(true);
     setHasStartedOnce(true);
     setAutonomousPhase('speaking');
 
-    const greetingText = t('sarahGreeting');
+    const epoch = ++generation.current;
+    const greetingText = selectedLang === 'hi'
+      ? 'Main Apex Studio ki AI assistant hoon. Yeh demo hai. Aap kya poochna chahenge?'
+      : "I'm the AI assistant for Apex Studio. This is a demo. What would you like to ask?";
 
     const greetingMsg: ChatMessageItem = {
       id: `msg_sarah_${Date.now()}`,
@@ -812,15 +823,19 @@ export function SamarDashboard() {
     };
 
     setLocalMessages((prev) => [...prev, greetingMsg]);
-    toast.success('Autonomous voice negotiation session connected!');
+
 
     await speakSarah(greetingText);
+    if (epoch !== generation.current) return;
     setAutonomousPhase('listening');
     startPrismaListening();
   };
 
   // End voice negotiation session
   const handleEndSession = () => {
+    generation.current++;
+    sending.current = false;
+    setIsSendingChat(false);
     if (prismaRecRef.current) {
       try {
         prismaRecRef.current.stop();
@@ -887,7 +902,15 @@ export function SamarDashboard() {
   // Handle sending chat message via Autonomous LLM + Gnani Voice Engine
   const handleSendMessage = async (textToSend?: string) => {
     const text = (textToSend ?? chatInputText).trim();
-    if (!text || isSendingChat) return;
+    if (!text || sending.current) return;
+    const messages = localMessages.filter(m => m.isUser).map(m => m.message).concat(text);
+    if (messages.length > 12 || text.length > 500) {
+      toast.error('Use up to 500 characters per turn and 12 turns per demo. Start a new chat to reset.');
+      return;
+    }
+    const epoch = ++generation.current;
+    sending.current = true;
+    let resume = false;
 
     try {
       setIsSendingChat(true);
@@ -904,31 +927,16 @@ export function SamarDashboard() {
       setLocalMessages((prev) => [...prev, userMsg]);
       setAutonomousPhase('thinking');
 
-      const res = await fetch('/api/negotiate', {
+      const res = await fetch('/api/demo/turn', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          debtorName: 'Demo Contact',
-          invoiceNumber: 'DEMO-1042',
-          amountDue: 45000,
-          currency: 'INR',
-          preferredLanguage: selectedLang,
-          conversationHistory: [...localMessages, userMsg].map((m) => ({
-            role: m.isUser ? 'user' : 'assistant',
-            content: m.message,
-          })),
-        }),
+        body: JSON.stringify({messages, language: selectedLang === 'hi' ? 'hi-en' : 'en-IN'}),
       });
-
-      let replyText = 'Unable to reach negotiation service. Please retry or use the /demo sandbox.';
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.reply) {
-          replyText = data.reply;
-        }
-      }
+      const data = await res.json();
+      if (epoch !== generation.current) return;
+      if (!res.ok || !data.sandbox || !data.reply) throw new Error('Demo unavailable');
+      const replyText = data.reply;
+      resume = !data.end_call && messages.length < 12;
 
       const sarahMsg: ChatMessageItem = {
         id: `msg_sarah_${Date.now()}`,
@@ -941,13 +949,25 @@ export function SamarDashboard() {
       // Speak reply via Indic Neural voice!
       await speakSarah(replyText);
     } catch (error) {
-      console.error('Error negotiating turn:', error);
+      if (epoch === generation.current) {
+        setLocalMessages(localMessages);
+        setChatInputText(text);
+        toast.error('Demo unavailable. Retry this turn.');
+      }
     } finally {
-      setIsSendingChat(false);
-      setAutonomousPhase('listening');
-      startPrismaListening();
+      if (epoch === generation.current) {
+        sending.current = false;
+        setIsSendingChat(false);
+        if (resume) {
+          setAutonomousPhase('listening');
+          if (textToSend && prismaRecRef.current) startPrismaListening();
+        } else {
+          handleEndSession();
+        }
+      }
     }
   };
+  sendCurrent.current = handleSendMessage;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -1652,11 +1672,11 @@ export function SamarDashboard() {
                     toast.success(`Voice Intake: Added ${newInv.invoiceNumber} for ${newInv.debtorCompany || newInv.debtorName}!`);
                   }}
                   stats={{
-                    totalOverdueAmount: invoices.reduce((acc, inv) => acc + (inv.amount ?? inv.amountDue ?? 0), 0),
-                    recoveredAmount: 73500,
-                    totalRecoveredAmount: 73500,
-                    recoveryRatePercent: 78,
-                    recoveryRatePercentage: 78,
+                    totalOverdueAmount: invoices.filter(i => i.status !== "RECOVERED").reduce((acc, inv) => acc + (inv.amount ?? inv.amountDue ?? 0), 0),
+                    recoveredAmount: invoices.filter(i => i.status === "RECOVERED").reduce((sum, i) => sum + (i.amount ?? 0), 0),
+                    totalRecoveredAmount: invoices.filter(i => i.status === "RECOVERED").reduce((sum, i) => sum + (i.amount ?? 0), 0),
+                    recoveryRatePercent: Math.round(100 * invoices.filter(i => i.status === "RECOVERED").length / Math.max(1, invoices.length)),
+                    recoveryRatePercentage: Math.round(100 * invoices.filter(i => i.status === "RECOVERED").length / Math.max(1, invoices.length)),
                     activeChasingCount: invoices.filter((i) => i.status !== 'RECOVERED').length,
                     overdueCount: invoices.filter((i) => i.status === 'OVERDUE').length,
                   }}
@@ -1669,29 +1689,13 @@ export function SamarDashboard() {
                     setIsLiveCallModalOpen(true);
                   }}
                   onDirectCheckout={async (inv) => {
-                    const loadingToast = toast.loading(`⚡ Generating fresh live Razorpay checkout for ${inv.invoiceNumber}...`);
                     try {
-                      const res = await fetch('/api/checkout', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                          invoiceId: inv.id || inv.invoiceNumber,
-                          amount: inv.amountDue || inv.amount || 5000,
-                          customerEmail: inv.debtorEmail || 'demo.client@example.test',
-                          customerName: inv.debtorName || 'Valued Client',
-                        }),
-                      });
-                      const data = await res.json();
-                      if (data?.checkoutUrl) {
-                        toast.success(`Opening live Razorpay checkout portal for ${inv.invoiceNumber}!`, { id: loadingToast });
-                        window.open(data.checkoutUrl, '_blank');
-                        return;
-                      }
-                    } catch (e) {
-                      console.warn('Checkout error:', e);
+                      const receipt = await requestInvoiceAction('checkout', inv.id);
+                      if (!receipt.checkoutUrl) throw new Error('No confirmed payment link.');
+                      window.open(receipt.checkoutUrl, '_blank', 'noopener,noreferrer');
+                    } catch (error) {
+                      toast.error(error instanceof Error ? error.message : 'Checkout unavailable.');
                     }
-                    toast.dismiss(loadingToast);
-                    window.open(`/pay/${inv.invoiceNumber || inv.id}`, '_blank');
                   }}
                   onAddInvoice={() => setIsUploadModalOpen(true)}
                 />
@@ -1890,62 +1894,6 @@ export function SamarDashboard() {
                                 >
                                   <p className="whitespace-pre-wrap">{m.message}</p>
 
-                                  {/* Interactive Razorpay Card */}
-                                  {!isUser && (m.paymentLinkUrl || m.message.toLowerCase().includes('razorpay') || m.message.toLowerCase().includes('payment link') || m.message.toLowerCase().includes('secure link')) && (
-                                    <div className="mt-3 overflow-hidden rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/95 via-teal-950/90 to-slate-950/95 p-4 text-white shadow-xl backdrop-blur-md">
-                                      <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2.5">
-                                        <div className="flex items-center gap-2">
-                                          <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40">
-                                            <CreditCard className="size-4" />
-                                          </div>
-                                          <div>
-                                            <span className="block text-[11px] font-black uppercase tracking-wider text-emerald-300">
-                                              Razorpay • Instant Settlement Rail
-                                            </span>
-                                            <span className="text-[10px] text-slate-300">
-                                              Invoice {m.invoiceNumber || 'INV-1042'} • UPI &amp; Cards Verified
-                                            </span>
-                                          </div>
-                                        </div>
-                                        <div className="text-right">
-                                          <span className="text-[10px] font-bold uppercase text-slate-400">Total Due</span>
-                                          <div className="font-mono text-base font-black text-emerald-400">
-                                            ₹{(m.amount || 45000).toLocaleString('en-IN')}
-                                          </div>
-                                        </div>
-                                      </div>
-
-                                      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                                        <a
-                                          href={m.paymentLinkUrl || 'https://rzp.io/i/demo_pay'}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2.5 text-xs font-black text-white shadow-md shadow-emerald-500/20 transition-all hover:brightness-110 active:scale-95"
-                                        >
-                                          <CreditCard className="size-3.5" />
-                                          <span>Settle Now via Razorpay</span>
-                                          <ExternalLink className="size-3" />
-                                        </a>
-                                        <a
-                                          href={`https://wa.me/919000000000?text=${encodeURIComponent(`Namaste Rahul ji, here is your verified Razorpay settlement link for invoice ${m.invoiceNumber || 'INV-1042'}: ${m.paymentLinkUrl || 'https://rzp.io/i/demo_pay'}`)}`}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-900/40 px-3.5 py-2.5 text-xs font-bold text-emerald-200 transition-all hover:bg-emerald-800/40 active:scale-95"
-                                        >
-                                          <MessageCircle className="size-3.5 text-emerald-400" />
-                                          <span>WhatsApp</span>
-                                        </a>
-                                      </div>
-
-                                      <div className="mt-2.5 flex items-center justify-between border-t border-emerald-500/10 pt-2 text-[10px] text-emerald-300/80">
-                                        <span className="flex items-center gap-1">
-                                          <CheckCircle2 className="size-3 text-emerald-400" />
-                                          Dispatched to demo.client@example.test & WhatsApp
-                                        </span>
-                                        <span className="font-mono text-slate-400">Instant UPI • Cards • NetBanking</span>
-                                      </div>
-                                    </div>
-                                  )}
                                 </div>
                               </div>
                             );
@@ -2098,7 +2046,7 @@ export function SamarDashboard() {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <div className="mr-1 flex items-center gap-1 text-[10px] font-bold text-slate-500">
                       <Sparkles className="size-3 text-sky-500" />
-                      <span>{t('suggestPrefix')}</span>
+                      <span>Apex Studio demo. No calls or payments.</span>
                     </div>
                     {(QUICK_SUGGESTIONS[selectedLang] || QUICK_SUGGESTIONS.en).map((chip: string, idx: number) => (
                       <button
@@ -2137,7 +2085,7 @@ export function SamarDashboard() {
                         value={chatInputText}
                         onChange={(e) => setChatInputText(e.target.value)}
                         onKeyDown={handleKeyDown}
-                        placeholder={t('chatInputPlaceholder')}
+                        placeholder='Demo only · Apex Studio · No calls or payments'
                         className="w-full bg-transparent text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-500"
                       />
                     </div>
@@ -2189,15 +2137,7 @@ export function SamarDashboard() {
         invoice={simulationInvoice}
         isOpen={isLiveCallModalOpen}
         onClose={() => setIsLiveCallModalOpen(false)}
-        onCallCompleted={(invoiceId, recovered) => {
-          if (recovered) {
-            setInvoices((prev) =>
-              prev.map((i) =>
-                i.id === invoiceId ? { ...i, status: 'RECOVERED' } : i
-              )
-            );
-          }
-        }}
+        onCallCompleted={() => toast.info("Call ended. Payment requires separate confirmation.")}
       />
 
       {/* Invoice Creation / Import Modal */}

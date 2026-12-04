@@ -23,6 +23,7 @@ import {
 import { Invoice } from "@/lib/types";
 import { toast } from "sonner";
 import { parseVoiceToInvoice, transcribeWithGnaniPrisma } from "@/lib/voice-intake";
+import { BrowserSpeechRecognitionEvent, getSpeechRecognitionConstructor } from "@/lib/speech-types";
 
 interface InvoiceUploadModalProps {
   isOpen: boolean;
@@ -100,9 +101,9 @@ export function InvoiceUploadModal({
   // Real Indic Neural Voice Dictation using Web Audio / MediaRecorder & NLP Structurer
   const handleGnaniDictation = async () => {
     // Attempt Browser Web Speech API for real-time microphone stream if supported
-    if (typeof window !== "undefined" && ("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+    const SpeechRecognitionClass = getSpeechRecognitionConstructor();
+    if (SpeechRecognitionClass) {
       try {
-        const SpeechRecognitionClass = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
         const recognition = new SpeechRecognitionClass();
         recognition.lang = "en-IN";
         recognition.continuous = false;
@@ -111,7 +112,7 @@ export function InvoiceUploadModal({
         setIsVoiceDictating(true);
         toast.info("🔴 Listening... Speak: 'TechFlow Solutions, ₹45,000, Rahul Sharma, 9000000000'");
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: BrowserSpeechRecognitionEvent) => {
           const rawTranscript = event.results[0][0].transcript;
           setIsVoiceDictating(false);
           const parsed = parseVoiceToInvoice(rawTranscript);

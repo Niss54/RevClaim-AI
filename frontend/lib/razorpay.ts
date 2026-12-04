@@ -166,8 +166,9 @@ export async function createRazorpayPaymentLink(
         const errorText = await res.text();
         console.warn(`[Razorpay Payment Link API ${res.status}]:`, errorText);
       }
-    } catch (err: any) {
-      console.warn("[Razorpay Payment Link Network Error]:", err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn("[Razorpay Payment Link Network Error]:", msg);
     }
   }
 
@@ -221,8 +222,9 @@ export async function createRazorpayOrder(
         const errorText = await res.text();
         console.warn(`[Razorpay Order API ${res.status}]:`, errorText);
       }
-    } catch (err: any) {
-      console.warn("[Razorpay Order Network Error]:", err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn("[Razorpay Order Network Error]:", msg);
     }
   }
 
@@ -274,8 +276,9 @@ export function verifyRazorpayWebhookSignature(
         return { valid: false, reason: "HMAC signature mismatch" };
       }
       return { valid: true };
-    } catch (err: any) {
-      return { valid: false, reason: `Verification exception: ${err.message}` };
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return { valid: false, reason: `Verification exception: ${msg}` };
     }
   }
 

@@ -102,7 +102,8 @@ test("razorpay webhook verifies signature, requires tenant_id/invoice_id notes, 
   });
 });
 
-test("health route returns 200 liveness and capability status", async () => {
+test("health route returns 200 liveness and capability status", async t => {
+  t.mock.method(globalThis, "fetch", async () => new Response(null, {status:503}));
   const { GET } = loadTs("frontend/app/api/health/route.ts", {
     "next/server": { NextResponse: { json: (data, init) => Response.json(data, init) }, NextRequest: Request },
   });
@@ -112,7 +113,7 @@ test("health route returns 200 liveness and capability status", async () => {
   assert.equal(liveBody.status, "ok");
 
   const ready = await GET({ nextUrl: new URL("https://local.example/api/health?ready=1") });
-  assert.equal(ready.status, 200);
+  assert.equal(ready.status, 503);
   const readyBody = await ready.json();
   assert.equal(typeof readyBody.capabilities.razorpayWebhookConfigured, "boolean");
 });

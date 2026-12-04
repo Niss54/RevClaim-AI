@@ -4,7 +4,7 @@ import { Invoice, Debtor, CallRecord, SettlementRecord } from "./types";
 let supabaseClient: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ubpebgmzhgkzdbeblnmo.supabase.co";
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   const isBrowser = typeof window !== "undefined";
   const supabaseKey = isBrowser
     ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -64,7 +64,34 @@ export async function fetchInvoicesFromSupabase(): Promise<Invoice[] | null> {
       return null;
     }
 
-    return (data || []).map((row: any) => ({
+    interface SupabaseDebtorRow {
+      id: string;
+      company_name: string;
+      contact_person: string;
+      phone: string;
+      email: string;
+      risk_tier: Debtor["riskTier"];
+      created_at: string;
+    }
+
+    interface SupabaseInvoiceRow {
+      id: string;
+      invoice_number: string;
+      amount_due: number | string;
+      currency: string | null;
+      due_date: string;
+      days_past_due: number;
+      deliverable_summary: string;
+      status: Invoice["status"];
+      payment_link_url?: string;
+      ptp_amount?: number | string | null;
+      ptp_date?: string;
+      created_at: string;
+      updated_at: string;
+      debtor?: SupabaseDebtorRow | null;
+    }
+
+    return ((data || []) as unknown as SupabaseInvoiceRow[]).map((row) => ({
       id: row.id,
       invoiceNumber: row.invoice_number,
       debtorId: row.debtor?.id,

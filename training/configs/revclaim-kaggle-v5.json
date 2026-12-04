@@ -1,0 +1,54 @@
+{
+  "run_id": "revclaim-kaggle-v5",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "dataset_manifest": "training/data/v5-owner-approved/manifest.json",
+  "policy_version": "negotiation-v1",
+  "dependency_constraints": "training/requirements.txt",
+  "seed": 42,
+  "sequence_length": 4096,
+  "max_new_tokens": 192,
+  "quantization": {
+    "load_in_4bit": true,
+    "type": "nf4",
+    "compute_dtype": "bfloat16"
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "optimization": {
+    "learning_rate": 0.0002,
+    "epochs": 3,
+    "micro_batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "gradient_checkpointing": true,
+    "assistant_only_loss": true
+  },
+  "checkpoint_every_steps": 200,
+  "output_dir": "artifacts/training/revclaim-kaggle-v5",
+  "auxiliary_strategy": [],
+  "max_gpu_hours": 10,
+  "requires_remote_gpu": true,
+  "production_ready_requires": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+  ]
+}

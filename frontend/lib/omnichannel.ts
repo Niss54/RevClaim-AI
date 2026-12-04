@@ -33,7 +33,7 @@ export interface OmnichannelResponse {
   success: boolean;
   channel: "direct_api" | "webhook" | "simulated_rail";
   message: string;
-  data?: any;
+  data?: unknown;
   timestamp: string;
 }
 

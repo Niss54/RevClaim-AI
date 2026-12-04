@@ -53,8 +53,9 @@ export function AuthModal({ isOpen, onClose, onDemoLogin }: AuthModalProps) {
         setErrorMsg(error.message);
         setLoadingProvider(null);
       }
-    } catch (err: any) {
-      setErrorMsg(err.message || "OAuth initiation failed");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "OAuth initiation failed";
+      setErrorMsg(msg);
       setLoadingProvider(null);
     }
   };

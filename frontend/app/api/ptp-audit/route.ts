@@ -6,7 +6,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const note = generatePtpAuditNote(body);
     return NextResponse.json({ success: true, auditNote: note });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || 'Audit note generation failed' }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Audit note generation failed';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

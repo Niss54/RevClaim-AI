@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import { Invoice } from "@/lib/types";
 import { parseVoiceToInvoice, VoiceParsedInvoice } from "@/lib/voice-intake";
+import { BrowserSpeechRecognition, BrowserSpeechRecognitionEvent, getSpeechRecognitionConstructor } from "@/lib/speech-types";
 import { useLanguage } from "@/lib/LanguageContext";
 
 interface GnaniVoiceIntakeProps {
@@ -32,13 +33,11 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [micSupported, setMicSupported] = useState(true);
 
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const SpeechRecognition =
-        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      if (!SpeechRecognition) {
+      if (!getSpeechRecognitionConstructor()) {
         setMicSupported(false);
       }
     }
@@ -58,11 +57,9 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
     setTranscript("");
     setParsedData(null);
 
-    if (typeof window !== "undefined") {
-      const SpeechRecognitionClass =
-        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognitionClass = getSpeechRecognitionConstructor();
 
-      if (SpeechRecognitionClass) {
+    if (SpeechRecognitionClass) {
         try {
           const rec = new SpeechRecognitionClass();
           rec.continuous = true;
@@ -74,7 +71,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
             toast.info("🔴 Indic Neural Voice Active: Speak naturally into your mic.");
           };
 
-          rec.onresult = (event: any) => {
+          rec.onresult = (event: BrowserSpeechRecognitionEvent) => {
             let current = "";
             for (let i = 0; i < event.results.length; i++) {
               current += event.results[i][0].transcript;
@@ -82,7 +79,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
             setTranscript(current);
           };
 
-          rec.onerror = (e: any) => {
+          rec.onerror = (e: unknown) => {
             console.warn("Speech recognition warning:", e);
             setIsListening(false);
           };
@@ -97,7 +94,6 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
         } catch (err) {
           console.warn("Failed to initialize speech recognition:", err);
         }
-      }
     }
 
     // Fallback if browser permission denied
@@ -156,8 +152,9 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
       } else {
         toast.error("Failed to create invoice from voice data");
       }
-    } catch (e: any) {
-      toast.error(`Error saving voice invoice: ${e.message}`);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      toast.error(`Error saving voice invoice: ${msg}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -196,7 +193,7 @@ export function GnaniVoiceIntake({ onInvoiceCreated }: GnaniVoiceIntakeProps) {
         <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#111c30] border border-slate-200/70 dark:border-white/10 text-[11px] font-bold shadow-2xs">
             <Sparkles className="size-3 text-sky-400" />
-            Sovereign Pipeline: Inbound (Indic Neural STT) • Outbound (Indic Neural TTS TTS)
+            Sovereign Pipeline: Inbound (Indic Neural STT) • Outbound (Indic Neural TTS)
           </span>
         </div>
       </div>

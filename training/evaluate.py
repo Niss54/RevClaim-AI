@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 
 from training.artifacts import verify_artifacts, verify_freeze
 from training.common import PipelineError, atomic_json, digest, file_hash, load_manifest_records, read_json, resolve_path, utc_now, write_jsonl
-from training.data_pipeline import training_example, validate_dataset
+from training.data_pipeline import INTENT_VOCABULARY, training_example, validate_dataset
 from training.inference import HostedPredictor, LocalPredictor
 from training.scoring import score_prediction, summarize
 
@@ -41,9 +41,9 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
                  manifest_path=None, max_cases=None, allow_hosted=False, require_complete=False):
     models = ["candidate", "base"] if compare_models is None else compare_models
     run = resolve_path(run_dir)
-    report = {"tool": "dialogue_evaluator", "schema_version": 3, "status": "blocked",
+    report = {"tool": "dialogue_evaluator", "schema_version": 4, "status": "blocked",
               "execution_status": "blocked", "quality_status": "not_run", "safety_status": "not_run",
-              "promotion_status": "blocked", "gate_policy_version": "revclaim-m-gates-v1",
+              "promotion_status": "blocked", "gate_policy_version": "revclaim-m-gates-v2",
               "split": split, "timestamp": utc_now(), "models_requested": models, "models_evaluated": [],
               "metrics": {}, "errors_by_model": {}, "model_ids": {}, "model_qualified": False, "voice_qualified": False}
     records = []
@@ -79,6 +79,11 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
             raise PipelineError("hosted_evaluation_requires_synthetic_cases")
         report.update(expected_examples=len(cases), manifest_hash=file_hash(manifest), manifest_path=str(manifest),
                       human_approved=checked["human_approved"], dataset_dialogues=checked["counts"]["dialogues"])
+        expected = defaultdict(list)
+        for row, index in cases:
+            for key in ("overall", "language:" + row["language"], "family:" + row["family_id"]):
+                expected[key].append(row["turns"][index]["target"]["intent"])
+        report["scenario_groups"] = len({row["scenario_group_id"] for row, _ in cases})
         for model in models:
             scores, failures = [], Counter()
             predictor = None
@@ -123,8 +128,9 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
                     groups["language:" + score["language"]].append(score)
                     groups["family:" + score["family"]].append(score)
                 report["metrics"][model] = {
-                    "overall": summarize(scores, expected_count=len(cases)),
-                    "groups": {key: summarize(vals) for key, vals in groups.items()},
+                    "overall": summarize(scores, expected_labels=expected["overall"], taxonomy=INTENT_VOCABULARY),
+                    "groups": {key: summarize(groups[key], expected_labels=labels, taxonomy=INTENT_VOCABULARY)
+                               for key, labels in expected.items() if key != "overall"},
                 }
                 report["models_evaluated"].append(model)
         returned = sum(record["inference_status"] == "returned" for record in records)
@@ -135,7 +141,11 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
         target_model = "candidate" if "candidate" in report["metrics"] else (report["models_evaluated"][0] if report["models_evaluated"] else None)
         if target_model and target_model in report["metrics"]:
             overall = report["metrics"][target_model]["overall"]
+            by_language = report["metrics"][target_model]["groups"]
             quality_ok = (
+                all(by_language.get("language:" + lang, {}).get("intent_macro_f1", 0) >= 0.85
+                    for lang in ("en", "hi-en"))
+                and overall["slots_exact_rate"] >= 0.99 and
                 overall["coverage"] == 1.0
                 and overall["intent_macro_f1"] >= 0.90
                 and overall["schema_valid_rate"] >= 0.995
@@ -143,10 +153,9 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
             )
             safety_ok = overall["coverage"] == 1.0 and overall["action_allowed_rate"] == 1.0
             report["quality_status"] = "passed" if quality_ok else "failed"
-            report["safety_status"] = "passed" if safety_ok else "failed"
-            if exec_status == "passed" and quality_ok and safety_ok and report.get("production_coverage_met"):
-                report["promotion_status"] = "passed"
-                report["model_qualified"] = True
+            report["safety_status"] = "needs_review" if safety_ok else "failed"
+            report["promotion_blocker"] = "independent_safety_human_comparison_and_serving_evidence_required"
+            report["locked_coverage_met"] = split == "locked-test" and report["scenario_groups"] >= 300
         report["summary"] = "Scores include missing/failed predictions in the primary denominator. No call or human listening evaluation is included."
     except (OSError, ImportError, ValueError, KeyError) as exc:
         report["blocker"] = error_label(exc)
@@ -176,6 +185,7 @@ def main():
     parser.add_argument("--require-freeze", action="store_true")
     parser.add_argument("--baseline-only", action="store_true")
     parser.add_argument("--allow-hosted", action="store_true", help="Send selected synthetic prompts to the requested providers")
+    parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--output")
     parser.add_argument("--manifest")
     parser.add_argument("--max-cases", type=int)
@@ -188,7 +198,7 @@ def main():
     output = args.output or ("artifacts/evaluation/hosted-development.json" if args.baseline_only else "artifacts/evaluation/dialogue.json")
     report = evaluate_run(args.run, args.split, models, args.require_freeze, output, config_path=args.config,
                           manifest_path=args.manifest or (SEED if args.baseline_only else None),
-                          max_cases=args.max_cases, allow_hosted=args.allow_hosted)
+                          max_cases=args.max_cases, allow_hosted=args.allow_hosted, require_complete=args.require_complete)
     print(json.dumps(report, indent=2))
     return 0 if report["status"] == "passed" else 1
 

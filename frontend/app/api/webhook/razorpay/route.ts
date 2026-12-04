@@ -29,12 +29,19 @@ export async function POST(req: NextRequest) {
     ...((paymentLinkEntity?.notes as Record<string, unknown> | undefined) || {}),
     ...((paymentEntity?.notes as Record<string, unknown> | undefined) || {}),
   };
+  for (const key of ["tenant_id", "invoice_id"]) {
+    const link = (paymentLinkEntity?.notes as Record<string, unknown> | undefined)?.[key];
+    const payment = (paymentEntity?.notes as Record<string, unknown> | undefined)?.[key];
+    if (link && payment && link !== payment) {
+      return NextResponse.json({error: "Payment and link disagree."}, {status: 422});
+    }
+  }
   const tenantId = String(notes.tenant_id || notes.tenantId || "").trim();
   const invoiceId = String(notes.invoice_id || notes.invoiceId || "").trim();
   const amountMinor = Number(
     paymentEntity?.amount ?? paymentLinkEntity?.amount_paid ?? paymentLinkEntity?.amount ?? 0
   );
-  const currency = String(primaryEntity?.currency || "INR").trim();
+  const currency = String(primaryEntity?.currency || "").trim();
   const paymentId = String(paymentEntity?.id || "").trim();
   const paymentLinkId = String(paymentLinkEntity?.id || "").trim();
   const providerReference = paymentId || paymentLinkId;
@@ -42,7 +49,7 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-razorpay-event-id") ||
     `${eventType}:${providerReference || "unknown"}`;
 
-  if (!tenantId || !invoiceId || !providerReference || !Number.isInteger(amountMinor) || amountMinor <= 0) {
+  if (!tenantId || !invoiceId || !providerReference || !currency || (paymentEntity && paymentEntity.currency !== currency) || !Number.isSafeInteger(amountMinor) || amountMinor <= 0) {
     return NextResponse.json(
       { success: false, error: "Webhook missing tenant_id, invoice_id, payment identity, or valid amount." },
       { status: 422 }

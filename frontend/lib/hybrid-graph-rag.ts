@@ -24,7 +24,8 @@ export interface GraphNode {
     penal_formula?: string;
     summary?: string;
     concession_policy?: string;
-    [key: string]: any;
+    total_unpaid_across_syndicate?: number;
+    [key: string]: unknown;
   };
 }
 

@@ -155,8 +155,9 @@ export async function synthesizeIndicSpeech(
         const errorText = await res.text();
         console.warn(`[Gnani.ai Vachana API Status ${res.status}]:`, errorText);
       }
-    } catch (err: any) {
-      console.warn("[Gnani.ai Vachana Fetch Exception]:", err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn("[Gnani.ai Vachana Fetch Exception]:", msg);
     }
   }
 
@@ -222,8 +223,9 @@ export async function transcribeWithPrisma(
           extractedPtp: ptp,
         };
       }
-    } catch (err: any) {
-      console.warn("[Gnani Prisma ASR Exception]:", err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn("[Gnani Prisma ASR Exception]:", msg);
     }
   }
 
