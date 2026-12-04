@@ -422,15 +422,9 @@ export function SettingsPanel() {
                     </span>
                   </div>
                 </div>
-                <a
-                  href="https://rzp.io/i/demo_pay"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clay-btn flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0"
-                >
-                  <span>Test Link</span>
-                  <ExternalLink className="size-3" />
-                </a>
+                <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-300 shrink-0">
+                  API Ready
+                </span>
               </div>
 
               {/* Rail 2: Omnichannel WhatsApp Automation */}

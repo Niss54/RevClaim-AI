@@ -22,6 +22,8 @@ class LocalPredictor:
         self.torch, self.config = torch, config
         tokenizer_source = str(adapter) if adapter else config["base_model"]
         self.tokenizer = AutoTokenizer.from_pretrained(tokenizer_source, revision=config["tokenizer_revision"], local_files_only=True, trust_remote_code=False)
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
         model = AutoModelForCausalLM.from_pretrained(config["base_model"], revision=config["base_revision"],
             local_files_only=True, trust_remote_code=False, device_map={"": torch.cuda.current_device()},
             quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
@@ -46,6 +48,40 @@ class LocalPredictor:
                 pad_token_id=self.tokenizer.eos_token_id,
             )
         return self.tokenizer.decode(output[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
+
+    def predict_batch(self, batch_messages: list[list[dict[str, str]]]) -> list[str]:
+        if not batch_messages:
+            return []
+        if len(batch_messages) == 1:
+            return [self.predict(batch_messages[0])]
+        prev_side = getattr(self.tokenizer, "padding_side", "right")
+        self.tokenizer.padding_side = "left"
+        try:
+            rendered = [
+                self.tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=True)
+                for m in batch_messages
+            ]
+            inputs = self.tokenizer(rendered, return_tensors="pt", padding=True)
+        finally:
+            self.tokenizer.padding_side = prev_side
+        if inputs["input_ids"].shape[-1] > self.config["sequence_length"]:
+            raise PipelineError("evaluation_context_exceeds_training_limit")
+        inputs = inputs.to(self.model.device)
+        prompt_width = inputs["input_ids"].shape[-1]
+        max_tokens = int(self.config.get("max_new_tokens", 768))
+        pad_id = self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None else self.tokenizer.eos_token_id
+        with self.torch.inference_mode():
+            output = self.model.generate(
+                **inputs,
+                do_sample=False,
+                use_cache=True,
+                max_new_tokens=max_tokens,
+                pad_token_id=pad_id,
+            )
+        return [
+            self.tokenizer.decode(output[idx][prompt_width:], skip_special_tokens=True)
+            for idx in range(len(batch_messages))
+        ]
 
     def close(self) -> None:
         del self.model

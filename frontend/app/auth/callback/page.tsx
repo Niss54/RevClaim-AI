@@ -1,65 +1,47 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { getSupabase } from '@/lib/supabase';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { getNeonSession, notifyNeonAuthListeners } from "@/lib/neon-auth-client";
+import { getSupabase } from "@/lib/supabase";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
-  const [status, setStatus] = useState('Verifying Supabase authentication...');
+  const [status, setStatus] = useState("Finalizing workspace session...");
 
   useEffect(() => {
-    async function handleAuth() {
-      try {
-        const sb = getSupabase();
-        if (!sb) {
-          router.replace('/');
-          return;
+    let cancelled = false;
+    async function finalize() {
+      const neon = await getNeonSession();
+      if (neon.authenticated && neon.user) {
+        notifyNeonAuthListeners(neon);
+        if (!cancelled) {
+          setStatus("Workspace verified. Redirecting to cockpit...");
+          router.replace("/app");
         }
+        return;
+      }
 
-        // If a PKCE code exists in the URL search params, exchange it
-        const url = new URL(window.location.href);
-        const code = url.searchParams.get('code');
-
-        if (code) {
-          setStatus('Exchanging authorization token with Supabase...');
-          const { error } = await sb.auth.exchangeCodeForSession(code);
-          if (error) {
-            console.warn('[Supabase Auth Callback] Exchange error:', error.message);
-          }
-        }
-
-        // Get the verified session
-        const { data: { session } } = await sb.auth.getSession();
-        if (session?.user) {
-          localStorage.setItem('revclaim_logged_in', 'true');
-        }
-
-        setStatus('Redirecting to Delinquent Cockpit...');
-        setTimeout(() => {
-          router.replace('/');
-        }, 300);
-      } catch (err) {
-        console.error('[Supabase Auth Callback] Exception:', err);
-        router.replace('/');
+      const sb = getSupabase();
+      if (sb) {
+        await sb.auth.getSession().catch(() => {});
+      }
+      if (!cancelled) {
+        router.replace("/app");
       }
     }
-
-    handleAuth();
+    finalize();
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-[#0c101d] text-white">
-      <div className="flex flex-col items-center gap-4 animate-in fade-in duration-300">
-        <div className="size-14 rounded-2xl overflow-hidden shadow-xl ring-2 ring-indigo-500/30 bg-white dark:bg-zinc-800 p-1">
-          <img src="/logo2.png" alt="RevClaim AI" className="size-full object-cover rounded-xl" />
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
-          <span className="text-xs font-black tracking-wider uppercase text-slate-300">
-            {status}
-          </span>
-        </div>
+    <div className="min-h-screen flex items-center justify-center bg-[#060913] text-white p-6">
+      <div className="max-w-sm w-full rounded-2xl border border-white/10 bg-[#0d1424] p-6 text-center shadow-2xl">
+        <div className="w-10 h-10 rounded-full border-2 border-sky-400 border-t-transparent animate-spin mx-auto mb-4" />
+        <h1 className="text-sm font-bold tracking-tight">RevClaim AI Auth</h1>
+        <p className="text-xs text-slate-400 mt-1">{status}</p>
       </div>
     </div>
   );

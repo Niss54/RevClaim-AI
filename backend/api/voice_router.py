@@ -53,7 +53,13 @@ DB_PATH = Path(os.getenv("VOICE_DB_PATH", str(Path(__file__).resolve().parents[1
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 # Shared instances
-if os.getenv("VOICE_CONTEXT_SOURCE", "sqlite") == "supabase":
+if os.getenv("VOICE_CONTEXT_SOURCE", "sqlite") == "neon":
+    try:
+        from backend.services.voice_ledger import NeonVoiceRepository
+    except ImportError:
+        from services.voice_ledger import NeonVoiceRepository
+    voice_repository = NeonVoiceRepository(DB_PATH)
+elif os.getenv("VOICE_CONTEXT_SOURCE", "sqlite") == "supabase":
     try:
         from backend.services.voice_ledger import SupabaseVoiceRepository
     except ImportError:

@@ -25,6 +25,9 @@ export async function GET(req: NextRequest) {
   }
   const capabilities = {
     supabaseConfigured: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
+    neonDatabaseConfigured: Boolean(process.env.DATABASE_URL),
+    neonAuthConfigured: Boolean(process.env.NEON_AUTH_BASE_URL || process.env.NEXT_PUBLIC_NEON_AUTH_URL),
+    neonStorageConfigured: Boolean(process.env.AWS_ENDPOINT_URL_S3 && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY),
     backendConfigured: Boolean(backend),
     backendReachable,
     internalKeyConfigured: Boolean(process.env.VOICE_INTERNAL_API_KEY),
@@ -32,7 +35,8 @@ export async function GET(req: NextRequest) {
     livekitConfigured: Boolean(process.env.NEXT_PUBLIC_LIVEKIT_URL),
   };
 
-  const ready = backendReachable && capabilities.supabaseConfigured && capabilities.internalKeyConfigured && capabilities.razorpayWebhookConfigured;
+  const dbReady = capabilities.neonDatabaseConfigured || capabilities.supabaseConfigured;
+  const ready = backendReachable && dbReady && capabilities.internalKeyConfigured && capabilities.razorpayWebhookConfigured;
   return NextResponse.json(
     {
       status: ready ? "ok" : "unavailable",

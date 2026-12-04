@@ -87,7 +87,7 @@ export async function executeMCPTool(params: {
       clientName: String(params.parameters.clientName || "Valued Client"),
       amount: Number(params.parameters.amountDue || params.parameters.amount || 1500),
       invoiceNumber: String(params.parameters.invoiceNumber || "INV-1042"),
-      paymentLink: String(params.parameters.paymentLink || "https://rzp.io/i/demo_pay"),
+      paymentLink: String(params.parameters.paymentLink || ""),
     });
 
     return {

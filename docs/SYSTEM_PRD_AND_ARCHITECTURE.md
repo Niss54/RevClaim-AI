@@ -1,7 +1,7 @@
 # 🏛️ RevClaim AI — Master System PRD & Technical Architecture Specification
 
 > **Event:** Production B2B Autonomous Voice Recovery  
-> **Target:** 10/10 Score in Sovereign Indic Voice AI, Inya Agentic Workflows & Multi-Dialect Debt Recovery  
+> **Target:** High Reliability in Sovereign Indic Voice AI, Autonomous Agentic Workflows & Multi-Dialect Debt Recovery  
 > **Mission:** Build **RevClaim AI** — an autonomous, sovereign Indic voice-calling debt and unpaid invoice recovery copilot for Indian MSMEs, freelancers, and digital agencies.
 
 ---

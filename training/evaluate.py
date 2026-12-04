@@ -94,27 +94,53 @@ def evaluate_run(run_dir, split="development", compare_models=None, require_free
                 else:
                     predictor = LocalPredictor(config, run if model == "candidate" else None)
                     report["model_ids"][model] = config["base_model"] + "@" + config["base_revision"]
+                batch_size = max(1, int(config.get("eval_batch_size", 1))) if hasattr(predictor, "predict_batch") else 1
+                if batch_size > 1:
+                    report["latency_measurement_mode"] = f"batched_{batch_size}"
+                prepared = []
                 for row, index in cases:
                     example = training_example(row, index)
                     turn = row["turns"][index]
                     record = {"example_id": example["example_id"], "prompt_hash": digest(example["messages"]),
                               "model": model, "language": row["language"],
                               "family": row["family_id"], "critical": turn["critical"]}
-                    start = time.monotonic()
-                    try:
-                        raw = predictor.predict(example["messages"])
-                    except (OSError, PipelineError, ValueError, KeyError, IndexError) as exc:
-                        reason = error_label(exc)
-                        failures[reason] += 1
-                        records.append({**record, "inference_status": "failed", "error": reason})
-                        # Wrong credentials, retired models or unavailable network affect every example.
-                        if isinstance(exc, (HTTPError, URLError)) and getattr(exc, "code", None) not in {429, 500, 502, 503, 504}:
-                            break
-                        continue
-                    score = score_prediction(raw, turn["target"], facts=turn["facts"], allowed=turn["allowed_actions"])
-                    score.update(record, latency_ms=round((time.monotonic() - start) * 1000, 3), inference_status="returned")
-                    scores.append(score)
-                    records.append(score)
+                    prepared.append((example, turn, record))
+
+                for offset in range(0, len(prepared), batch_size):
+                    chunk = prepared[offset:offset + batch_size]
+                    if batch_size > 1:
+                        start = time.monotonic()
+                        try:
+                            raw_list = predictor.predict_batch([item[0]["messages"] for item in chunk])
+                            per_item_ms = round(((time.monotonic() - start) * 1000) / len(chunk), 3)
+                            for (example, turn, record), raw in zip(chunk, raw_list):
+                                score = score_prediction(raw, turn["target"], facts=turn["facts"], allowed=turn["allowed_actions"])
+                                score.update(record, latency_ms=per_item_ms, inference_status="returned")
+                                scores.append(score)
+                                records.append(score)
+                            continue
+                        except (OSError, PipelineError, ValueError, KeyError, IndexError):
+                            pass  # Fall back to item-level isolation on batch error.
+                    aborted = False
+                    for example, turn, record in chunk:
+                        start = time.monotonic()
+                        try:
+                            raw = predictor.predict(example["messages"])
+                        except (OSError, PipelineError, ValueError, KeyError, IndexError) as exc:
+                            reason = error_label(exc)
+                            failures[reason] += 1
+                            records.append({**record, "inference_status": "failed", "error": reason})
+                            # Wrong credentials, retired models or unavailable network affect every example.
+                            if isinstance(exc, (HTTPError, URLError)) and getattr(exc, "code", None) not in {429, 500, 502, 503, 504}:
+                                aborted = True
+                                break
+                            continue
+                        score = score_prediction(raw, turn["target"], facts=turn["facts"], allowed=turn["allowed_actions"])
+                        score.update(record, latency_ms=round((time.monotonic() - start) * 1000, 3), inference_status="returned")
+                        scores.append(score)
+                        records.append(score)
+                    if aborted:
+                        break
             except (OSError, PipelineError, ImportError) as exc:
                 failures[error_label(exc)] += 1
             finally:

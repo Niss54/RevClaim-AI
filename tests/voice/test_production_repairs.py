@@ -1,4 +1,4 @@
-"""Targeted regression tests for Launchpad production implementation repairs."""
+"""Targeted regression tests for production implementation repairs."""
 from __future__ import annotations
 
 import asyncio

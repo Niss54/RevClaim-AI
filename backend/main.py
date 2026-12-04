@@ -79,12 +79,12 @@ class CallRequest(BaseModel):
     channel: Optional[str] = "auto"
 
 class NotifyRequest(BaseModel):
-    phone: Optional[str] = "+91 90000 00000"
-    email: Optional[str] = "demo.client@example.test"
-    client_name: Optional[str] = "Nishant Maurya"
-    invoice_number: Optional[str] = "INV-2026-NISHANT-LIVE"
+    phone: Optional[str] = None
+    email: Optional[str] = None
+    client_name: Optional[str] = "Client Contact"
+    invoice_number: Optional[str] = "INV-DEMO-1042"
     amount: Optional[float] = 5000.0
-    checkout_url: Optional[str] = "https://rzp.io/i/demo_pay"
+    checkout_url: Optional[str] = None
     channel: Optional[str] = "both"
 
 class NegotiateRequest(BaseModel):

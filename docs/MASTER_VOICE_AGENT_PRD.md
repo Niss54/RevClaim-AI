@@ -4,7 +4,7 @@
 
 Run `.venv-voice-win\Scripts\python.exe scripts/demo_launch.py --web-port 3044 --api-port 8044` from the project root and open `http://127.0.0.1:3044/demo`. The page and its Next.js proxy were exercised against the real conversation controller using an isolated fictional invoice. A browser submission of a tentative Hinglish proposal produced zero action receipts. An invoice dispute entered DISPUTED and ended the session. Microphone dictation and playback depend on browser and device support.
 
-For offline review, open `artifacts/demo/RevClaim-walkthrough.html`. Rebuild it with `python scripts/demo_export.py` using the voice environment. It embeds five controller replays and two separately synthesized WAV samples. The local address is for the presenter's laptop. Judges elsewhere can open the HTML file if the portal accepts attachments.
+For offline review, open `artifacts/demo/RevClaim-walkthrough.html`. Rebuild it with `python scripts/demo_export.py` using the voice environment. It embeds five controller replays and two separately synthesized WAV samples. The local address is for local presentation, and external reviewers can open the standalone HTML file.
 
 The Kaggle seed run trained on 75 examples for 10 steps. The locally recomputed adapter checksum matches its training receipt, and its package receipt records a successful reload. This demo runs the conversation policy. It does not serve the Kaggle adapter. Its effectiveness on independent callers remains unverified.
 
@@ -121,7 +121,7 @@ This does not mean training a foundation model from random weights, owning the u
 
 **Out of scope for v1:** other languages, autonomous legal pressure, consumer-credit collection, negotiation outside a creditor mandate, invented fees, unrestricted general advice, human impersonation, voice cloning, foundation-model pretraining, and conversion optimization that overrides consent or disputes.
 
-**Working decisions:** start with India-focused B2B invoice follow-up; retain INR/USD formatting support where records require it; explicitly select `en-IN` or `hi-en` independently of currency. International calling expansion requires separate operational review. Preserve the existing Gnani integration as a benchmark candidate and sponsor-compatible option, without calling it the active voice engine unless telemetry proves that.
+**Working decisions:** start with India-focused B2B invoice follow-up; retain INR/USD formatting support where records require it; explicitly select `en-IN` or `hi-en` independently of currency. International calling expansion requires separate operational review. Preserve the existing Gnani integration as a benchmark candidate and supported regional voice option, without calling it the active voice engine unless telemetry proves that.
 
 ## 3. Current repository: verified gaps
 
@@ -813,7 +813,7 @@ For iteration, review low-confidence turns and user complaints, redact/authorize
 | Own inference is too costly at low volume | Measure utilization; compare qualified managed serving | Real cost per connected minute and valid outcome |
 | Reviewer workload is underestimated | Time first 200 items and reforecast | Measured approval/rework minutes and agreement |
 | “Human-like” drifts into impersonation | Disclose AI, no denial/fake persona claims | User preference may change voice style, never truthful identity |
-| Sponsor integration requirements constrain provider choice | Keep Gnani adapter and measure it honestly | Written event requirements and verified provider performance |
+| Regional voice integration requirements constrain provider choice | Keep Gnani adapter and measure it honestly | Written operational requirements and verified provider performance |
 | Existing legal-pressure prompts contaminate training | Rewrite gold policy first; exclude legacy scripts as automatic labels | Domain review and critical-case test results |
 | A transfer is requested but no human is available | Honest unavailable state and optional callback | Confirmed staffing/availability and transfer integration |
 

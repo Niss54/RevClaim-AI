@@ -35,6 +35,11 @@ def run_training(config_path: str | Path, mode: str = "smoke", max_examples: int
     run_id = config.get("run_id", "revclaim-sft-001")
     output_dir = resolve_path(config.get("output_dir", f"artifacts/training/{run_id}")) / mode
     output_dir.mkdir(parents=True, exist_ok=True)
+    rank = int(os.environ.get("RANK", os.environ.get("LOCAL_RANK", "0")))
+    if rank != 0:
+        from training.training_engine import train_adapter
+        train_adapter(config, output_dir, mode, max_examples, resume_checkpoint)
+        return {"run_id": f"{run_id}-{mode}", "mode": mode, "status": "passed", "worker_rank": rank}
     # Use a kernel lock that is released automatically if the process dies.
     with (output_dir / ".training.lock").open("a+b") as lock:
         try:

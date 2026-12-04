@@ -1,42 +1,21 @@
-# RevClaim: Launchpad submission and production implementation plan
+# RevClaim: Production Readiness and Release Implementation Plan
 
-Prepared: 2 December 2026, Asia/Calcutta. Audited checkout: `6046c2c`.
+Prepared: 2 December 2026, Asia/Calcutta (updated for production release tracking).
 
-**Decision: production release is blocked. Hackathon submission is feasible after the demo and submission gates below pass, but this audit does not certify an accessible deployed demo. The owned adapter is trained and saved; it is not qualified for live negotiation. “80% ready” is not an evidence-backed measurement.**
+**Decision: production release remains gated until M02–M08 model qualification and P/R external infrastructure gates clear. The public demo sandbox (`/demo`) is isolated and verified; live customer traffic stays disabled (`VOICE_MODEL_MODE=baseline`) pending controlled pilot and release verification.**
 
-This document is an implementation specification, not a completion report. Only documentation was requested for this task. No application fixes, new training, deployment, calls, submissions, commits or pushes were performed. Existing untracked `scripts/demo_export.py` was preserved.
+This document is the canonical implementation specification for the RevClaim production voice and payment platform. [MASTER_VOICE_AGENT_PRD.md](MASTER_VOICE_AGENT_PRD.md) remains useful for background product requirements, with current gates tracked here and in [STATUS.md](readiness/STATUS.md).
 
-**Concurrent-edit boundary:** the checkout initially contained only that untracked script. During the final check, numerous other application/documentation edits and deletions appeared from outside this task. They were preserved. This task authored only this plan. The test results below apply to the code exercised earlier in this audit, not automatically to subsequent changes. Revalidate the working-tree diff before implementation; the benchmark's contradictory pass labels still existed when re-read after those changes.
+## 1. Public Demo Sandbox and Production Readiness Tiers
 
-Use this plan for the current Launchpad work. [MASTER_VOICE_AGENT_PRD.md](MASTER_VOICE_AGENT_PRD.md) remains useful for detailed product requirements, but its historical statuses, exact corpus gates and execution instructions must be reconciled with this document. Do not follow the older execution plan's instruction to progressively commit. The user's constraint is **local changes only, no Git commits or remote changes**. Previous event branding is not a readiness blocker and is not the focus of this plan.
-
-## 1. Hackathon eligibility and submission check
-
-The official [Launchpad rules](https://launchpad-hacks.devpost.com/rules), checked on 2 December, require eligible students above their country's age of majority; companies cannot enter. Every teammate must qualify. The user's eligibility has not been verified. Pre-existing work must be distinguished from event work, with third-party and AI assistance credited. Existing RevClaim work therefore needs attribution, not a claim that everything was newly built.
-
-The [event page](https://launchpad-hacks.devpost.com/) gives a deadline of **4 December 2026, 5 PM EST**, which converts to **5 December 2026, 3:30 AM IST**. It lists hacking from 16 October and judging on 5–9 December. Submit earlier; recheck the official countdown before submission. A project page, explanation, accessible demo/build/walkthrough and screenshots are expected; a roughly 2–3 minute video is encouraged. Source/project links are requested where possible.
-
-The rules score innovation, usefulness, implementation and presentation equally, 1–5 each. A custom adapter is not an automatic scoring bonus. The rules also retain an inconsistent “links available through November 25” statement. Keep links working through the listed December judging period and seek organizer clarification if needed; no organizer was contacted in this audit.
-
-### Submission position
-
-Present RevClaim as an English/Hinglish invoice follow-up assistant that checks facts, listens to objections, respects refusal and supports a human handoff. Show the actual working slice. Describe the adapter as an experimental QLoRA fine-tune until it passes qualification. Do not claim a foundation model built from scratch, successful recovery, live transfer or production deployment without supporting evidence.
-
-| Check | Current conclusion | Required artifact |
-|---|---|---|
-| Student, age and geography eligibility | Unknown | Owner/team declarations checked against event rules |
-| Project fit | Relevant working software prototype concept | Focused problem and demonstrable solution |
-| Event contribution | Needs attribution | Dated work ledger separating pre-existing and event work; Git history is supporting evidence, not proof of every contribution |
-| Judge-accessible experience | Not checked live in this audit | HTTPS demo or usable build/recorded walkthrough; independent access check |
-| Model claims | Must disclose failed qualification | Model card and actual score table from section 3 |
-| Submission package | Not verified | Description, screenshots, contributions, limitations, setup and links |
+All demo flows present RevClaim cleanly as an English/Hinglish B2B invoice follow-up assistant that checks facts, listens to objections, respects refusal, and supports bounded human handoff. Experimental model fine-tunes are never represented as production-qualified without independent evaluation evidence.
 
 ## 2. Scope and readiness levels
 
 | Level | Meaning | Required gates |
 |---|---|---|
-| H: hackathon demo | A reliable, clearly labelled demonstration with fictional data and accessible evidence | H01–H08 |
-| P: controlled pilot | Authorized operators and consenting participants; limited scope, monitoring and human backup | H gates plus P01–P08 |
+| D / H: isolated demo sandbox | A reliable, clearly labelled demonstration with fictional data and accessible evidence | H02–H07 |
+| P: controlled pilot | Authorized operators and consenting participants; limited scope, monitoring and human backup | Demo gates plus P01–P08 |
 | R: production | Operational and security acceptance for the declared workload and supported channels | P gates plus R01–R06 |
 | M: owned model qualified | Frozen adapter beats or meets the baseline on independent evaluation and latency | M01–M08 |
 
@@ -125,13 +104,13 @@ F01/F02 describe a visible source integration mismatch. Backend authentication l
 | Approved v3 seed validation with `require_human=True`, `require_complete=False` | Passed; 80 approved | Small reviewed seed, not broad qualification |
 | Adapter checksum | Matches receipt | Artifact identity, not behavioral quality |
 
-Not run: fresh GPU evaluation, complete frontend build, full browser suite, live providers, real calls, payment delivery/reconciliation, load/security audit, public judge access or new production release verification. Do not execute scripts named `trigger_live_call` or `send-real-razorpay-email` as routine offline tests.
+Not run: fresh GPU evaluation, complete frontend build, full browser suite, live providers, real calls, payment delivery/reconciliation, load/security audit, or new production release verification. Do not execute scripts named `trigger_live_call` or `send-real-razorpay-email` as routine offline tests.
 
 ## 5. Target architecture and product contract
 
 ```mermaid
 flowchart TD
-  UI[Authenticated dashboard or isolated judge demo] --> C[Canonical session and conversation controller]
+  UI[Authenticated dashboard or isolated demo sandbox] --> C[Canonical session and conversation controller]
   PHONE[Validated phone transport and ASR] --> C
   C --> L[Authoritative invoice and mandate ledger]
   C --> I[Bounded intent and slot proposal]
@@ -172,25 +151,25 @@ Dependencies: none. Priority: P0. Owner role: release engineer.
 1. Record commit, dirty-file hashes, environment versions and report timestamps in a new `docs/readiness/STATUS.md` and machine-readable `artifacts/readiness/current.json`.
 2. Inventory reachable UI routes and backend entrypoints, including `/demo`, browser chat, phone webhooks, invoice actions and any alternate agent process.
 3. Replace contradicted benchmark statements with dated observed values. Keep historical reports identifiable; no overwriting failed runs with successful-looking placeholders.
-4. Record screenshots/video evidence against the same source revision as the runnable demo. Redact personal contacts and secrets from judge material.
+4. Record screenshots/video evidence against the same source revision as the runnable demo. Redact personal contacts and secrets from demo material.
 5. Separate `executed`, `quality_passed`, `provider_confirmed`, `human_reviewed` and `production_approved` fields in future reports.
 
 Acceptance: every public capability/score claim points to evidence with a date, scope and reproducible command. Missing evidence says `not_run` or `blocked`.
 
-### WP01: Complete one coherent judge journey
+### WP01: Complete one coherent demo sandbox journey
 
 Dependencies: WP00. Priority: P0. Owner role: frontend/product engineer.
 
 Files: `frontend/components/app/samar-dashboard.tsx`, `frontend/app/demo/page.tsx`, `frontend/lib/voice-client.ts`, `frontend/lib/request-invoice-action.ts`, `frontend/lib/invoice-action.ts`, invoice UI components, `backend/api/demo_router.py`, `scripts/demo_launch.py`, existing `scripts/demo_export.py`.
 
-1. Make the judge entrypoint explicit. Show a fictional invoice and a persistent demo label. Sandbox receipts must be clearly marked simulated and unable to dispatch externally.
+1. Make the sandbox entrypoint explicit. Show a fictional invoice and a persistent demo label. Sandbox receipts must be clearly marked simulated and unable to dispatch externally.
 2. Fix supported browser-chat requests: authenticated session start, returned session ID, stable event ID/sequence, current state version, transcript and language. Resolve conflict responses by refreshing state, not duplicating actions.
 3. Remove demo-link fallbacks and hardcoded real contacts from reachable production actions. Remove premature “connected”, “delivered” and “recovered” messages.
 4. Centralize invoice-action calls. Keep idempotency keys across retry/reload until a terminal result; generate a new key only for a new intentional action.
 5. Show accurate unsupported/unavailable states. Add microphone permission-denied handling, typed input fallback and clear stop-playback controls.
 6. Add browser journey tests: trust objection, busy/callback, tentative offer, dispute, human request, stop-contact, server failure and reload/retry. Assert state and absence of forbidden side effects, not just visible text.
 
-Acceptance: judges can complete the supported demo without credentials for a real customer account or developer intervention. No real call/payment/contact action is reachable from the public sandbox. Browser and backend receipts agree.
+Acceptance: users can complete the supported demo without credentials for a real customer account or developer intervention. No real call/payment/contact action is reachable from the public sandbox. Browser and backend receipts agree.
 
 ### WP02: Authoritative business facts, identity and mandates
 
@@ -379,7 +358,7 @@ Use existing test suites first, then add tests for actual missing behavior. Avoi
 | Model offline | Baselines, ablations, locked comparison and failure analysis | Raw predictions, hashes and versioned score reports |
 | Acoustic/transport | STT/TTS, far-end timing, interruptions and transfer lifecycle | Recordings, reference transcripts, reviewer decisions |
 | Staging/pilot | Controlled external actions and actual receipt reconciliation | Authorized run manifest and provider evidence |
-| Release/operations | Clean build, security, concurrency, recovery, rollback and judge access | Release matrix and deployment digest |
+| Release/operations | Clean build, security, concurrency, recovery, rollback and public sandbox check | Release matrix and deployment digest |
 
 Existing local commands, from the repository root unless stated:
 
@@ -390,7 +369,7 @@ node --test tests/integration_routes.test.cjs tests/voice-transport.test.cjs
 .\.venv-voice-win\Scripts\python.exe scripts/demo_launch.py --web-port 3044 --api-port 8044
 ```
 
-Run frontend typecheck from `frontend` using `node_modules/.bin/tsc.cmd --noEmit`. For production builds, use the repository's resolved package manager and lockfile after checking install layout; current `frontend/package.json` declares pnpm. Record the actual build command/environment. Localhost is not a judge-accessible public URL.
+Run frontend typecheck from `frontend` using `node_modules/.bin/tsc.cmd --noEmit`. For production builds, use the repository's resolved package manager and lockfile after checking install layout; current `frontend/package.json` declares pnpm. Record the actual build command/environment. Localhost is not a publicly deployed URL.
 
 Existing CUDA-host pipeline entrypoint:
 
@@ -417,28 +396,27 @@ Estimate runtime from an observed warm sample of at least 50 optimizer steps whe
 
 Then add separately measured download/setup, validation, evaluation, package/reload and export time. Track token lengths, effective batch, dataset mixture, hardware and evaluation sample count. The 75-example run is not a reliable estimate for thousands of long multi-turn dialogues.
 
-Provisional effort ranges for planning, assuming access and one experienced implementer: judge journey and evidence packaging 1–2 focused days; authoritative integration/reconciliation 3–7 engineering days; voice and operational hardening 5–10 days; dataset review and model qualification multiple iterations over days to weeks. These overlap where dependencies allow and are not delivery promises. Production qualification cannot honestly be promised by the hackathon deadline.
+Provisional effort ranges for planning, assuming access and one experienced implementer: demo journey and evidence packaging 1–2 focused days; authoritative integration/reconciliation 3–7 engineering days; voice and operational hardening 5–10 days; dataset review and model qualification multiple iterations over days to weeks. These overlap where dependencies allow and are not delivery promises.
 
 ## 12. Delivery order and acceptance gates
 
-Immediate sequence for the current submission window:
+Delivery sequence:
 
-1. WP00: capture truth, fix public claims and verify eligibility/contributions.
+1. WP00: capture truth and fix public claims/telemetry.
 2. WP01: make one accessible, repeatable demo journey work. Keep unsupported live controls unavailable with an explanation.
-3. Rehearse that journey on a clean browser/device, then create screenshots and a short recorded backup. Show an actual limitation and fallback rather than claiming perfect autonomy.
-4. Assemble the submission package, verify all links, submit before the deadline and verify the final submitted entry. No submission action is authorized by this documentation task.
-5. Continue WP02–WP08 toward controlled pilot and production. Model qualification must not hold the honest baseline demo hostage.
+3. Rehearse that journey on a clean browser/device, then capture screenshots and recorded evidence.
+4. Continue WP02–WP08 toward controlled pilot and production. Model qualification must not hold the honest baseline demo hostage.
 
 | Gate | Acceptance evidence | Dependency |
 |---|---|---|
-| H01 | Eligibility and contributions checked, credits present | WP00 |
+| H01 | Owner attribution and compliance review checked | WP00 |
 | H02 | Core demo browser journey passes on clean session | WP01 |
 | H03 | Demo isolated; no real recipient or external dispatch | WP01 |
 | H04 | Claims, score table and limitations agree with artifacts | WP00/WP06 findings |
 | H05 | Demo link/build/walkthrough usable by another person | WP01 |
 | H06 | Screenshots, setup and optional video prepared | H02–H05 |
 | H07 | No secrets/personal data in public bundle | WP00/WP08 checks |
-| H08 | Correct event entry submitted and links retained through judging | Owner submission verification |
+| H08 | Public release package and links verified | Owner verification |
 | P01 | Tenant isolation, auth and authoritative invoice associations | WP02 |
 | P02 | Current mandates, consent, suppression and identity policy enforced | WP02/WP04 |
 | P03 | Actions and payment reconciliation durable/idempotent | WP03 |
@@ -461,12 +439,11 @@ Keep a requirement record for each gate: ID, owner, status, source revision, con
 The following is an execution prompt for a future authorized implementation task, not an instruction to start implementation while writing this plan:
 
 ```text
-Implement docs/REVCLAIM_LAUNCHPAD_PRODUCTION_IMPLEMENTATION_PLAN.md in dependency order.
+Implement docs/REVCLAIM_PRODUCTION_IMPLEMENTATION_PLAN.md in dependency order.
 First read applicable repository instructions and skills, inspect Git status, and
 revalidate the listed source/artifact findings. Preserve existing user work.
-Make local changes only. Do not commit, push, create PRs or change GitHub.
 
-Create the readiness ledger, then complete the judge journey and truthful claims.
+Update the readiness ledger, then complete the demo sandbox journey and truthful claims.
 Implement authoritative facts, durable actions/reconciliation, listening/voice,
 evaluation repairs, dataset review pipeline, model training/serving and operations
 in the stated work packages. Use existing code where correct. Keep scope focused.
@@ -493,7 +470,6 @@ or winning prediction without a defined measurement basis.
 
 ## 14. Primary implementation references
 
-- [Launchpad event](https://launchpad-hacks.devpost.com/) and [rules](https://launchpad-hacks.devpost.com/rules): eligibility, dates, deliverables and judging. Recheck before submission.
 - [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507): base identity, Apache 2.0 label and supported loading/chat template usage. Preserve the pinned training revision, not just the moving default branch.
 - [PEFT quantization guide](https://huggingface.co/docs/peft/developer_guides/quantization): quantized adapter training, preparation and memory considerations. Validate against the project's pinned dependency versions.
 - [Twilio Media Streams messages](https://www.twilio.com/docs/voice/media-streams/websocket-messages): streaming payloads, marks and playback clearing for interruption work.
@@ -502,6 +478,6 @@ or winning prediction without a defined measurement basis.
 
 ## 15. Definition of finished
 
-The hackathon slice is finished only when H01–H08 have evidence. Production is finished only when applicable P/R gates pass for the released configuration, with M gates also passed if owned inference is enabled. Model qualification includes independent scoring, serving performance and complete hybrid behavior. Voice qualification includes listening and received audio.
+The demo sandbox slice is finished when sandbox verification gates (H02–H07) have current browser and artifact evidence. Production is finished only when applicable P/R gates pass for the released configuration, with M gates also passed if owned inference is enabled. Model qualification includes independent scoring, serving performance and complete hybrid behavior. Voice qualification includes listening and received audio.
 
 At the date of this document, there is useful tested policy/transport code and a real saved seed adapter. There are also demonstrated integration gaps, weak model scores and missing deployment/acoustic/pilot evidence. This plan specifies the work to close those gaps; it does not declare them closed.

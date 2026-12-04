@@ -1,5 +1,6 @@
 """Actual local QLoRA optimization. Imports ML dependencies only when called."""
 import math
+import os
 import time
 from pathlib import Path
 
@@ -67,6 +68,9 @@ def train_adapter(config, output_dir, mode, max_examples=None, resume_checkpoint
 
     from importlib.metadata import distributions
     Path(output_dir, "runtime_requirements.txt").write_text("\n".join(sorted(f"{d.metadata['Name']}=={d.version}" for d in distributions())) + "\n", encoding="utf-8")
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    if torch.cuda.is_available():
+        torch.cuda.set_device(local_rank)
     torch.cuda.reset_peak_memory_stats()
     set_seed(config["seed"])
     tokenizer = AutoTokenizer.from_pretrained(config["base_model"], revision=config["tokenizer_revision"], local_files_only=True, trust_remote_code=False)
@@ -112,6 +116,8 @@ def train_adapter(config, output_dir, mode, max_examples=None, resume_checkpoint
         gradient_accumulation_steps=opt["gradient_accumulation_steps"], learning_rate=opt["learning_rate"],
         num_train_epochs=opt["epochs"], max_steps=2 if mode == "smoke" else -1,
         gradient_checkpointing=opt["gradient_checkpointing"], bf16=use_bf16, fp16=not use_bf16,
+        ddp_find_unused_parameters=False,
+        gradient_checkpointing_kwargs={"use_reentrant": False} if opt["gradient_checkpointing"] else None,
         save_steps=config["checkpoint_every_steps"], save_total_limit=2, logging_steps=1,
         report_to=[], seed=config["seed"], dataloader_num_workers=0)
     trainer = Trainer(model=model, args=args, train_dataset=Dataset.from_list(tokenized), data_collator=collate, callbacks=[budget])
@@ -120,11 +126,12 @@ def train_adapter(config, output_dir, mode, max_examples=None, resume_checkpoint
         raise RuntimeError("compute_budget_exhausted_checkpoint_saved_not_qualified")
     if trainer.state.global_step < 1 or not math.isfinite(result.training_loss):
         raise RuntimeError("training_did_not_produce_finite_loss_and_steps")
-    model.save_pretrained(output_dir, safe_serialization=True)
-    tokenizer.save_pretrained(output_dir)
+    if trainer.is_world_process_zero():
+        model.save_pretrained(output_dir, safe_serialization=True)
+        tokenizer.save_pretrained(output_dir)
     weights = Path(output_dir) / "adapter_model.safetensors"
-    if not weights.is_file() or weights.stat().st_size == 0:
+    if trainer.is_world_process_zero() and (not weights.is_file() or weights.stat().st_size == 0):
         raise RuntimeError("adapter_weights_missing_after_save")
     return {"completed_steps": trainer.state.global_step, "training_loss": result.training_loss,
-            "adapter_sha256": file_hash(weights), "adapter_weights_generated": True,
+            "adapter_sha256": file_hash(weights) if weights.is_file() else "", "adapter_weights_generated": weights.is_file(),
             "peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(), "training_examples": len(examples), "auxiliary_strategy_examples": auxiliary_count, "dataset_manifest_hash": file_hash(resolve_path(config["dataset_manifest"]))}

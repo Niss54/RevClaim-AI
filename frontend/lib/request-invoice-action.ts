@@ -1,3 +1,4 @@
+import { getNeonSession } from "./neon-auth-client";
 import { getSupabase } from "./supabase";
 
 function getOrCreateActionRequestId(action: string, invoiceId: string): { storageKey: string; requestId: string } {
@@ -21,11 +22,22 @@ function clearActionRequestId(storageKey: string): void {
 }
 
 export async function requestInvoiceAction(action: "notify" | "call" | "checkout", invoiceId: string) {
-  const session = await getSupabase()?.auth.getSession();
-  const token = session?.data.session?.access_token;
-  if (!token) throw new Error("Sign in to act on an invoice.");
+  let token: string | undefined;
+  let userId: string | undefined;
 
-  const { storageKey, requestId } = getOrCreateActionRequestId(session.data.session!.user.id + ":" + action, invoiceId);
+  const neon = await getNeonSession().catch(() => null);
+  if (neon?.authenticated && neon.user?.id && neon.accessToken) {
+    token = neon.accessToken;
+    userId = neon.user.id;
+  } else {
+    const session = await getSupabase()?.auth.getSession();
+    token = session?.data.session?.access_token;
+    userId = session?.data.session?.user.id;
+  }
+
+  if (!token || !userId) throw new Error("Sign in to act on an invoice.");
+
+  const { storageKey, requestId } = getOrCreateActionRequestId(userId + ":" + action, invoiceId);
   const response = await fetch("/api/" + action, {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },

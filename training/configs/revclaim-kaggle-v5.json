@@ -7,8 +7,9 @@
   "policy_version": "negotiation-v1",
   "dependency_constraints": "training/requirements.txt",
   "seed": 42,
-  "sequence_length": 4096,
-  "max_new_tokens": 192,
+  "sequence_length": 1024,
+  "max_new_tokens": 160,
+  "eval_batch_size": 16,
   "quantization": {
     "load_in_4bit": true,
     "type": "nf4",
@@ -30,25 +31,24 @@
   },
   "optimization": {
     "learning_rate": 0.0002,
-    "epochs": 3,
+    "epochs": 1,
     "micro_batch_size": 2,
     "gradient_accumulation_steps": 4,
     "gradient_checkpointing": true,
     "assistant_only_loss": true
   },
-  "checkpoint_every_steps": 200,
+  "checkpoint_every_steps": 140,
   "output_dir": "artifacts/training/revclaim-kaggle-v5",
-  "auxiliary_strategy": [],
-  "max_gpu_hours": 10,
-  "requires_remote_gpu": true,
-  "production_ready_requires": [
-    "M01",
-    "M02",
-    "M03",
-    "M04",
-    "M05",
-    "M06",
-    "M07",
-    "M08"
-  ]
+  "compute": {
+    "profile": "authorized_remote",
+    "max_gpu_hours": 10,
+    "max_spend": 0,
+    "hourly_rate": 0,
+    "currency": "INR",
+    "authorization_ref": "project-owner-kaggle-free-gpu"
+  },
+  "display_name": "RevClaim Negotiator v5 (1600-Group Book-Grounded)",
+  "base_license": "Apache-2.0",
+  "require_complete": true,
+  "auxiliary_strategy": []
 }

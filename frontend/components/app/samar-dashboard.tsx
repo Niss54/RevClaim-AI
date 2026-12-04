@@ -65,6 +65,7 @@ import { LiveCallModal } from '@/components/LiveCallModal';
 import { InvoiceUploadModal } from '@/components/InvoiceUploadModal';
 import { AuthModal } from '@/components/AuthModal';
 import { HybridGraphRagModal } from '@/components/HybridGraphRagModal';
+import { getNeonSession, NeonSessionState, signOutNeon, subscribeNeonAuth } from '@/lib/neon-auth-client';
 import { getSupabase } from '@/lib/supabase';
 import confetti from 'canvas-confetti';
 import { LenisProvider } from '@/components/providers/LenisProvider';
@@ -370,6 +371,41 @@ export function SamarDashboard() {
       }
     }
 
+    const applyNeonState = (state: NeonSessionState) => {
+      if (!state.authenticated || !state.user) return;
+      const fullName = state.user.name || state.user.email?.split('@')[0] || 'Founder';
+      const email = state.user.email || '';
+      const initials =
+        fullName
+          .split(' ')
+          .map((n: string) => n[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase() || 'RC';
+      setIsLoggedIn(true);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('revclaim_logged_in', 'true');
+      }
+      setProfileUser({
+        name: fullName,
+        email,
+        initials,
+        avatarUrl: state.user.image || undefined,
+      });
+      fetch('/api/invoices', { credentials: 'include', cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.success && Array.isArray(data.invoices) && data.invoices.length > 0) {
+            setInvoices(data.invoices);
+            setSelectedInvoice(data.invoices[0]);
+          }
+        })
+        .catch(() => {});
+    };
+
+    getNeonSession().then(applyNeonState);
+    const unsubscribeNeon = subscribeNeonAuth(applyNeonState);
+
     const sb = getSupabase();
     if (sb) {
       sb.auth.getSession().then(({ data: { session } }) => {
@@ -418,9 +454,14 @@ export function SamarDashboard() {
       });
 
       return () => {
+        unsubscribeNeon();
         subscription.unsubscribe();
       };
     }
+
+    return () => {
+      unsubscribeNeon();
+    };
   }, []);
 
   const handleDemoLogin = () => {
@@ -449,6 +490,7 @@ export function SamarDashboard() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('revclaim_logged_in', 'false');
     }
+    await signOutNeon();
     const sb = getSupabase();
     if (sb) {
       try {
@@ -2149,11 +2191,23 @@ export function SamarDashboard() {
         }}
       />
 
-      {/* Auth Modal with Demo Mode & OAuth */}
+      {/* Auth Modal with Neon Auth, Demo Mode & OAuth */}
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
         onDemoLogin={handleDemoLogin}
+        onNeonLogin={(state) => {
+          if (state.user) {
+            setIsLoggedIn(true);
+            const fullName = state.user.name || state.user.email || 'Owner';
+            setProfileUser({
+              name: fullName,
+              email: state.user.email,
+              initials: fullName.slice(0, 2).toUpperCase(),
+              avatarUrl: state.user.image || undefined,
+            });
+          }
+        }}
       />
 
       {/* Sovereign Hybrid Graph RAG & Corporate Veil Explorer Modal */}

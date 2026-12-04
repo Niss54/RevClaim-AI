@@ -348,7 +348,7 @@ class SovereignHybridGraphRAG:
             f"- Cross-Entity Liability: Director group risks Section 138 NI Act and MCA commercial credit impairment."
         )
 
-        # Generate Actionable Autonomous Call Script for Inya / Sarah AI
+        # Generate Actionable Autonomous Call Script for Sarah AI
         agent_call_script = (
             f"Hello, I am calling on behalf of the accounts and settlement desk regarding invoice #{target_debt:,.0f} "
             f"for {target_node.label}. Our compliance registry indicates common directorship ({dir_names}) "

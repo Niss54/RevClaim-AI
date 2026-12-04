@@ -41,6 +41,7 @@ export function InvoiceUploadModal({
   const [ocrConfidence, setOcrConfidence] = useState<number | null>(null);
   const [lowConfidenceFields, setLowConfidenceFields] = useState<string[]>([]);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isVoiceDictating, setIsVoiceDictating] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -65,6 +66,7 @@ export function InvoiceUploadModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
+    setSelectedFile(file);
     setUploadedFileName(file.name);
     setIsOcrScanning(true);
     setLowConfidenceFields([]);
@@ -165,8 +167,44 @@ export function InvoiceUploadModal({
     setIsProcessing(true);
 
     try {
+      let evidenceObjectKey: string | undefined;
+      if (selectedFile) {
+        try {
+          const presignRes = await fetch("/api/storage/presign", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fileName: selectedFile.name,
+              contentType: selectedFile.type || "application/octet-stream",
+              folder: "evidence",
+              sizeBytes: selectedFile.size,
+            }),
+          });
+          if (presignRes.ok) {
+            const presignData = (await presignRes.json()) as {
+              uploadUrl?: string;
+              objectKey?: string;
+            };
+            if (presignData.uploadUrl && presignData.objectKey) {
+              const putRes = await fetch(presignData.uploadUrl, {
+                method: "PUT",
+                headers: { "Content-Type": selectedFile.type || "application/octet-stream" },
+                body: selectedFile,
+              });
+              if (putRes.ok) {
+                evidenceObjectKey = presignData.objectKey;
+              }
+            }
+          }
+        } catch {
+          // Non-fatal in guest/demo mode or when storage credentials are not yet active.
+        }
+      }
+
       const res = await fetch("/api/invoices", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           debtorName: clientName,
@@ -176,6 +214,7 @@ export function InvoiceUploadModal({
           amount: parseFloat(amount) || 28000,
           description,
           daysOverdue: 21,
+          evidenceObjectKey,
         }),
       });
 

@@ -298,7 +298,7 @@ export function HybridGraphRagModal({
             }`}
           >
             <Scale className="w-4 h-4" />
-            <span>Autonomous Inya / Sarah Voice Script</span>
+            <span>Autonomous Sarah AI Voice Script</span>
           </button>
         </div>
 
@@ -632,7 +632,7 @@ export function HybridGraphRagModal({
           <div className="flex-1 p-6 overflow-y-auto space-y-5 bg-slate-50/50 dark:bg-transparent">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                Autonomous Inya / Sarah AI Voice Call Script
+                Autonomous Sarah AI Voice Call Script
               </h3>
               <p className="text-xs text-slate-500 dark:text-zinc-400">
                 This exact script is injected into Sarah AI&apos;s system prompt during outbound cellular and WebRTC phone calls.
@@ -642,7 +642,7 @@ export function HybridGraphRagModal({
             <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-50/90 via-sky-50/60 to-white dark:from-[#1c1c22] dark:to-[#18181c] border border-indigo-200 dark:border-white/10 relative shadow-sm">
               <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700 dark:text-indigo-400 mb-3">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>Live Inya Voice Script Grounding</span>
+                <span>Live Sarah AI Voice Script Grounding</span>
               </div>
               <p className="text-sm text-slate-800 dark:text-zinc-200 leading-relaxed font-medium italic">
                 &quot;{currentResult?.agent_call_script}&quot;

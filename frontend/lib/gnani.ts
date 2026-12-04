@@ -1,6 +1,6 @@
 // ============================================================================
-// RevClaim AI — Gnani.ai Sovereign Indic Conversational Voice & Agentic Engine
-// Flagship Integration: Gnani Vachana (Prisma v3.0 STT + Timbre v3.0 TTS + Inya Flow)
+// RevClaim AI — Gnani.ai Indic Conversational Voice Engine
+// Provider Integration: Gnani Vachana (Prisma v3.0 STT + Timbre v3.0 TTS)
 // ============================================================================
 // RevClaim AI — Indic Voice & Agentic Negotiation Engine
 // Full support for Indian regional accents, code-mixed Hinglish/Tanglish,
@@ -246,7 +246,7 @@ export async function transcribeWithPrisma(
 }
 
 /**
- * Inya-style NLP helper: Extracts Promise-To-Pay (PTP) commitments from Indic transcripts
+ * NLP helper: Extracts Promise-To-Pay (PTP) commitments from Indic transcripts
  */
 export function extractPtpCommitment(text: string): {
   hasPtpPromise: boolean;
@@ -287,11 +287,11 @@ export function extractPtpCommitment(text: string): {
 }
 
 /**
- * Autonomous Inya Agent Dialogue Policy:
+ * Autonomous Sarah Agent Dialogue Policy:
  * Computes the next conversational recovery turn, invokes statutory MSMED Act Section 16 interest
  * if overdue > 45 days, and generates calibrated Gnani Timbre speech audio.
  */
-export async function runGnaniInyaWorkflowStep(params: {
+export async function runSarahVoiceWorkflowStep(params: {
   debtorName: string;
   amountDue: number;
   overdueDays: number;
@@ -320,7 +320,7 @@ export async function runGnaniInyaWorkflowStep(params: {
     ? Math.round(amountDue * (annualInterestRate * (overdueDays / 365)))
     : 0;
 
-  // Inya dialogue state determination
+  // Sarah dialogue state determination
   let agentReplyText = "";
   if (debtorStatement.toLowerCase().includes("nahi") || debtorStatement.toLowerCase().includes("problem")) {
     // Hardship / stalling -> offer 50% split plan

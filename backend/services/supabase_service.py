@@ -3,24 +3,86 @@ import json
 from typing import List, Dict, Any, Optional
 
 try:
+    import psycopg
+except ImportError:
+    psycopg = None
+
+try:
     from supabase import create_client, Client
 except ImportError:
     Client = None
 
 class SupabaseService:
     def __init__(self):
+        self.database_url = os.getenv("DATABASE_URL", "")
         self.url = os.getenv("SUPABASE_URL", "")
         self.key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_ANON_KEY")
         self.client: Optional[Any] = None
         
-        if Client and self.url and self.key and not "your_" in self.url:
+        if self.database_url and psycopg:
+            print("[Neon Postgres Python] Configured pooled PostgreSQL backend")
+        elif Client and self.url and self.key and not "your_" in self.url:
             try:
                 self.client = create_client(self.url, self.key)
                 print(f"[Supabase Python] Connected successfully to {self.url}")
             except Exception as e:
                 print(f"[Supabase Python Warning] Init failed: {e}")
 
-    def get_invoices(self) -> List[Dict[str, Any]]:
+    def get_invoices(self, org_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        if self.database_url and psycopg:
+            try:
+                with psycopg.connect(self.database_url, connect_timeout=10) as conn:
+                    with conn.cursor() as cur:
+                        if org_id:
+                            cur.execute(
+                                """
+                                SELECT i.id::text, i.invoice_number, i.amount_due::float8, i.currency,
+                                       i.due_date::text, i.days_past_due, i.deliverable_summary, i.status,
+                                       i.payment_link_url, d.contact_person, d.company_name, d.phone, d.email
+                                FROM public.invoices i
+                                JOIN public.debtors d ON d.id = i.debtor_id AND d.org_id = i.org_id
+                                WHERE i.org_id = %s::uuid
+                                ORDER BY i.days_past_due DESC, i.created_at DESC
+                                """,
+                                (org_id,),
+                            )
+                        else:
+                            cur.execute(
+                                """
+                                SELECT i.id::text, i.invoice_number, i.amount_due::float8, i.currency,
+                                       i.due_date::text, i.days_past_due, i.deliverable_summary, i.status,
+                                       i.payment_link_url, d.contact_person, d.company_name, d.phone, d.email
+                                FROM public.invoices i
+                                JOIN public.debtors d ON d.id = i.debtor_id AND d.org_id = i.org_id
+                                ORDER BY i.days_past_due DESC, i.created_at DESC
+                                LIMIT 100
+                                """
+                            )
+                        rows = cur.fetchall()
+                        if rows:
+                            return [
+                                {
+                                    "id": r[0],
+                                    "invoice_number": r[1],
+                                    "amount": r[2],
+                                    "amount_due": r[2],
+                                    "currency": r[3] or "INR",
+                                    "due_date": r[4],
+                                    "days_past_due": r[5],
+                                    "days_overdue": r[5],
+                                    "deliverable": r[6],
+                                    "status": r[7],
+                                    "payment_link_url": r[8] or "",
+                                    "debtor_name": r[9],
+                                    "debtor_company": r[10],
+                                    "debtor_phone": r[11] or "",
+                                    "debtor_email": r[12] or "",
+                                }
+                                for r in rows
+                            ]
+            except Exception as e:
+                print(f"[Neon Postgres Python] Query warning, checking fallback: {e}")
+
         if not self.client:
             return self._fallback_invoices()
         
@@ -33,7 +95,39 @@ class SupabaseService:
             print(f"[Supabase Python] Query error, using fallback: {e}")
             return self._fallback_invoices()
 
-    def update_invoice_status(self, invoice_id: str, status: str, ptp_amount: Optional[float] = None, ptp_date: Optional[str] = None):
+    def update_invoice_status(self, invoice_id: str, status: str, ptp_amount: Optional[float] = None, ptp_date: Optional[str] = None, org_id: Optional[str] = None):
+        if self.database_url and psycopg:
+            try:
+                with psycopg.connect(self.database_url, connect_timeout=10) as conn:
+                    with conn.cursor() as cur:
+                        if org_id:
+                            cur.execute(
+                                """
+                                UPDATE public.invoices
+                                SET status = %s,
+                                    ptp_amount = COALESCE(%s, ptp_amount),
+                                    ptp_date = COALESCE(%s::date, ptp_date),
+                                    updated_at = NOW()
+                                WHERE id = %s::uuid AND org_id = %s::uuid
+                                """,
+                                (status, ptp_amount, ptp_date, invoice_id, org_id),
+                            )
+                        else:
+                            cur.execute(
+                                """
+                                UPDATE public.invoices
+                                SET status = %s,
+                                    ptp_amount = COALESCE(%s, ptp_amount),
+                                    ptp_date = COALESCE(%s::date, ptp_date),
+                                    updated_at = NOW()
+                                WHERE id = %s::uuid
+                                """,
+                                (status, ptp_amount, ptp_date, invoice_id),
+                            )
+                    conn.commit()
+                    return True
+            except Exception as e:
+                print(f"[Neon Postgres Python] Update failed: {e}")
         if not self.client:
             return True
         try:
@@ -65,7 +159,7 @@ class SupabaseService:
                 "days_overdue": 5,
                 "deliverable": "Full-Stack AI Invoice Recovery Agent & Indic Voice Pipeline",
                 "status": "OVERDUE",
-                "payment_link_url": "https://rzp.io/i/demo_pay"
+                "payment_link_url": ""
             },
             {
                 "id": "inv-1042",

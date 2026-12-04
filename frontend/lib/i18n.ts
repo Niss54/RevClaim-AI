@@ -144,7 +144,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     clickToSpeakInvoice: 'Click mic or speak to add invoice hands-free',
 
     pendingReceivablesTitle: 'Pending Receivables Cockpit',
-    liveRazorpayGnaniTelephony: 'Live Razorpay + Gnani Indic Telephony',
+    liveRazorpayGnaniTelephony: 'Live Razorpay + Indic Neural Telephony',
     selectAccountSubtitle: 'Select an account to dispatch AI Voice Recovery or execute immediate Razorpay settlement',
     addInvoice: 'Add Invoice',
     hybridGraphRag: 'Hybrid Graph RAG',
@@ -223,7 +223,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     clickToSpeakInvoice: 'இன்வாய்ஸ் சேர்க்க மைக்கை கிளிக் செய்து பேசவும்',
 
     pendingReceivablesTitle: 'நிலுவை வசூல் கட்டுப்பாட்டு மையம்',
-    liveRazorpayGnaniTelephony: 'நேரடி ரேஸர்பே + ஞானி இந்திய டெலிபோனி',
+    liveRazorpayGnaniTelephony: 'நேரடி ரேஸர்பே + இண்டிக் நியூரல் டெலிபோனி',
     selectAccountSubtitle: 'AI குரல் மீட்பைத் தொடங்க அல்லது உடனடி ரேஸர்பே தீர்வைச் செய்ய கணக்கைத் தேர்ந்தெடுக்கவும்',
     addInvoice: 'இன்வாய்ஸ் சேர்க்க',
     hybridGraphRag: 'ஹைப்ரிட் வரைபட RAG',
@@ -295,7 +295,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ईमेल औसत 18% की तुलना में',
     stateMachineGuarded: 'स्टेट मशीन द्वारा सुरक्षित',
 
-    gnaniVoiceIntakeTitle: 'ज्ञानी प्रिज़्म वॉइस इनटेक',
+    gnaniVoiceIntakeTitle: 'इंडिक न्यूरल STT वॉइस इनटेक',
     sub400msIndicStt: 'सब-400MS इंडिक STT',
     gnaniVoiceIntakeSubtitle: 'इनवॉइस जोड़ने के लिए बोलें - क्षेत्रीय लहजे और हिंदी/अंग्रेजी स्वतः निष्कर्षण',
     listeningInvoiceDetails: 'इनवॉइस का विवरण सुन रहे हैं...',
@@ -453,7 +453,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ఇమెయిల్ సగటు 18% తో పోలిస్తే',
     stateMachineGuarded: 'స్టేట్ మెషిన్ రక్షణలో ఉంది',
 
-    gnaniVoiceIntakeTitle: 'జ్ఞాని ప్రిజ్మా వాయిస్ ఇన్‌టేక్',
+    gnaniVoiceIntakeTitle: 'ఇండిక్ న్యూరల్ STT వాయిస్ ఇన్‌టేక్',
     sub400msIndicStt: '400MS కంటే తక్కువ ఇండిక్ STT',
     gnaniVoiceIntakeSubtitle: 'ఇన్‌వాయిస్ జోడించడానికి మాట్లాడండి - ప్రాంతీయ యాసలు స్వయంచాలకంగా గ్రహించబడతాయి',
     listeningInvoiceDetails: 'ఇన్‌వాయిస్ వివరాలను వింటోంది...',
@@ -532,7 +532,7 @@ export const UI_TRANSLATIONS: Record<string, TranslationDictionary> = {
     vsEmailAvg: 'ईमेल सरासरी 18% च्या तुलनेत',
     stateMachineGuarded: 'स्टेट मशीनद्वारे सुरक्षित',
 
-    gnaniVoiceIntakeTitle: 'ज्ञानी प्रिझ्मा व्हॉइस इनटेक',
+    gnaniVoiceIntakeTitle: 'इंडिक न्यूरल STT व्हॉइस इनटेक',
     sub400msIndicStt: 'सब-400MS इंडिक STT',
     gnaniVoiceIntakeSubtitle: 'इनव्हॉइस जोडण्यासाठी बोला - प्रादेशिक उच्चार आपोआप ओळखले जातात',
     listeningInvoiceDetails: 'इनव्हॉइस तपशील ऐकत आहे...',

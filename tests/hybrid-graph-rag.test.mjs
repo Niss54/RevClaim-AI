@@ -6,7 +6,7 @@
  * 2. Corporate Veil Piercing Multi-Hop Traversal (Debtor ➔ Director DIN ➔ Sister Defaulters)
  * 3. Hybrid Retrieval Fusion (BM25 Lexical + Dense Semantic + Multi-Hop Graph Centrality = RRF Score)
  * 4. Dynamic Syndicate Risk Index calculation (0-100 gauge)
- * 5. Statutory Legal Leverage & Autonomous Inya/Sarah Call Script generation
+ * 5. Statutory Legal Leverage & Autonomous Sarah AI Call Script generation
  */
 
 import assert from "node:assert";
@@ -192,7 +192,7 @@ assert "DIN: 08921142" in summary
 assert "Section 16" in summary
 assert "Section 43B(h)" in summary
 
-# Verify Inya voice call script
+# Verify Sarah voice call script
 script = res["agent_call_script"]
 assert "Razorpay" in script
 assert "MSME Samadhaan" in script

@@ -1,58 +1,96 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getInvoices, getCockpitStats, addInvoice } from "@/lib/db";
-import { Invoice } from "@/lib/types";
+import { verifyNeonAuthRequest } from "@/lib/neon-auth-server";
+import {
+  createInvoiceForOrg,
+  isNeonDatabaseConfigured,
+  listInvoicesForOrg,
+  resolveUserOrgId,
+} from "@/lib/neon-db";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const user = await verifyNeonAuthRequest(req);
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
+  if (!isNeonDatabaseConfigured()) {
+    return NextResponse.json({ error: "Neon database is not configured." }, { status: 503 });
+  }
+
   try {
-    const invoices = getInvoices();
-    const stats = getCockpitStats();
-
+    const orgId = await resolveUserOrgId(user);
+    const invoices = await listInvoicesForOrg(orgId);
     return NextResponse.json({
       success: true,
+      count: invoices.length,
+      source: "neon-postgres",
+      orgId,
       invoices,
-      stats,
     });
-  } catch (error) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: error instanceof Error ? error.message : "Failed to load invoices",
-      },
-      { status: 500 }
-    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to load invoices.";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const newInvoice: Invoice = {
-      id: `INV-${Date.now().toString().slice(-4)}`,
-      invoiceNumber: body.invoiceNumber || `INV-2026-${Math.floor(100 + Math.random() * 900)}`,
-      debtorName: body.debtorName || "Alex Rivera",
-      debtorCompany: body.debtorCompany || "Client Corp",
-      debtorPhone: body.debtorPhone || "+14155552671",
-      debtorEmail: body.debtorEmail || "finance@clientcorp.com",
-      amount: Number(body.amount) || 1200,
-      amountDue: Number(body.amount) || 1200,
-      currency: "USD",
-      dueDate: body.dueDate || new Date(Date.now() - 35 * 86400000).toISOString().split("T")[0],
-      daysOverdue: Number(body.daysOverdue) || 35,
-      status: "OVERDUE",
-      description: body.description || "Contract Design Services",
-      freelancerName: "Nishant Maurya",
-      freelancerEmail: "demo.client@example.test",
-    };
+  const user = await verifyNeonAuthRequest(req);
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
+  if (!isNeonDatabaseConfigured()) {
+    return NextResponse.json({ error: "Neon database is not configured." }, { status: 503 });
+  }
 
-    addInvoice(newInvoice);
-    return NextResponse.json({ success: true, invoice: newInvoice }, { status: 201 });
-  } catch (error) {
+  const body = (await req.json().catch(() => null)) as {
+    invoiceNumber?: string;
+    debtorName?: string;
+    debtorCompany?: string;
+    debtorPhone?: string;
+    debtorEmail?: string;
+    amount?: number;
+    currency?: string;
+    dueDate?: string;
+    daysOverdue?: number;
+    description?: string;
+    evidenceObjectKey?: string;
+  } | null;
+
+  const amountNum = Number(body?.amount);
+  const debtorName = (body?.debtorName || "").trim();
+  const description = (body?.description || "").trim();
+  if (!debtorName || !description || !Number.isFinite(amountNum) || amountNum <= 0) {
     return NextResponse.json(
-      {
-        success: false,
-        error: error instanceof Error ? error.message : "Failed to add invoice",
-      },
-      { status: 500 }
+      { success: false, error: "Valid debtorName, description, and positive amount are required." },
+      { status: 400 }
     );
+  }
+
+  const orgId = await resolveUserOrgId(user);
+  const daysPastDue = Math.max(0, Math.trunc(Number(body?.daysOverdue ?? 0)));
+  const dueDate =
+    body?.dueDate ||
+    new Date(Date.now() - daysPastDue * 86_400_000).toISOString().slice(0, 10);
+  const invoiceNumber =
+    (body?.invoiceNumber || "").trim() ||
+    `INV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+  try {
+    const invoice = await createInvoiceForOrg(orgId, {
+      invoiceNumber,
+      debtorName,
+      debtorCompany: (body?.debtorCompany || debtorName).trim(),
+      debtorPhone: body?.debtorPhone?.trim(),
+      debtorEmail: body?.debtorEmail?.trim(),
+      amountDue: amountNum,
+      currency: body?.currency || "INR",
+      dueDate,
+      daysPastDue,
+      deliverableSummary: description,
+      evidenceObjectKey: body?.evidenceObjectKey?.trim(),
+    });
+    return NextResponse.json({ success: true, invoice }, { status: 201 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to create invoice.";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
