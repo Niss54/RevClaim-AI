@@ -525,3 +525,19 @@ def test_owned_model_gateway_enforces_auth_digest_and_health():
     assert ok_resp.status_code == 200
     assert ok_resp.json()["intent"] == "proof"
     assert ok_resp.json()["rejected_reason"] is None
+
+
+def test_serving_default_intents_match_full_training_vocabulary():
+    from training.data_pipeline import INTENT_VOCABULARY
+    from training.serve_owned_model import DEFAULT_ALLOWED_INTENTS, project_model_proposal
+
+    assert DEFAULT_ALLOWED_INTENTS == frozenset(INTENT_VOCABULARY)
+    for intent in ("language_switch", "silence", "name_correction", "payment_status"):
+        res = project_model_proposal({"intent": intent, "proposed_action": "clarify"}, allowed_actions=["clarify"])
+        assert res == {"intent": intent, "rejected_reason": None}
+    typo = project_model_proposal(
+        {"intent": "dispute", "proposed_action": "pause_for_disoute"},
+        allowed_actions=["pause_for_dispute", "clarify"],
+    )
+    assert typo == {"intent": None, "rejected_reason": "action_outside_allowlist"}
+

@@ -23,15 +23,10 @@ if str(ROOT) not in sys.path:
 
 from training.artifacts import verify_artifacts, verify_freeze
 from training.common import PipelineError, canonical_json, digest, file_hash, validate_response
+from training.data_pipeline import INTENT_VOCABULARY
 
 SCHEMA_VERSION = "intent-proposal-v1"
-DEFAULT_ALLOWED_INTENTS = frozenset({
-    "opt_out", "wrong_number", "safety_close", "close", "human_request", "direct_contact",
-    "dispute", "busy", "channel_refusal", "already_paid", "ai_identity", "trust", "proof",
-    "secrets", "legal_boundary", "discount", "hardship", "tentative", "delivery_request",
-    "payment_proposal", "clarify", "off_topic", "affirm", "deny", "repeat", "greeting",
-    "available", "agenda", "listen", "audible",
-})
+DEFAULT_ALLOWED_INTENTS = frozenset(INTENT_VOCABULARY)
 
 
 def project_model_proposal(
